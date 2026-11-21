@@ -14231,6 +14231,27 @@ body.architecte-open { overflow: hidden; }
 </head>
 <body>
 
+<!-- ═══ COMING SOON — teaser public « Le Point » (Teaser2027) ═══
+     Verrou public total : aucun accès à l'app (accès développeur retiré).
+     JOUR DE LA SORTIE : passer COMING_SOON à false → la vraie page d'accueil
+     (jamais supprimée, juste masquée) revient telle quelle. -->
+<style>
+#comingSoon{ display:none; }
+body.finea-locked{ overflow:hidden; }
+body.finea-locked > *:not(#comingSoon){ display:none !important; }
+body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; display:block; background:#FAF7F2; }
+#comingSoon video{ width:100%; height:100%; object-fit:contain; display:block; background:#FAF7F2; }
+</style>
+<div id="comingSoon" role="dialog" aria-label="FINEA — bientôt disponible">
+  <video src="FINEA-LePoint-16x9.mp4" autoplay muted loop playsinline preload="auto"></video>
+</div>
+<script>
+(function(){
+  var COMING_SOON = true;
+  if (COMING_SOON) { try { document.body.classList.add('finea-locked'); } catch (e) {} }
+})();
+</script>
+
 <!-- ═════════════════════════════════════════════════════════════════════
      FINEA — Bibliothèque iconographique propriétaire
      Style : Isotype + Penguin Classics, ligne 1.5px, monochrome doré
