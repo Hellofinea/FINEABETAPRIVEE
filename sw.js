@@ -1,7 +1,7 @@
 /* FINEA — service worker (PWA : lancement hors-ligne + mise à jour contrôlée).
    ⚠️ Bump CACHE_VERSION à CHAQUE déploiement de FINEA.html, sinon les utilisateurs
    restent sur l'ancienne version en cache. Le changement de ce fichier déclenche la MAJ. */
-const CACHE_VERSION = 'finea-v2-2026-11';
+const CACHE_VERSION = 'finea-v33-2026-11-17-nav-sidebar-persistante-desktop';
 const CACHE = CACHE_VERSION;
 const CORE = [
   '/',
@@ -14,7 +14,12 @@ const CORE = [
 ];
 
 self.addEventListener('install', (e) => {
-  // Pré-cache la coquille. Pas de skipWaiting auto : la page propose « recharger ».
+  // Activation IMMÉDIATE du nouveau SW (skipWaiting auto). Avant, le nouveau SW
+  // restait « en attente » derrière l'ancien, qui continuait de servir l'ANCIENNE
+  // version jusqu'à fermeture de tous les onglets / clic « recharger » → le testeur
+  // « rechargeait » et ne voyait toujours pas ses changements. Couplé à clients.claim
+  // (activate) + document réseau-d'abord, un simple rechargement suffit désormais.
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {}));
 });
 
@@ -38,7 +43,34 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;  // Supabase / Stripe / Cloudflare / CDN → réseau direct
 
-  // Même origine : stale-while-revalidate (sert le cache instantanément, met à jour en fond).
+  // Le DOCUMENT (FINEA.html / navigation) : RÉSEAU D'ABORD, cache en secours.
+  // ⚠️ Avant, la coquille était servie depuis le cache (stale-while-revalidate) : le
+  // testeur voyait une ANCIENNE FINEA.html (« intérieurs d'outils en vieille version »,
+  // « fenêtres qui s'ouvrent n'importe comment ») et ne récupérait le neuf qu'au 2e
+  // rechargement. En réseau-d'abord, en ligne = toujours la dernière version ; le cache
+  // ne sert que hors-ligne ou si le réseau échoue.
+  const isDoc = req.mode === 'navigate'
+    || req.destination === 'document'
+    || url.pathname === '/' || url.pathname === '/FINEA.html';
+  if (isDoc) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await fetch(req);
+        if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+        return res;
+      } catch (_) {                                   // hors-ligne → coquille en cache
+        return (await cache.match(req, { ignoreSearch: true }))
+            || (await cache.match('/FINEA.html'))
+            || (await cache.match('/'))
+            || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Autres ressources même origine (icônes, manifeste, assets) : stale-while-revalidate
+  // (sert le cache instantanément, met à jour en fond).
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req, { ignoreSearch: true });
@@ -52,9 +84,6 @@ self.addEventListener('fetch', (e) => {
     if (cached) return cached;                        // cache d'abord, rafraîchit en arrière-plan (garanti)
     const res = await network;
     if (res) return res;
-    if (req.mode === 'navigate') {                    // hors-ligne + pas en cache → coquille de l'app
-      return (await cache.match('/FINEA.html')) || (await cache.match('/')) || Response.error();
-    }
     return Response.error();
   })());
 });
