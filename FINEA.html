@@ -15520,7 +15520,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
        la vraie page d'accueil (jamais supprimée, juste masquée) revient telle quelle.
      • DEV_KEY = ton code privé. Change-le avant de pousser. Il n'y a que toi qui le connais ;
        et même si quelqu'un le trouvait, l'app réclame quand même ta connexion (compte) pour servir à quoi que ce soit. */
-  var COMING_SOON = true;
+  var COMING_SOON = false;  /* BRANCHE DE TEST : app ouverte directement (accès direct). Prod = teaser verrouillé (sur main). Teaser revisible via ?teaser=1 */
   var DEV_KEY = 'teamd';
   try{
     var p = new URLSearchParams(location.search);
