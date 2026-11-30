@@ -18524,7 +18524,7 @@ const FINEA_CONFIG = {
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rbXVoc29ybW90bG92cHdpcXpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MzUwMjIsImV4cCI6MjA5NDUxMTAyMn0.pOqE6KsDg-KGLZZY8KnO38crRrA2K8meGB7wFDNqJGA',
   FUNCTIONS_BASE: '',                           // auto-dérivé : `${SUPABASE_URL}/functions/v1`
   ENVIRONMENT: 'beta',                          // 'beta' | 'prod'
-  BETA_FREE_ACCESS: true,                       // ACCÈS GRATUIT ACTUEL : accès complet à TOUT sauf Architecte (plancher niveau Maîtrise/3). Repasser false pour rétablir le paywall.
+  BETA_FREE_ACCESS: false,                      // BRANCHE DE TEST (01/12) : false → paywall + tunnel Stripe EN MODE TEST actifs, pour valider le paiement. Les Payment Links sont tous test_ (aucun débit réel). Repasser true pour rétablir l'accès gratuit.
 
   // WhatsApp — « FINEA · chat 48h ». Numéro au format international SANS '+' ni espaces
   // (ex. France '33612345678'). Laisser vide → le bouton reste « bientôt disponible ».
@@ -44264,6 +44264,10 @@ function openDestIndex(destId) {
     a.addEventListener('click', () => {
       if (a.classList.contains('locked')) { if (typeof modnavGo === 'function') modnavGo(destId); return; }
       const navId = a.getAttribute('data-nav'), run = a.getAttribute('data-run');
+      // Fermer l'index plein écran AVANT d'ouvrir la surface : sinon le module
+      // s'ouvre derrière lui (destindex z-index 1490 > overlays module ~700-1000)
+      // et paraît ne pas s'ouvrir.
+      closeDestIndex();
       if (navId) { if (typeof modnavGo === 'function') modnavGo(navId); }
       else if (run) { try { (new Function(run))(); } catch (e) { console.error(e); } }
     });
