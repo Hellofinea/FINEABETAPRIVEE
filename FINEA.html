@@ -23136,6 +23136,17 @@ document.getElementById('registerSubmit').addEventListener('click', async () => 
     showError('regPassword','regPassErr'); return;
   }
   if (_idres === 'email_exists') { showError('regEmail','regEmailErr'); return; } // déjà inscrit (mot de passe différent) → utiliser Connexion
+  // Backend actif mais AUCUNE identité serveur rendue (réseau coupé, CORS, panne Edge, ou
+  // ANCIENNE version de l'app en cache) : ne JAMAIS feindre le succès. Un compte purement
+  // local (id:null) affichait « Accéder à mon espace » puis échouait à la reconnexion
+  // (« email ou mot de passe introuvable ») et cassait Duo/Foyer. On affiche une erreur
+  // honnête et on laisse réessayer, plutôt que de créer un compte fantôme non persisté.
+  if (FINEA_CONFIG.BACKEND_ENABLED && !_idres) {
+    const _pm = document.getElementById('regPassErr');
+    if (_pm) _pm.textContent = "Inscription impossible pour l'instant (connexion interrompue). Vérifie ta connexion et réessaie. Si ça persiste, recharge la page.";
+    showError('regPassword','regPassErr');
+    return;
+  }
   if (_idres) authUid = _idres;
   const newUser = { id: authUid || null, email, password: pass, prenom: prenom||'Utilisateur', nom: nom||'', niveauId: 0 };
   sessionUsers.push(newUser);
