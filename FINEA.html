@@ -44196,6 +44196,7 @@ function dashFlyoutShow(destId, anchorEl) {
         return;
       }
       const navId = a.getAttribute('data-nav'), run = a.getAttribute('data-run');
+      _fineaCloseTools();   // un seul outil ouvert à la fois
       if (navId) { if (typeof modnavGo === 'function') modnavGo(navId); }
       else if (run) { try { (new Function(run))(); } catch (e) { console.error(e); } }
     });
@@ -44241,6 +44242,12 @@ function _dixCardHtml(it, niveau) {
        + '<span class="tx"><span class="t">' + _escapeHtml(label || '') + '</span>' + sub + '</span>'
        + tail + '</button>';
 }
+/* Un seul outil/module ouvert à la fois : ferme tous les overlays d'outils.
+   Sans ça, ouvrir un outil pendant qu'un autre est ouvert faisait apparaître le
+   nouveau DERRIÈRE l'ancien (z-index d'overlays différents) → « rien ne se passe ». */
+function _fineaCloseTools(){
+  ['studioOverlay','m1Overlay','s1Overlay','s2Overlay','s3Overlay','s4Overlay','s5Overlay','s6Overlay','s30Overlay','s60Overlay','perOverlay','d1Overlay','d2Overlay','d3Overlay','dbOverlay','dbfOverlay','a2Overlay','a3Overlay','a4Overlay','rituelOverlay','catOverlay','moduleGuideOverlay','m1GuideOverlay'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.remove('active');});
+}
 function openDestIndex(destId) {
   const def = DASH_FLYOUT_DEF[destId];
   const ov = document.getElementById('destIndexOverlay');
@@ -44268,6 +44275,7 @@ function openDestIndex(destId) {
       // s'ouvre derrière lui (destindex z-index 1490 > overlays module ~700-1000)
       // et paraît ne pas s'ouvrir.
       closeDestIndex();
+      _fineaCloseTools();   // ferme l'outil courant pour que le nouveau ne s'ouvre pas derrière
       if (navId) { if (typeof modnavGo === 'function') modnavGo(navId); }
       else if (run) { try { (new Function(run))(); } catch (e) { console.error(e); } }
     });
