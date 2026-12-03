@@ -26855,7 +26855,7 @@ function fmtEcart(prevu, reel, cat) {
   const cls  = diff>0?'ecart-pos':diff<0?'ecart-neg':'ecart-zero';
   return `<span class="${cls}">${diff>0?'+':''}${fmt(diff)}</span>`;
 }
-function fmt(n) { return Math.round(n).toLocaleString('fr-FR') + ' €'; }
+function fmt(n) { return Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €'; }
 function sumSection(cat) {
   let prevu=0, reel=0;
   BUDGET_DEF[cat].forEach(r => {
