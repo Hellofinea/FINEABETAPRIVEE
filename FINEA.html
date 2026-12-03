@@ -12380,7 +12380,14 @@ html, body { overflow-x: hidden; }
   /* ────────── Overlay offre / changement de plan ────────── */
   .offer-content { padding: 28px 5% 60px !important; }
   .offer-grid, .offer-cards { grid-template-columns: 1fr !important; gap: 14px; }
-  .offer-switch { flex-direction: column; gap: 6px; }
+  /* Sélecteurs d'offre : chaque groupe reste une PILULE HORIZONTALE arrondie
+     (comme la bascule tarifs de la landing). Avant, flex-direction:column
+     empilait les boutons à la verticale dans la pilule → rendu étiré « pas beau »
+     (retour validation s9_1). On empile seulement les deux groupes entre eux ;
+     à l'intérieur, les boutons se partagent la largeur à parts égales. */
+  .offer-switches { flex-direction: column; align-items: stretch; gap: 10px; }
+  .offer-switch { width: 100%; justify-content: center; }
+  .offer-switch-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 8px; }
 
   /* ────────── Auth modale ────────── */
   .auth-overlay { padding: 0; }
