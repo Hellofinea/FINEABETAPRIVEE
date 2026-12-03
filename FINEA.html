@@ -12726,6 +12726,13 @@ html, body { overflow-x: hidden; }
   /* Boutons flottants : au-dessus de la barre, plus jamais par-dessus un CTA. */
   body.mtab-on .fb-fab { bottom: calc(70px + var(--m-safe-bottom)); }
   body.mtab-on .guide-quick-btn { bottom: calc(126px + var(--m-safe-bottom)); }
+  /* Invite d'installation PWA (navigateur UNIQUEMENT — jamais en mode standalone).
+     Posée à bottom:16px/z-index:99998, elle recouvrait la barre d'onglets (bottom:0)
+     et AVALAIT tous les taps des onglets en iOS Safari : la barre s'affichait mais
+     « ne réagissait pas » (en PWA la bannière ne sort jamais → la barre marchait).
+     En mode app on la remonte AU-DESSUS de la barre : les deux restent tappables.
+     !important pour l'emporter sur le `bottom:16px` inline du script qui la crée. */
+  body.mtab-on #finea-install-banner { bottom: calc(80px + var(--m-safe-bottom)) !important; }
   /* Panneau « Tout » ouvert : on estompe les ONGLETS seulement — surtout pas
      la barre entière, qui porte désormais le panneau (l'effacer effaçait aussi
      le panneau). Le bouton « Tout » reste net pour permettre de refermer. */
