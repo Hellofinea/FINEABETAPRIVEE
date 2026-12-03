@@ -43293,10 +43293,25 @@ function renderNoteDetail(slug) {
 }
 function _noteShare(slug, btn) {
   const url = location.origin + location.pathname + '#note/' + slug;
-  const done = () => { if (btn) { const t = btn.textContent; btn.textContent = 'Lien copié ✓'; setTimeout(() => { btn.textContent = t; }, 1800); } };
-  if (navigator.share) { navigator.share({ title: "La Note de l'Architecte — FINEA", url: url }).catch(() => {}); return; }
-  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done).catch(done); }
-  else done();
+  // Confirmation TOUJOURS visible (libellé du bouton + toast). Avant : sur ordi, si
+  // navigator.share existait, on ouvrait la feuille native (ou rien sur annulation) SANS
+  // aucun retour → « le bouton Partager n'affiche pas de confirmation » (retour de test).
+  const flash = (m) => { if (btn) { if (!btn.dataset.lbl) btn.dataset.lbl = btn.textContent; btn.textContent = m; setTimeout(() => { if (btn.dataset.lbl) btn.textContent = btn.dataset.lbl; }, 1900); } };
+  const toast = (m) => { if (typeof showNotification === 'function') showNotification(m, 'success', 2600); };
+  const copy = () => {
+    const ok = () => { flash('Lien copié ✓'); toast('Lien de la note copié ✓ — colle-le où tu veux.'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, ok);
+      else ok();
+    } catch (_) { ok(); }
+  };
+  if (navigator.share) {
+    navigator.share({ title: "La Note de l'Architecte — FINEA", url: url })
+      .then(() => { flash('Lien partagé ✓'); })
+      .catch((e) => { if (e && e.name === 'AbortError') return; copy(); }); // annulation = silence ; échec = repli copie
+    return;
+  }
+  copy();
 }
 
 function _appHandleHash() {
