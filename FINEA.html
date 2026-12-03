@@ -5335,6 +5335,22 @@
   font-size: 11px;
   color: var(--ink-soft);
 }
+/* Badge d'offre par outil — parité avec le catalogue « tous mes outils » */
+.studio-tool-offer {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 100px;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.studio-tool-offer:empty { display: none; }
+.studio-tool-offer.inc { color: var(--ink-soft); background: rgba(10,31,68,.05); }
+.studio-tool-offer.lk  { color: #8a6d1f; background: rgba(201,169,97,.16); }
+.studio-tool-btn.tool-locked { opacity: .68; }
+.studio-tool-btn.tool-locked:hover { opacity: 1; }
 
 /* Badge M1 connecté */
 .studio-m1-badge {
@@ -12658,15 +12674,20 @@ html, body { overflow-x: hidden; }
   .modnav-panel { z-index: 450; }
 
   .mtab {
-    position: fixed; left: 0; right: 0; bottom: 0;
+    /* Dock « liquid glass » façon Apple : pilule flottante détachée du bord,
+       marges latérales, verre dépoli, bordure-reflet et ombre douce. Le
+       `bottom` intègre la safe-area iOS (home indicator) pour flotter juste
+       au-dessus. `overflow:hidden` découpe le flou du pseudo à la forme pilule. */
+    position: fixed;
+    left: calc(14px + var(--m-safe-left));
+    right: calc(14px + var(--m-safe-right));
+    bottom: calc(10px + var(--m-safe-bottom));
     z-index: 2100;
     display: flex; align-items: stretch;
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -2px 20px rgba(10,31,68,0.06);
-    /* barre d'accueil iOS (home indicator) en mode PWA */
-    padding-bottom: var(--m-safe-bottom);
-    padding-left: var(--m-safe-left);
-    padding-right: var(--m-safe-right);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 34px rgba(10,31,68,0.18), 0 2px 8px rgba(10,31,68,0.08);
   }
   .mtab[hidden] { display: none !important; }
   /* Effet verre porté par un pseudo-élément, PAS par .mtab :
@@ -12676,9 +12697,11 @@ html, body { overflow-x: hidden; }
      Le pseudo-élément n'a pas de descendant : le flou est conservé sans le piège. */
   .mtab::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: rgba(250,247,242,0.94);
-    backdrop-filter: blur(20px) saturate(1.6);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    /* Verre plus translucide + saturation renforcée = effet « liquid glass ».
+       Léger dégradé haut→bas pour la profondeur façon matériau Apple. */
+    background: linear-gradient(to bottom, rgba(252,250,246,0.72), rgba(250,247,242,0.80));
+    backdrop-filter: blur(26px) saturate(1.9);
+    -webkit-backdrop-filter: blur(26px) saturate(1.9);
   }
 
   .mtab-item {
@@ -15169,7 +15192,9 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
   .studio-tool-btn.active .studio-tool-name{ color:var(--navy); }
   .studio-tool-desc{ display:block; grid-area:desc; font-size:11.5px; color:var(--ink-soft); line-height:1.35; }
   .studio-tool-status{ grid-area:st; font-size:13px; }
-  .studio-tool-chev{ display:block; grid-area:chev; color:var(--ink-soft); font-size:20px; line-height:1; }
+  /* Le chevron décoratif cède sa place au badge d'offre (parité avec le catalogue « tous mes outils »). */
+  .studio-tool-chev{ display:none; }
+  .studio-tool-offer{ grid-area:chev; justify-self:end; align-self:center; }
 
   /* ── Académie : titre, « Reprendre », onglets segmentés, parcours par piliers ── */
   .app-m-head{ display:block; }
@@ -15181,6 +15206,18 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
   .app-tab-icon{ display:none; }
   #appViewBibliotheque .app-intro{ display:none; }
   #appViewBibliotheque .app-title{ font-size:22px; }
+
+  /* ─── s13_2(c) — Sélecteurs à choix (cartes « pick-one ») des outils : 2 colonnes sur mobile ───
+     Épargne (T3 statut/foyer/logement), Salaire Réel (T5 statut), Comparateur
+     d'enveloppes (S1), PER. Avant : minmax(180px) > largeur dispo → 1 carte/ligne
+     (empilement vertical). Décision fondateur : 2 colonnes. `minmax(0,1fr)` évite
+     tout débordement. NB : les grilles de CHAMPS NUMÉRIQUES (…-num-grid, s2-fields,
+     t6-form) restent en 1 colonne — à 2 col sur 375px, la valeur se fait tronquer
+     par le suffixe d'unité (« 25000 € » → « 2500C »). */
+  .t3-cards, .t5-cards, .per-cards, .s1-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -17380,6 +17417,9 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         </div>
         <div class="m1-navcard-side">Revenus <b id="m1HeroRev">—</b><br>Sorties <b id="m1HeroDep">—</b></div>
       </section>
+      <!-- IMPORT CSV → colonne Réel (spec CSV-0..3). Remplit « Réel », jamais « Prévu ». -->
+      <div id="m1ImportBar" class="m1-import"></div>
+      <input type="file" id="m1ImportFile" accept=".csv,text/csv" hidden />
       <div class="m1-section">
         <div class="m1-section-title"><svg class="ficon ficon--sm ficon--gold" style="vertical-align:-3px;margin-right:7px;" aria-hidden="true"><use href="#ficon-coins"/></svg>Revenus</div>
         <div class="m1-section-head"><div>Catégorie</div><div class="col-num">Prévu</div><div class="col-num">Réel</div><div class="col-num">Écart</div></div>
@@ -17897,92 +17937,106 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <!-- PHASE : Sécuriser -->
         <div class="studio-phase-label" data-phase="securiser"><svg class="ficon ficon--sm ficon--gold"><use href="#ficon-shield-confidential"/></svg> Sécuriser</div>
 
-        <button class="studio-tool-btn" data-tool="T2" onclick="switchTool('T2')">
+        <button class="studio-tool-btn" data-tool="T2" data-min="2" onclick="switchTool('T2')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-debt-down"/></svg></span>
           <span class="studio-tool-name">Désendettement</span>
           <span class="studio-tool-status" id="status-T2"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" data-tool="T3" onclick="switchTool('T3')">
+        <button class="studio-tool-btn" data-tool="T3" data-min="2" onclick="switchTool('T3')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-shield-confidential"/></svg></span>
           <span class="studio-tool-name">Épargne de sécurité</span>
           <span class="studio-tool-status" id="status-T3"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openM1==='function') openM1(); })()">
+        <button class="studio-tool-btn" data-min="1" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openM1==='function') openM1(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-document"/></svg></span>
           <span class="studio-tool-name">Budget mensuel</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
         <!-- PHASE : Comprendre -->
         <div class="studio-phase-label" data-phase="comprendre"><svg class="ficon ficon--sm ficon--gold"><use href="#ficon-bars-fiscal"/></svg> Comprendre</div>
 
-        <button class="studio-tool-btn" data-tool="T5" onclick="switchTool('T5')">
+        <button class="studio-tool-btn" data-tool="T5" data-min="2" onclick="switchTool('T5')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-coins"/></svg></span>
           <span class="studio-tool-name">Salaire Réel</span>
           <span class="studio-tool-status" id="status-T5"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS1==='function') openS1(); })()">
+        <button class="studio-tool-btn" data-min="2" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS1==='function') openS1(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-envelopes"/></svg></span>
           <span class="studio-tool-name">Comparateur d'enveloppes</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
         <!-- PHASE : Projeter -->
         <div class="studio-phase-label" data-phase="projeter"><svg class="ficon ficon--sm ficon--gold"><use href="#ficon-compass"/></svg> Projeter</div>
 
-        <button class="studio-tool-btn" data-tool="T4" onclick="switchTool('T4')">
+        <button class="studio-tool-btn" data-tool="T4" data-min="2" onclick="switchTool('T4')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-instrument"/></svg></span>
           <span class="studio-tool-name">Trajectoire</span>
           <span class="studio-tool-status" id="status-T4"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" data-tool="T6" onclick="switchTool('T6')">
+        <button class="studio-tool-btn" data-tool="T6" data-min="2" onclick="switchTool('T6')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-flag-goal"/></svg></span>
           <span class="studio-tool-name">Projet de Vie</span>
           <span class="studio-tool-status" id="status-T6"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" data-tool="T7" onclick="switchTool('T7')">
+        <button class="studio-tool-btn" data-tool="T7" data-min="2" onclick="switchTool('T7')">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-refresh"/></svg></span>
           <span class="studio-tool-name">Transition Pro</span>
           <span class="studio-tool-status" id="status-T7"></span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS2==='function') openS2(); })()">
+        <button class="studio-tool-btn" data-min="3" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS2==='function') openS2(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-roof"/></svg></span>
           <span class="studio-tool-name">Achat vs Location</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
         <!-- PHASE : Optimiser -->
         <div class="studio-phase-label" data-phase="optimiser"><svg class="ficon ficon--sm ficon--gold"><use href="#ficon-growth"/></svg> Optimiser</div>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openPer==='function') openPer(); })()">
+        <button class="studio-tool-btn" data-min="3" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openPer==='function') openPer(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-calculator"/></svg></span>
           <span class="studio-tool-name">PER &amp; plafonds fiscaux</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS4==='function') openS4(); })()">
+        <button class="studio-tool-btn" data-min="3" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS4==='function') openS4(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-bars-fiscal"/></svg></span>
           <span class="studio-tool-name">Simulateur Fiscal</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS5==='function') openS5(); })()">
+        <button class="studio-tool-btn" data-min="3" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS5==='function') openS5(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-shield-stress"/></svg></span>
           <span class="studio-tool-name">Stress Test Patrimonial</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS3==='function') openS3(); })()">
+        <button class="studio-tool-btn" data-min="3" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS3==='function') openS3(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-diamond-bilan"/></svg></span>
           <span class="studio-tool-name">Bilan Patrimonial</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
         <!-- PHASE : Bâtir -->
         <div class="studio-phase-label" data-phase="batir"><svg class="ficon ficon--sm ficon--gold"><use href="#ficon-structure"/></svg> Bâtir</div>
 
-        <button class="studio-tool-btn" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS6==='function') openS6(); })()">
+        <button class="studio-tool-btn" data-min="4" onclick="(function(){ if(typeof closeStudio==='function') closeStudio(); if(typeof _navReset==='function') _navReset(); if(typeof openS6==='function') openS6(); })()">
           <span class="studio-tool-emoji"><svg class="ficon ficon--lg ficon--gold"><use href="#ficon-columns"/></svg></span>
           <span class="studio-tool-name">Holding Pédagogique</span>
+          <span class="studio-tool-offer"></span>
         </button>
 
       </nav>
@@ -21127,7 +21181,7 @@ const MODULES = [
   { section: 'FINEA Studio', icon: 'document', title: 'Budget mensuel', sub: 'Suivi guidé revenus / dépenses / épargne', minLevel: 1 },
   { icon: 'document', title: 'Mon Bilan', sub: 'PDF · ton score + ta 1ère action', minLevel: 1 },
   { icon: 'document', title: 'Mon Plan 90 jours', sub: 'PDF · plan d\'action sur tes 5 axes', minLevel: 2 },
-  { icon: 'toolbox', title: 'Studio · 6 outils', sub: 'Désendettement, Épargne de sécurité, Trajectoire, Salaire Réel...', minLevel: 2 },
+  { icon: 'toolbox', title: 'Studio', sub: 'Désendettement, Épargne de sécurité, Trajectoire, Salaire Réel...', minLevel: 2 },
   { icon: 'diamond-bilan', title: 'Bilan Patrimonial', sub: 'Actifs / passifs · patrimoine net · ratios pédagogiques', minLevel: 3 },
   { icon: 'book', title: 'Bibliothèque FINEA', sub: 'Fiches concepts · audio · vidéo', minLevel: 2 },
   // ── Dashboard
@@ -23234,7 +23288,7 @@ const WELCOME_LEVELS = [
   { id: 'declic',     emoji: '⚡',  name: 'Déclic',
     tagline: 'Premier rapport complet + plan 90 jours actionnable.', cta: 'Choisir Déclic' },
   { id: 'fondation',  emoji: '📚',  name: 'Fondation',
-    tagline: 'Studio 6 outils, Comparateur d\'Enveloppes, Bibliothèque, Dashboard + Plan 90 jours.', cta: 'Choisir Fondation',
+    tagline: 'Studio, Comparateur d\'Enveloppes, Bibliothèque, Dashboard + Plan 90 jours.', cta: 'Choisir Fondation',
     badge: '' },
   { id: 'maitrise',   emoji: '🧱',  name: 'Maîtrise',
     tagline: 'Bilan Patrimonial, Stress Test, Achat vs Location, Dashboard complet, Foyer Étendu.', cta: 'Choisir Maîtrise' },
@@ -26235,7 +26289,7 @@ function renderDashJourney() {
 /* ─── Suivi « dernière action » pour la carte Reprendre ─── */
 /* Liste des overlays « outil » dont l'ouverture vaut une reprise. */
 const _LAST_ACTION_OVERLAYS = {
-  m1Overlay: 'Budget mensuel', studioOverlay: 'Studio · 6 outils', appOverlay: 'Académie',
+  m1Overlay: 'Budget mensuel', studioOverlay: 'Studio', appOverlay: 'Académie',
   s1Overlay: "Comparateur d'Enveloppes", s2Overlay: 'Achat vs Location', s3Overlay: 'Bilan Patrimonial',
   s4Overlay: 'Simulateur Fiscal', s5Overlay: 'Stress Test', s6Overlay: 'Holding Pédagogique',
   perOverlay: 'Simulateur PER', rituelOverlay: 'Le Rituel', d1Overlay: 'Patrimoine 360°',
@@ -26740,6 +26794,7 @@ function renderMonth() {
   _m1CarryForward();   // B6 : mois vide → reprend le PRÉVU du mois précédent
   ['revenus','fixes','variables','epargne'].forEach(renderSection);
   computeTotals();
+  if (typeof m1AfterRender === 'function') m1AfterRender(); // barre d'import CSV + marquage « importé »
 }
 /* B6 — Report du prévu : si le mois affiché est vide, on y reporte le « prévu » du
    mois précédent (budget récurrent), sans toucher au « réel ». Non sauvegardé tant
@@ -27095,6 +27150,338 @@ function switchM1Tab(tab) {
   if (tab==='bilan') { computeTotals(); _m1RenderTrend(); }
 }
 document.getElementById('m1Back').addEventListener('click', closeM1);
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OUTIL BUDGET — IMPORT CSV → COLONNE RÉEL (spec CSV-0..3, Atelier 03/12/2026)
+   · 100 % client-side : le relevé ne quitte JAMAIS l'appareil, aucun accès banque.
+   · Remplit « Réel » via setVal() ; « Prévu » reste manuel (le geste).
+   · Templates figés sur 2 vrais relevés : A = banque classique FR (Latin-1, « ; »,
+     Débit/Crédit, libellés multi-lignes) ; B = néo-banque (UTF-8, « , », colonne
+     signée €, dates FR abrégées). Auto-détection générique pour les autres.
+   · Bucket __transfert__ exclu du budget (sinon virements internes = double compte).
+═══════════════════════════════════════════════════════════════════════════ */
+
+// ---- Dictionnaire de catégorisation (libellé → clé BUDGET_DEF). Spécifique d'abord. ----
+const M1_CAT_RULES = [
+  // Épargne & investissement (avant la règle « virement » générique)
+  { re:/livret\s*a\b|livret jeune|ldds|livret d[ée]veloppement/i, cat:'epargne', key:'livret_a' },
+  { re:/\bpel\b|\bcel\b|[ée]pargne logement/i,                     cat:'epargne', key:'pel' },
+  { re:/assurance.?vie|linxea|nalo|yomoni|afer|boursorama vie/i,   cat:'epargne', key:'assurance_v' },
+  { re:/\bpea\b|trade republic|degiro|bourse direct|\betoro|boursobourse|scalable/i, cat:'epargne', key:'pea' },
+  { re:/\bper\b|retraite|pr[ée]fon/i,                              cat:'epargne', key:'per' },
+  // Revenus
+  { re:/salaire|\bpaye\b|\bpaie\b|r[ée]mun[ée]ration|traitement|vir.*salaire/i, cat:'revenus', key:'salaire' },
+  { re:/prime|bonus|int[ée]ressement|participation/i,              cat:'revenus', key:'prime' },
+  { re:/freelance|honoraire|auto.?entrepreneur|stripe|shine|qonto vir/i, cat:'revenus', key:'freelance' },
+  { re:/\bcaf\b|p[ôo]le emploi|allocation|\bapl\b|\brsa\b|aide|caisse d.allocation/i, cat:'revenus', key:'aides' },
+  // Charges fixes
+  { re:/loyer|cr[ée]dit immo|pr[êe]t habitat|foncia|nexity|bailleur|\bscpi\b/i, cat:'fixes', key:'loyer' },
+  { re:/\bedf\b|engie|totalenergies|total [ée]nergies|ohm energie|\b[ée]lec|\bgaz\b|\beni\b|mint energie|primeo|eau\b|veolia|suez/i, cat:'fixes', key:'elec' },
+  { re:/\bfree\b|free mobile|free telecom|orange|\bsfr\b|bouygues|sosh|red by|bbox|freebox|internet|forfait mobile/i, cat:'fixes', key:'internet' },
+  { re:/maif|macif|\baxa\b|matmut|\bgmf\b|predica|allianz|groupama|mutuelle|assurance|april|direct assurance|pr[ée]voyance/i, cat:'fixes', key:'assurance' },
+  { re:/cr[ée]dit auto|\bloa\b|\blld\b|financement auto|sofinco|cetelem|cofidis/i, cat:'fixes', key:'credit_auto' },
+  { re:/netflix|spotify|disney|canal\+?|deezer|crunchyroll|youtube premium|icloud|apple\.com\/bill|apple\.com\/bil|prime video|amazon prime|basic.?fit|fitness park|cezam|salle de sport|abonnement|globe trotter/i, cat:'fixes', key:'abos' },
+  // Charges variables
+  { re:/carrefour|leclerc|lidl|auchan|monoprix|intermarch|franprix|casino|super ?u|\bu express|\bcora\b|\baldi\b|grand frais|picard|\bb&m\b|biocoop|davinci/i, cat:'variables', key:'courses' },
+  { re:/uber ?eats|deliveroo|just eat|restaurant|brasserie|\bmcdo|mcdonald|burger|\bkfc\b|starbucks|boulangerie|pizza|sushi|cantine|buffet|shinjuku|\bresto\b/i, cat:'variables', key:'resto' },
+  { re:/\bsncf\b|\bratp\b|navigo|\buber\b|\bbolt\b|total access|\besso\b|station|carburant|essence|vinci autoroute|autoroute|p[ée]age|blablacar|parking|velib|\blime\b/i, cat:'variables', key:'transport' },
+  { re:/zara|h&m|uniqlo|decathlon|\basos\b|primark|kiabi|celio|vinted|zalando|\bshein\b|dressing|v[êe]tement/i, cat:'variables', key:'vetements' },
+  { re:/pharmacie|doctolib|laboratoire|\bm[ée]decin|dentiste|opticien|h[ôo]pital|\bameli\b|kin[ée]|biologie/i, cat:'variables', key:'sante' },
+  { re:/\bugc\b|path[ée]|cin[ée]ma|\bfnac\b|\bsteam\b|playstation|nintendo|loisir|concert|spectacle|mus[ée]e|amicale/i, cat:'variables', key:'loisirs' },
+  { re:/\b[ée]cole\b|cr[èe]che|cantine scolaire|p[ée]riscolaire|\benfant/i, cat:'variables', key:'enfants' },
+];
+// Mouvements internes entre comptes du titulaire / vers ses sociétés → exclus du budget.
+const M1_TRANSFER_RE = /^to\s|^vir(ement)?\b|vir inst|virement (à|a|[ée]mis|en votre faveur|interne)|envoy[ée] par|vers belson|de m\.? *belson|belson djordan|bel holding|sci m&b|m&b property|ca djordan|revolut|transfert|paiement envoy[ée]/i;
+
+const M1_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 3h9l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 13h6M8 17h5"/></svg>';
+const M1_MONTHS_FR = { 'janv':0,'févr':1,'fevr':1,'mars':2,'avr':3,'mai':4,'juin':5,'juil':6,'août':7,'aout':7,'sept':8,'oct':9,'nov':10,'déc':11,'dec':11 };
+
+// ---- Normalisation montant : retire espace/NBSP/espace fine/€, virgule→point. ----
+function _m1Num(s){
+  if (s == null) return NaN;
+  s = String(s).replace(/[\s  €€]/g,'').replace(/−/g,'-');
+  if (s === '' || s === '-') return NaN;
+  return parseFloat(s.replace(',', '.'));
+}
+function _m1MonthFr(w){ w = w.toLowerCase().replace(/\.$/,''); for (const k in M1_MONTHS_FR) { if (w.indexOf(k)===0) return M1_MONTHS_FR[k]; } return null; }
+// ---- Dates FR : JJ/MM/AAAA · JJ-MM-AAAA · AAAA-MM-JJ · « 1 nov. 2026 ». ----
+function _m1Date(s){
+  s = String(s||'').trim(); let m;
+  if (m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)) return { d:+m[1], mo:+m[2]-1, y:+m[3] };
+  if (m = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/))   return { d:+m[1], mo:+m[2]-1, y:+m[3] };
+  if (m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))   return { y:+m[1], mo:+m[2]-1, d:+m[3] };
+  if (m = s.match(/^(\d{1,2})\s+(\S+)\s+(\d{4})/))   { const mo=_m1MonthFr(m[2]); if (mo!=null) return { d:+m[1], mo, y:+m[3] }; }
+  return null;
+}
+function _m1DetectSep(text){
+  const lines = text.split(/\r?\n/).filter(l=>l.trim()).slice(0,30);
+  let best=';', score=-1;
+  [';',',','\t'].forEach(sep=>{ const avg = lines.reduce((a,l)=>a+(l.split(sep).length-1),0)/(lines.length||1); if (avg>score){ score=avg; best=sep; } });
+  return best;
+}
+// ---- Parseur type RFC-4180 : gère guillemets, séparateur et sauts de ligne DANS un champ. ----
+function _m1ParseCSV(text, sep){
+  text = text.replace(/\r\n?/g,'\n');
+  const rows=[]; let row=[], field='', q=false, i=0;
+  while (i < text.length) {
+    const c = text[i];
+    if (q) {
+      if (c==='"') { if (text[i+1]==='"') { field+='"'; i+=2; continue; } q=false; i++; continue; }
+      field+=c; i++; continue;
+    }
+    if (c==='"') { q=true; i++; continue; }
+    if (c===sep) { row.push(field); field=''; i++; continue; }
+    if (c==='\n') { row.push(field); rows.push(row); row=[]; field=''; i++; continue; }
+    field+=c; i++;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+// ---- Repère la ligne d'en-tête (préambule variable) + mappe les colonnes. ----
+function _m1MapColumns(rows){
+  for (let i=0; i<Math.min(rows.length,40); i++){
+    const cells = rows[i].map(c=>String(c).toLowerCase().trim());
+    const find = re => cells.findIndex(c=>re.test(c));
+    const dateCol  = find(/\bdate\b|date d.op/);
+    const debitCol = find(/^d[ée]bit|d[ée]bit euros/);
+    const creditCol= find(/^cr[ée]dit|cr[ée]dit euros/);
+    const amtCol   = find(/montant|argent (entrant|sortant)/);
+    const labelCol = find(/libell|description|nature|intitul|motif/); // PAS « opération » : matcherait « Date d'opération »
+    const hasAmt = amtCol>=0 || (debitCol>=0 && creditCol>=0);
+    if (dateCol>=0 && hasAmt) {
+      return { idx:i, dateCol, labelCol: labelCol>=0?labelCol:(dateCol===0?1:0), debitCol, creditCol, amtCol };
+    }
+  }
+  return null;
+}
+// ---- Catégorisation : règles apprises d'abord, puis dictionnaire, puis transfert. ----
+function _m1Rules(){ try { return spaceStorage.get(getCurrentSpaceId(),'t1rules','v1',{}) || {}; } catch(e){ return {}; } }
+function _m1Norm(s){ return String(s||'').toLowerCase().replace(/[0-9]+/g,'').replace(/[^a-zàâäéèêëîïôûùüç\s&]/g,' ').replace(/\s+/g,' ').trim().slice(0,40); }
+function m1Categorize(label){
+  const L = String(label||'').replace(/\s+/g,' ').trim();
+  const learned = _m1Rules()[_m1Norm(L)];
+  if (learned) { const p=learned.split(':'); return { cat:p[0], key:p[1] }; }
+  for (const r of M1_CAT_RULES) if (r.re.test(L)) return { cat:r.cat, key:r.key };
+  if (M1_TRANSFER_RE.test(L)) return { transfer:true };
+  return null;
+}
+function _m1Learn(log){
+  try { const r=_m1Rules(); log.ops.forEach(o=>{ if (o.kind==='applied' && o.key) r[_m1Norm(o.label)] = o.cat+':'+o.key; });
+        spaceStorage.set(getCurrentSpaceId(),'t1rules','v1',r); } catch(e){}
+}
+
+// ---- Journal d'import : hors t1Data (ne pollue pas le store de saisie). ----
+function loadImpLog(){ try { return spaceStorage.get(getCurrentSpaceId(),'t1imp',t1Suffix(),null); } catch(e){ return null; } }
+function saveImpLog(log){ try { spaceStorage.set(getCurrentSpaceId(),'t1imp',t1Suffix(),log); } catch(e){} }
+
+// ---- Écrit « Réel » depuis le journal : agrège par clé, réécrit chaque clé gérée. ----
+function m1ApplyLog(log){
+  const sums={}, catOf={};
+  log.ops.forEach(o=>{ if (o.kind==='applied' && o.key){ const id=o.cat+':'+o.key; sums[id]=(sums[id]||0)+Math.abs(o.amount); catOf[id]=o.cat; } });
+  log.managed = log.managed || {};
+  Object.keys(sums).forEach(id=>{ log.managed[id]=catOf[id]; });
+  Object.keys(log.managed).forEach(id=>{
+    const p=id.split(':'), cat=p[0], key=p[1], s=sums[id]||0;
+    setVal(key, 'reel', s>0 ? String(Math.round(s)) : '', cat); // RÉCONCILIATION : import = source des catégories importées
+  });
+  log.appliedKeys = Object.keys(sums);
+}
+function m1MarkImported(){
+  const log = loadImpLog(); if (!log) return;
+  (log.appliedKeys||[]).forEach(id=>{ const key=id.split(':')[1];
+    const inputs=document.querySelectorAll('[data-key="'+key+'"] .num-input'); if (inputs[1]) inputs[1].classList.add('m1-imp'); });
+}
+
+// ---- Lecture fichier : décodage BINAIRE (UTF-8 sinon Windows-1252). ----
+function m1HandleFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    let text;
+    try { text = new TextDecoder('utf-8',{fatal:true}).decode(reader.result); if (text.indexOf('�')>=0) throw 0; }
+    catch(_) { text = new TextDecoder('windows-1252').decode(reader.result); }
+    try { m1ProcessText(text, file.name); }
+    catch(e){ alert("Je n'ai pas réussi à lire ce relevé. Vérifie que c'est bien un export CSV."); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+function m1ProcessText(text, fileName){
+  const sep  = _m1DetectSep(text);
+  const rows = _m1ParseCSV(text, sep);
+  const map  = _m1MapColumns(rows);
+  if (!map) { alert("Format non reconnu : je ne retrouve pas les colonnes Date / Libellé / Montant. (Un écran de correspondance manuelle arrivera.)"); return; }
+
+  const raw=[];
+  for (let i=map.idx+1; i<rows.length; i++){
+    const cells = rows[i]; if (!cells || !cells.length) continue;
+    const first = String(cells[0]||'').trim();
+    if (!first || /^-{3,}$/.test(first) || /^total/i.test(first)) continue; // dividers / pied
+    const date = _m1Date(cells[map.dateCol]); if (!date) continue;
+    let amount;
+    if (map.debitCol>=0 && map.creditCol>=0) { const d=_m1Num(cells[map.debitCol]), c=_m1Num(cells[map.creditCol]);
+      amount = (!isNaN(c)&&c!==0) ? c : (!isNaN(d)&&d!==0 ? -d : 0); }
+    else amount = _m1Num(cells[map.amtCol]);
+    if (!amount || isNaN(amount)) continue;
+    const label = String(cells[map.labelCol]!=null?cells[map.labelCol]:'').replace(/\s+/g,' ').trim();
+    raw.push({ id: date.y+'-'+date.mo+'-'+date.d+'|'+label+'|'+amount, date, label, amount });
+  }
+  if (!raw.length) { alert("Aucune opération datée trouvée dans ce fichier."); return; }
+
+  // Choix du mois cible (le relevé peut couvrir un autre mois que celui affiché).
+  const byYm={}; raw.forEach(o=>{ const k=o.date.y+'_'+o.date.mo; (byYm[k]=byYm[k]||[]).push(o); });
+  let ym = t1Year+'_'+t1Month;
+  if (!byYm[ym]) {
+    let dom=null, mx=0; for (const k in byYm) if (byYm[k].length>mx){ mx=byYm[k].length; dom=k; }
+    const p=dom.split('_'), dy=+p[0], dm=+p[1];
+    if (!confirm('Ce relevé couvre ' + MONTHS[dm] + ' ' + dy + '. L’importer dans ce mois ?')) return;
+    if (!_m1Carried) saveT1();
+    t1Year=dy; t1Month=dm; renderMonth(); ym=dom;
+  }
+  const monthOps = byYm[ym];
+
+  // Fusionne avec un éventuel import existant du même mois (ex. CA + Revolut), dédup par hash.
+  let log = loadImpLog();
+  if (!log || log.ym !== ym) log = { importedAt:Date.now(), ym, files:[], ops:[], managed:{} };
+  const seen = new Set(log.ops.map(o=>o.id));
+  let added=0;
+  monthOps.forEach(o=>{
+    if (seen.has(o.id)) return; seen.add(o.id); added++;
+    const c = m1Categorize(o.label);
+    if (c && c.transfer) o.kind='transfer';
+    else if (c) { o.kind='applied'; o.cat=c.cat; o.key=c.key; }
+    else o.kind='review';
+    log.ops.push(o);
+  });
+  if (log.files.indexOf(fileName)<0) log.files.push(fileName);
+  log.importedAt = Date.now();
+  m1ApplyLog(log);
+  saveImpLog(log);
+  renderMonth();
+  const toReview = log.ops.filter(o=>o.kind==='review').length;
+  const transfers= log.ops.filter(o=>o.kind==='transfer').length;
+  if (toReview || transfers) setTimeout(m1OpenReview, 250);
+}
+
+// ---- Barre d'import (dans #saisieWrap). États : vierge / importé. ----
+function m1RenderImportBar(){
+  _m1ImportEnsure();
+  const bar = document.getElementById('m1ImportBar'); if (!bar) return;
+  const log = loadImpLog();
+  if (!log || !log.ops.length) {
+    bar.innerHTML =
+      '<div class="ico">'+M1_ICON+'</div>'+
+      '<div class="txt"><b>Importer ton relevé bancaire</b>'+
+      '<span>Tu exportes ton relevé en CSV depuis ta banque, tu l’importes ici. FINEA remplit la colonne <b>Réel</b> toute seule — <b>aucun accès à ta banque</b>, le fichier ne quitte pas l’appareil.</span></div>'+
+      '<div class="act"><button class="btn-i" onclick="document.getElementById(\'m1ImportFile\').click()">Importer un CSV</button></div>';
+    return;
+  }
+  const applied  = log.ops.filter(o=>o.kind==='applied').length;
+  const toReview = log.ops.filter(o=>o.kind==='review').length;
+  const transfers= log.ops.filter(o=>o.kind==='transfer').length;
+  const badge = toReview + transfers;
+  bar.innerHTML =
+    '<div class="ico">'+M1_ICON+'</div>'+
+    '<div class="txt"><b>Relevé de '+MONTHS[t1Month]+' importé</b>'+
+    '<span><span class="ok">'+applied+' opération'+(applied>1?'s':'')+' classée'+(applied>1?'s':'')+' en Réel</span>'+
+    (transfers?' · '+transfers+' virement'+(transfers>1?'s':'')+' interne'+(transfers>1?'s':'')+' ignoré'+(transfers>1?'s':''):'')+
+    ' · FINEA n’a aucun accès à ta banque.</span></div>'+
+    '<div class="act">'+
+    (badge?'<button class="btn-v" onclick="m1OpenReview()">Vérifier le classement · '+badge+'</button>':'')+
+    '<button class="btn-re" onclick="document.getElementById(\'m1ImportFile\').click()">Réimporter / ajouter un relevé</button>'+
+    '</div>';
+}
+
+// ---- Écran « Vérifier le classement » (le geste) : à ranger + virements ignorés. ----
+let _m1ReviewLog = null;
+function m1EnvOptions(sel){
+  const groups = { revenus:'Revenus', fixes:'Charges fixes', variables:'Charges variables', epargne:'Épargne & Investissement' };
+  let h = '<option value="__skip__"'+(sel==='__skip__'?' selected':'')+'>— À ranger —</option>'+
+          '<option value="__transfer__"'+(sel==='__transfer__'?' selected':'')+'>Virement interne (ignorer)</option>';
+  for (const cat in groups) {
+    h += '<optgroup label="'+groups[cat]+'">';
+    BUDGET_DEF[cat].filter(r=>!r.custom).forEach(r=>{ const v=cat+':'+r.key; h += '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+r.label+'</option>'; });
+    h += '</optgroup>';
+  }
+  return h;
+}
+function m1OpenReview(){
+  const log = loadImpLog(); if (!log) return;
+  _m1ReviewLog = log;
+  const review    = log.ops.filter(o=>o.kind==='review');
+  const transfers = log.ops.filter(o=>o.kind==='transfer');
+  const dfmt  = o => String(o.date.d).padStart(2,'0')+' '+MONTHS[o.date.mo].slice(0,3).toLowerCase()+'.';
+  const money = o => (o.amount<0?'−':'+')+Math.round(Math.abs(o.amount))+' €';
+  const txHtml = (o, defSel) => '<div class="m1tx"><div class="amt">'+money(o)+'</div>'+
+    '<div class="d"><b>'+_escapeHtml(o.label).slice(0,46)+'</b><span>'+dfmt(o)+'</span></div>'+
+    '<select data-op="'+_escapeHtml(o.id)+'">'+m1EnvOptions(defSel)+'</select></div>';
+  let h = '<div class="m1rev-sec">À ranger · '+review.length+'</div>';
+  h += review.length ? review.map(o=>txHtml(o, o.key?(o.cat+':'+o.key):'__skip__')).join('')
+                     : '<div class="m1tx"><div class="d"><span>Tout est rangé 🎉</span></div></div>';
+  if (transfers.length) { h += '<div class="m1rev-sec">Virements internes (ignorés) · '+transfers.length+'</div>';
+    h += transfers.map(o=>txHtml(o,'__transfer__')).join(''); }
+  document.getElementById('m1RevBody').innerHTML = h;
+  document.getElementById('m1ReviewOverlay').classList.add('active');
+}
+function m1ConfirmReview(){
+  const log = _m1ReviewLog; if (!log) return;
+  document.querySelectorAll('#m1RevBody select[data-op]').forEach(sel=>{
+    const op = log.ops.find(o=>o.id===sel.getAttribute('data-op')); if (!op) return;
+    const v = sel.value;
+    if (v==='__skip__') { op.kind='review'; op.cat=null; op.key=null; }
+    else if (v==='__transfer__') { op.kind='transfer'; op.cat=null; op.key=null; }
+    else { const p=v.split(':'); op.kind='applied'; op.cat=p[0]; op.key=p[1]; }
+  });
+  m1ApplyLog(log); saveImpLog(log); _m1Learn(log);
+  renderMonth(); m1CloseReview();
+}
+function m1CloseReview(){ const o=document.getElementById('m1ReviewOverlay'); if (o) o.classList.remove('active'); }
+function m1AfterRender(){ try { m1RenderImportBar(); m1MarkImported(); } catch(e){} }
+
+// ---- Injection unique : CSS + overlay review + binding du file input. ----
+function _m1ImportEnsure(){
+  if (window._m1ImpReady) return; window._m1ImpReady = true;
+  const css = document.createElement('style'); css.id='m1ImportCSS'; css.textContent =
+   '.m1-import{display:flex;align-items:center;gap:14px;margin-bottom:16px;background:linear-gradient(180deg,#fff,#fbfaf6);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:14px 16px}'+
+   '.m1-import .ico{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--navy);color:var(--gold);display:grid;place-items:center}'+
+   '.m1-import .ico svg{width:22px;height:22px}'+
+   '.m1-import .txt{flex:1;min-width:0}.m1-import .txt b{font-size:14px;color:var(--navy);font-weight:700}'+
+   '.m1-import .txt span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.45}'+
+   '.m1-import .txt .ok{color:#2E7D5B;font-weight:600}'+
+   '.m1-import .act{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}'+
+   '.m1-import .btn-v{background:var(--gold);color:var(--navy);border:none;font-family:inherit;font-weight:700;font-size:12.5px;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}'+
+   '.m1-import .btn-i{background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:600;font-size:12.5px;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}'+
+   '.m1-import .btn-re{background:none;border:none;color:var(--ink-soft);font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}'+
+   '.num-input.m1-imp{box-shadow:inset 0 0 0 1.5px var(--gold);border-radius:7px}'+
+   '#m1ReviewOverlay{position:fixed;inset:0;background:rgba(10,31,68,.55);z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px}'+
+   '#m1ReviewOverlay.active{display:flex}'+
+   '.m1rev{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.5)}'+
+   '.m1rev-h{background:var(--cream-warm);padding:15px 18px;border-bottom:1px solid var(--line);position:sticky;top:0}'+
+   '.m1rev-h .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}'+
+   '.m1rev-h h3{font-family:var(--display,"Cormorant Garamond",serif);font-size:21px;font-weight:700;color:var(--navy);margin-top:3px}'+
+   '.m1rev-h p{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.45}'+
+   '.m1rev-sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);padding:12px 18px 4px}'+
+   '.m1tx{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px solid var(--line)}'+
+   '.m1tx .amt{font-family:var(--display,"Cormorant Garamond",serif);font-size:17px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;flex:0 0 auto;width:62px}'+
+   '.m1tx .d{flex:1;min-width:0}.m1tx .d b{font-size:12.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+   '.m1tx .d span{font-size:11px;color:#9a958c}'+
+   '.m1tx select{flex:0 0 auto;max-width:150px;font-family:inherit;font-size:12px;color:var(--navy);background:var(--cream-warm);border:1px solid var(--line);border-radius:8px;padding:7px 8px}'+
+   '.m1rev-f{padding:14px 18px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}'+
+   '.m1rev-f .confirm{flex:1;background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:600;font-size:14px;padding:13px;border-radius:11px;cursor:pointer}'+
+   '.m1rev-f .cancel{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:11px;padding:13px 16px;cursor:pointer;font-family:inherit}'+
+   '@media(max-width:520px){.m1-import{flex-wrap:wrap}.m1-import .txt{flex:1 1 60%}.m1-import .act{flex:1 1 100%;flex-direction:row;justify-content:flex-end;align-items:center;margin-top:2px}.m1tx select{max-width:118px}}';
+  document.head.appendChild(css);
+
+  const ov = document.createElement('div'); ov.id='m1ReviewOverlay';
+  ov.innerHTML = '<div class="m1rev"><div class="m1rev-h"><div class="k">Le geste · ton rendez-vous mensuel</div>'+
+    '<h3>Dans quelle enveloppe ?</h3><p>FINEA propose, tu décides. Une fois rangées, elles remplissent la colonne Réel. FINEA décrit tes chiffres — jamais quoi acheter ou placer.</p></div>'+
+    '<div id="m1RevBody"></div>'+
+    '<div class="m1rev-f"><button class="cancel" onclick="m1CloseReview()">Plus tard</button><button class="confirm" onclick="m1ConfirmReview()">Ranger et continuer →</button></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e=>{ if (e.target===ov) m1CloseReview(); });
+
+  const fi = document.getElementById('m1ImportFile');
+  if (fi) fi.addEventListener('change', e=>{ const f=e.target.files && e.target.files[0]; if (f) m1HandleFile(f); e.target.value=''; });
+}
 
 
 /* ═══════════════════════════════════════════════
@@ -29266,11 +29653,28 @@ function renderStudio() {
 // ─── SIDEBAR ───────────────────────────────────────────────
 
 function updateSidebarStates() {
+  const niveau = currentUser ? getEffectiveNiveauId(currentUser) : 0;
   document.querySelectorAll('.studio-tool-btn').forEach(btn => {
     const tool = btn.dataset.tool;
     btn.classList.toggle('active', tool === studioActiveTool);
-    // statut
-    const statusEl = document.getElementById('status-' + tool);
+    // Offre / gating — même logique que le catalogue « tous mes outils » :
+    // ✓ Inclus si l'offre du membre couvre l'outil, sinon 🔒 + palier requis.
+    const offerEl = btn.querySelector('.studio-tool-offer');
+    if (offerEl) {
+      const min = parseInt(btn.dataset.min || '0', 10);
+      const locked = min > niveau;
+      btn.classList.toggle('tool-locked', locked);
+      if (locked) {
+        const lbl = (typeof OFFERS !== 'undefined' && OFFERS[min]) ? OFFERS[min].label : '';
+        offerEl.className = 'studio-tool-offer lk';
+        offerEl.textContent = '🔒 ' + lbl;
+      } else {
+        offerEl.className = 'studio-tool-offer inc';
+        offerEl.textContent = 'Inclus';
+      }
+    }
+    // statut de complétion (outils T-* uniquement)
+    const statusEl = tool ? document.getElementById('status-' + tool) : null;
     if (!statusEl) return;
     const data = getStudioData()[tool] || {};
     if (data._completed) {
@@ -33386,7 +33790,7 @@ const QUICK_GUIDES = {
   },
   studio: {
     eyebrow: 'Studio · Guide rapide',
-    title: 'Bienvenue dans Studio · 6 outils',
+    title: 'Bienvenue dans Studio',
     intro: 'Le Studio rassemble les outils pratiques : désendettement, sécurité, trajectoire, salaire réel, projet de vie, transition pro.',
     steps: [
       ['Choisis un outil', 'Utilise la colonne de gauche : chaque outil répond à une question concrète et limitée.'],
@@ -34005,7 +34409,7 @@ function renderOfferOverlay() {
 
 function _offerCardFeatures(lvl, scope) {
   if (lvl === 1) return ['Diagnostic + Score 50%', 'Mon Bilan (PDF)', 'Budget mensuel'];
-  if (lvl === 2) return ['Tout Déclic', 'Score 100% + Studio 6 outils', 'Comparateur d\'Enveloppes', 'Dashboard de base'];
+  if (lvl === 2) return ['Tout Déclic', 'Score 100% + Studio', 'Comparateur d\'Enveloppes', 'Dashboard de base'];
   if (lvl === 3) return ['Tout Fondation', 'Bilan Patrimonial + Stress Test', 'Achat vs Location + Simulateur Fiscal', 'Dashboard complet + Le Rituel', scope !== 'solo' ? `Espace ${scope === 'duo' ? 'Duo' : 'Foyer'} + Foyer Étendu` : 'Espaces Duo/Foyer disponibles'];
   if (lvl === 4) return ['Tout Maîtrise', 'Score 360° + Patrimoine 360°', 'Cockpit Décision + Fiscalité Pluriannuelle', 'Architecture de Transmission + Decision OS', 'Cercle Architecte (places limitées)'];
   return [];
@@ -39565,7 +39969,7 @@ const NAV_REGISTRY = {
   s30Overlay:        { label: 'Score précision 50%',        emoji: '📊', open: () => (typeof openS30 === 'function') && openS30() },
   s60Overlay:        { label: 'Score précision 100%',       emoji: '📈', open: () => (typeof openS60 === 'function') && openS60() },
   s360Overlay:       { label: 'Score 360° holistique',      emoji: '🔮', open: () => (typeof openS360 === 'function') && openS360() },
-  studioOverlay:     { label: 'Studio · 6 outils',          emoji: '🗂️', open: () => (typeof openStudio === 'function') && openStudio('T2') },
+  studioOverlay:     { label: 'Studio',          emoji: '🗂️', open: () => (typeof openStudio === 'function') && openStudio('T2') },
   appOverlay:        { label: 'Académie', emoji: '📚', open: () => (typeof openApprendre === 'function') && openApprendre((typeof _appLastRoute === 'string' ? _appLastRoute : 'parcours')) },
   dbOverlay:         { label: 'Dashboard de base',          emoji: '🖥️', open: () => (typeof openDashBase === 'function') && openDashBase() },
   dbfOverlay:        { label: 'Dashboard complet',          emoji: '📡', open: () => (typeof openDashFull === 'function') && openDashFull() },
@@ -43941,7 +44345,7 @@ function renderDashUpsell() {
     + '<span class="dash-upsell-tx"><b>Architecte</b> débloque la transmission, le Score 360° et le Cockpit décision.</span>'
     + '<button class="dash-upsell-btn" onclick="(typeof openOfferOverlay===\'function\'?openOfferOverlay:function(){})()">Voir l\'offre</button></div>';
 }
-const DASH_TILE_SUB = { diag: 'Recalcule ton Score', m1: 'Ton budget du mois', studio: '6 outils', rituel: 'Bilan mensuel', s360: 'Vue holistique' };
+const DASH_TILE_SUB = { diag: 'Recalcule ton Score', m1: 'Ton budget du mois', studio: 'Tes outils', rituel: 'Bilan mensuel', s360: 'Vue holistique' };
 function _dashAcademieSubLine() {
   if (typeof APP_PARCOURS === 'undefined' || typeof getParcoursProgress !== 'function') return '';
   let done = 0, total = 0;
@@ -45562,7 +45966,7 @@ function renderDBFActivityRow(studioData) {
     <div class="dbf-section">
       <div class="dbf-section-head">
         <h2 class="dbf-section-title">Activité Studio</h2>
-        <span class="dbf-section-sub">État de tes 6 outils</span>
+        <span class="dbf-section-sub">État de tes outils</span>
       </div>
       <div class="dbf-tools-mini">${tilesHTML}</div>
     </div>`;
@@ -48279,7 +48683,7 @@ const MINI_COMPARE_FEATURES = {
     nextLabel: '▲ Fondation',
     title: 'En passant à ▲ Fondation, tu débloquerais aussi :',
     features: [
-      "Studio FINEA — accès complet aux 6 outils",
+      "Studio FINEA — accès complet aux outils",
       "Comparateur d'Enveloppes (Livret A · PEA · AV · PER · CTO)",
       "Bibliothèque pédagogique + Chat FINEA",
     ],
