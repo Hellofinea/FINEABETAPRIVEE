@@ -16728,8 +16728,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         </div>
         <div class="auth-field">
           <label>Mot de passe</label>
-          <input type="password" id="regPassword" placeholder="8 caractères minimum" autocomplete="new-password">
-          <div class="auth-error-msg" id="regPassErr">Minimum 8 caractères.</div>
+          <input type="password" id="regPassword" placeholder="10 caractères min., 1 majuscule, 1 chiffre" autocomplete="new-password">
+          <div class="auth-error-msg" id="regPassErr">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.</div>
         </div>
         <div class="auth-field">
           <label>Confirmer le mot de passe</label>
@@ -16788,8 +16788,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <p class="auth-form-sub">Choisis un nouveau mot de passe pour ton compte FINEA.</p>
         <div class="auth-field">
           <label>Nouveau mot de passe</label>
-          <input type="password" id="resetPassword" placeholder="8 caractères minimum" autocomplete="new-password">
-          <div class="auth-error-msg" id="resetPassErr">Minimum 8 caractères.</div>
+          <input type="password" id="resetPassword" placeholder="10 caractères min., 1 majuscule, 1 chiffre" autocomplete="new-password">
+          <div class="auth-error-msg" id="resetPassErr">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.</div>
         </div>
         <div class="auth-field">
           <label>Confirmer le mot de passe</label>
@@ -17020,8 +17020,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
             </div>
             <div class="dash-profile-field">
               <label>Nouveau mot de passe</label>
-              <input type="password" id="dashPassNew" placeholder="8 caractères minimum">
-              <div class="auth-error-msg" id="dashPassNewErr" style="display:none;color:#c44;font-size:12px;margin-top:4px;">Minimum 8 caractères.</div>
+              <input type="password" id="dashPassNew" placeholder="10 caractères min., 1 majuscule, 1 chiffre">
+              <div class="auth-error-msg" id="dashPassNewErr" style="display:none;color:#c44;font-size:12px;margin-top:4px;">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.</div>
             </div>
             <div class="dash-profile-field">
               <label>Confirmer</label>
@@ -22789,7 +22789,13 @@ async function _fineaEmailSignup(email, password, prenom, opts) {
     consent_marketing: o.consentMarketing === true,
   });
   if (r && r.ok && r.data && r.data.ok) return { ok: true, uid: r.data.user_id };
-  return { ok: false, error: (r && r.data && r.data.error) || 'signup_failed' };
+  const _err = (r && r.data && r.data.error) || 'signup_failed';
+  const _detail = (r && r.data && r.data.detail) || '';
+  // Le serveur mappe un refus de politique de mot de passe (Supabase « Password should be
+  // at least 10 characters… ») en 'signup_failed' avec détail : on le reconnaît pour afficher
+  // un message précis plutôt qu'« inscription impossible » générique.
+  if (_err === 'signup_failed' && /password/i.test(_detail)) return { ok: false, error: 'weak_password' };
+  return { ok: false, error: _err };
 }
 async function _fineaEmailSignIn(email, password) {
   try {
@@ -22820,6 +22826,19 @@ async function _fineaPwnedPassword(pw) {
     });
   } catch (_) { return false; }
 }
+/* Politique de mot de passe — DOIT refléter la config Supabase Auth (Authentication →
+   Policies : min 10 caractères + 1 minuscule + 1 MAJUSCULE + 1 chiffre). Sans cet
+   alignement, l'app acceptait un mot de passe que le serveur refusait ensuite (400
+   signup_failed « Password should be at least 10 characters… ») → inscription / reset /
+   changement de mot de passe qui « ne faisaient rien ». Retourne un message si non
+   conforme, sinon null. Un seul endroit à mettre à jour si la politique serveur change. */
+function _fineaPasswordPolicyError(pw) {
+  pw = String(pw || '');
+  if (pw.length < 10 || !/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) {
+    return 'Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.';
+  }
+  return null;
+}
 /* Établit l'identité serveur pour une inscription/connexion email.
    Retourne l'uid Supabase si OK, sinon null (→ mode local dégradé, foyer indispo). */
 async function _fineaEstablishEmailIdentity(mode, email, password, prenom, opts) {
@@ -22830,6 +22849,7 @@ async function _fineaEstablishEmailIdentity(mode, email, password, prenom, opts)
       if (su.ok) { const si = await _fineaEmailSignIn(email, password); return si.ok ? si.uid : null; }
       if (su.error === 'email_exists') { const si = await _fineaEmailSignIn(email, password); return si.ok ? si.uid : 'email_exists'; }
       if (su.error === 'pwned_password') return 'pwned_password';
+      if (su.error === 'weak_password') return 'weak_password';
       return null;
     }
     // mode login : tente la session ; si échec, migre un éventuel compte local hérité.
@@ -22928,7 +22948,8 @@ async function _fineaSubmitNewPassword() {
   clearAuthErrors();
   const p1 = (document.getElementById('resetPassword') || {}).value || '';
   const p2 = (document.getElementById('resetPasswordConfirm') || {}).value || '';
-  if (p1.length < 8) { showError('resetPassword','resetPassErr'); return; }
+  const _pwErr = _fineaPasswordPolicyError(p1);
+  if (_pwErr) { const _rm=document.getElementById('resetPassErr'); if(_rm) _rm.textContent=_pwErr; showError('resetPassword','resetPassErr'); return; }
   if (p1 !== p2)     { showError('resetPasswordConfirm','resetConfirmErr'); return; }
   const btn = document.getElementById('resetSubmit');
   if (btn) { btn.disabled = true; btn.textContent = 'Enregistrement…'; }
@@ -23112,7 +23133,8 @@ document.getElementById('registerSubmit').addEventListener('click', async () => 
   const consentMarketing = !!(_consentEl && _consentEl.checked);
   let valid = true;
   if (sessionUsers.find(u => u.email.toLowerCase() === email)) { showError('regEmail','regEmailErr'); valid = false; }
-  if (pass.length < 8)  { const _pm=document.getElementById('regPassErr'); if(_pm) _pm.textContent='Minimum 8 caractères.'; showError('regPassword','regPassErr'); valid = false; }
+  const _pwErr = _fineaPasswordPolicyError(pass);
+  if (_pwErr)  { const _pm=document.getElementById('regPassErr'); if(_pm) _pm.textContent=_pwErr; showError('regPassword','regPassErr'); valid = false; }
   if (pass !== confirm) { showError('regPasswordConfirm','regConfirmErr'); valid = false; }
   if (!valid) return;
   // Identité serveur (Supabase Auth) — indispensable pour Duo/Foyer/Cap/Partages.
@@ -23133,6 +23155,11 @@ document.getElementById('registerSubmit').addEventListener('click', async () => 
   if (_idres === 'pwned_password') { // filet serveur : mot de passe compromis détecté côté backend
     const _pm = document.getElementById('regPassErr');
     if (_pm) _pm.textContent = 'Ce mot de passe figure dans une fuite de données connue. Choisis-en un plus sûr.';
+    showError('regPassword','regPassErr'); return;
+  }
+  if (_idres === 'weak_password') { // filet serveur : politique de mot de passe non respectée
+    const _pm = document.getElementById('regPassErr');
+    if (_pm) _pm.textContent = _fineaPasswordPolicyError('');
     showError('regPassword','regPassErr'); return;
   }
   if (_idres === 'email_exists') { showError('regEmail','regEmailErr'); return; } // déjà inscrit (mot de passe différent) → utiliser Connexion
@@ -26324,7 +26351,9 @@ document.getElementById('dashSavePassword').addEventListener('click', () => {
     currentPassEl.style.borderColor = '#c44';
     valid = false;
   }
-  if (newPassEl.value.length < 8) {
+  const _pwErrDash = _fineaPasswordPolicyError(newPassEl.value);
+  if (_pwErrDash) {
+    errNew.textContent = _pwErrDash;
     errNew.style.display = 'block';
     newPassEl.style.borderColor = '#c44';
     valid = false;
