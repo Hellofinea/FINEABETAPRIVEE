@@ -19474,14 +19474,14 @@ const AXES = [
     desc: 'Maîtrise et qualité de l\'endettement',
     questions: [
       {
-        text: "Quelle part de tes revenus part chaque mois pour rembourser des crédits ?",
-        tooltip: "On parle ici de tous tes crédits cumulés (immo, conso, voiture...), en pourcentage de ce que tu gagnes chaque mois.",
+        text: "Chaque mois, le remboursement de tes crédits pèse combien sur ce que tu gagnes ?",
+        tooltip: "Additionne toutes tes mensualités de crédit (immo, auto, conso…), puis compare à tes revenus. Repère : 20 %, c'est 400 € pour 2 000 € gagnés.",
         options: [
           { text: "Aucun crédit", score: 10 },
-          { text: "Moins de 20%", score: 9 },
-          { text: "Entre 20% et 35%", score: 6 },
-          { text: "Entre 35% et 50%", score: 3 },
-          { text: "Plus de 50%", score: 0 },
+          { text: "Une petite part — moins de 20 %", score: 9 },
+          { text: "Un cinquième à un tiers — 20 à 35 %", score: 6 },
+          { text: "Un tiers à la moitié — 35 à 50 %", score: 3 },
+          { text: "La moitié ou plus — 50 % et +", score: 0 },
         ]
       },
       {
@@ -19511,13 +19511,14 @@ const AXES = [
     desc: 'Investissements et constitution de patrimoine',
     questions: [
       {
-        text: "Sur 100€ que tu gagnes, combien arrives-tu à mettre de côté ?",
+        text: "Chaque mois, quelle part de tes revenus arrives-tu vraiment à épargner ?",
+        tooltip: "Ce que tu mets réellement de côté en moyenne, une fois les dépenses passées. Repère : 10 %, c'est 200 € pour 2 000 € gagnés.",
         options: [
           { text: "Rien ou presque", score: 0 },
-          { text: "Entre 1€ et 5€", score: 3 },
-          { text: "Entre 5€ et 15€", score: 6 },
-          { text: "Entre 15€ et 25€", score: 8 },
-          { text: "Plus de 25€", score: 10 },
+          { text: "Un petit peu — jusqu'à 5 %", score: 3 },
+          { text: "Une part correcte — 5 à 15 %", score: 6 },
+          { text: "Une bonne part — 15 à 25 %", score: 8 },
+          { text: "Un quart ou plus — 25 % et +", score: 10 },
         ]
       },
       {
