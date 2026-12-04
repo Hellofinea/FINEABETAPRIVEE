@@ -42694,36 +42694,30 @@ function _appAnalytics(event, data) {
   } catch (_) {}
 }
 /* ─── Flush serveur de l'instrumentation (batch, best-effort, non bloquant) ───
-   Envoie les événements accumulés vers le même endpoint que le feedback (Google
-   Sheet), avec type:'analytics'. no-cors → on ne peut pas confirmer la réception,
-   c'est acceptable pour de l'analytique bêta. Déclenché périodiquement et à la
-   fermeture de l'onglet (sendBeacon survit à l'unload). */
+   Envoie les événements accumulés vers Supabase (submit-feedback, kind:'event',
+   lot dans meta.events). keepalive à la fermeture d'onglet (sendBeacon ne peut pas
+   porter l'en-tête Authorization requis par verify_jwt). */
 function _appAnalyticsFlush(useBeacon) {
   let outbox;
   try { outbox = JSON.parse(localStorage.getItem('finea_analytics_outbox') || '[]'); } catch (_) { outbox = []; }
   if (!outbox.length) return;
-  // Endpoint absent ou mode dev : on purge quand même pour éviter l'accumulation infinie.
-  if (typeof FB_ENDPOINT === 'undefined' || (typeof FB_DEV_MODE !== 'undefined' && FB_DEV_MODE)) {
+  // Backend coupé : on purge quand même pour éviter l'accumulation infinie.
+  if (typeof _fineaFeedbackPost !== 'function' || !FINEA_CONFIG.BACKEND_ENABLED || !FINEA_CONFIG.FUNCTIONS_BASE) {
     try { localStorage.removeItem('finea_analytics_outbox'); } catch (_) {}
     return;
   }
   const payload = {
-    type: 'analytics',
-    events: outbox,
-    testerEmail: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || 'anonymous',
+    source: 'app',
+    type: 'event',
+    section: 'analytics',
+    demoUser: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || 'anonymous',
     demoLevel: (typeof currentUser !== 'undefined' && currentUser && currentUser.niveauId != null) ? currentUser.niveauId : '',
     url: location.href,
     ua: navigator.userAgent,
-    timestamp: new Date().toISOString(),
+    meta: { events: outbox },
   };
   try {
-    const fd = new FormData();
-    fd.append('payload', JSON.stringify(payload));
-    if (useBeacon && navigator.sendBeacon) {
-      navigator.sendBeacon(FB_ENDPOINT, fd);
-    } else {
-      fetch(FB_ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true });
-    }
+    _fineaFeedbackPost(payload, { keepalive: !!useBeacon });
     localStorage.removeItem('finea_analytics_outbox');   // envoyé (best-effort)
   } catch (_) { /* on garde l'outbox pour la prochaine tentative */ }
 }
@@ -48034,8 +48028,34 @@ if (mobileNavToggle && mobileNavDrawer) {
 // Endpoint Apps Script Web App.
 // Laisse vide pendant les tests : le feedback est loggé en console sans être envoyé.
 // Quand le Google Apps Script est déployé, colle ici l'URL /exec.
-const FB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmBELfLvnrVd1-HQ7RJOf1kNfuSZzw1Yvb8CkjuC5ZI-IzRtig4DbDhwzamgmpvqQH/exec';
-const FB_DEV_MODE = !FB_ENDPOINT;
+/* Déprécié : les retours ne passent PLUS par Google Sheet. Ils vont dans Supabase
+   via l'Edge Function submit-feedback (RLS deny-all, lecture réservée au fondateur
+   par get-feedback). FB_ENDPOINT est neutralisé mais conservé pour compat. */
+const FB_ENDPOINT = '';                               // neutralisé (plus d'envoi Google Sheet)
+const FB_DEV_MODE = !FINEA_CONFIG.BACKEND_ENABLED;    // true seulement si backend coupé
+
+function _fbHeaders(){
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + FINEA_CONFIG.SUPABASE_ANON_KEY,
+    'apikey': FINEA_CONFIG.SUPABASE_ANON_KEY,
+  };
+}
+/* Envoi d'un retour vers Supabase (Edge Function submit-feedback). JSON + clé anon
+   (un JWT valide → verify_jwt OK). keepalive pour survivre à la fermeture d'onglet. */
+async function _fineaFeedbackPost(payload, opts){
+  opts = opts || {};
+  if (!FINEA_CONFIG.BACKEND_ENABLED || !FINEA_CONFIG.FUNCTIONS_BASE) {
+    try { console.log('[FINEA feedback · offline]', payload); } catch(_){}
+    return { ok:false, offline:true };
+  }
+  const url = FINEA_CONFIG.FUNCTIONS_BASE + '/submit-feedback';
+  const body = JSON.stringify(Object.assign({ environment: FINEA_CONFIG.ENVIRONMENT }, payload));
+  try {
+    const res = await fetch(url, { method:'POST', headers:_fbHeaders(), body, keepalive: !!opts.keepalive });
+    return { ok: res.ok, status: res.status };
+  } catch(e){ return { ok:false, error:String(e) }; }
+}
 
 const FB_TYPES = [
   { key: 'bug',      emoji: '🐛', label: 'Bug',        sub: "Quelque chose ne marche pas" },
@@ -48254,14 +48274,8 @@ async function fbSubmitFeedback() {
   btns.forEach(b => b.disabled = true);
 
   try {
-    if (FB_DEV_MODE) {
-      console.log('%c[FINEA Feedback · DEV MODE]', 'background:#C9A961;color:#0A1F44;padding:4px 8px;border-radius:4px;font-weight:bold;', payload);
-      await new Promise(r => setTimeout(r, 600));
-    } else {
-      const formData = new FormData();
-      formData.append('payload', JSON.stringify(payload));
-      await fetch(FB_ENDPOINT, { method: 'POST', body: formData, mode: 'no-cors' });
-    }
+    const r = await _fineaFeedbackPost(Object.assign({ source: 'app' }, payload));
+    if (!r.ok && !r.offline) throw new Error('send_failed_' + (r.status || 'net'));
     if (typeof showNotification === 'function') showNotification('🙏 Merci, ton retour est arrivé !', 'success');
     closeFeedback();
   } catch (e) {
@@ -49516,27 +49530,21 @@ else _v3LandingInit();
     ov.querySelectorAll('[data-nps]').forEach(function(b){ b.addEventListener('click', function(){ pick(parseInt(b.getAttribute('data-nps'),10)); }); });
   }
 
-  // Envoie la note NPS vers la même Google Sheet que les feedbacks (via FB_ENDPOINT, type 'nps').
+  // Envoie la note NPS vers Supabase (Edge Function submit-feedback, kind 'nps').
   function sendNpsToSheet(score, feedbackText){
     try {
-      var payload = {
+      if (typeof _fineaFeedbackPost !== 'function') return;
+      _fineaFeedbackPost({
+        source: 'app',
         type: 'nps',
-        npsScore: score,
-        npsFeedback: feedbackText || '',
+        rating: score,
         message: 'NPS ' + score + '/10' + (feedbackText ? ' · ' + feedbackText : ''),
-        severity: '',
         section: 'nps',
         demoUser: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || 'anonymous',
         score: (typeof userScoreData !== 'undefined' && userScoreData && userScoreData.global) || '',
         url: location.href,
         ua: navigator.userAgent,
-        timestamp: new Date().toISOString(),
-      };
-      if (typeof FB_DEV_MODE !== 'undefined' && FB_DEV_MODE) { console.log('[FINEA NPS · DEV]', payload); return; }
-      if (typeof FB_ENDPOINT === 'undefined' || !FB_ENDPOINT) return;
-      var fd = new FormData();
-      fd.append('payload', JSON.stringify(payload));
-      fetch(FB_ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors' });
+      });
     } catch(_){}
   }
 
