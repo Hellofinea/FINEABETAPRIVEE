@@ -858,6 +858,7 @@
   .compare-table .fdot--no, .pricing-table .fdot--no { width: 8px; height: 8px; background: #d7d2c7; }
   .compare-table .fdot-txt, .pricing-table .fdot-txt { font-weight: 500; }
   .compare-table tr:last-child td { border: none; }
+  .compare-more { display: none; }
 
   /* ─── FAQ ─── */
   .faq { padding: 100px 5%; background: var(--cream); } /* Surface B : crème unique */
@@ -935,6 +936,27 @@
      Attribution serveur (table founders), rendu par _fineaRenderFounderBadges(). */
   .finea-founder-badge { color: var(--gold); font-weight: 700; margin-left: 3px; font-size: 0.92em; cursor: default; -webkit-text-stroke: 0.2px var(--gold); }
   .nav-dropdown .dd-logout { color: #c44; }
+  /* Tarifs : les sélecteurs Mensuel/Annuel et Solo/Duo/Foyer sont posés juste au-dessus des cartes
+     (le manifeste « logique économique » est remonté avant eux) — on lit le prix là où on le règle. */
+  #pricing .pricing-manifesto { margin-bottom: 40px; }
+  #pricing .pricing-scope { margin-bottom: 20px; }
+  #pricing .pricing-seg { margin-top: 0; }
+  /* Menu de verre (Liquid Glass) — mêmes atomes que .ava-menu dans l'app : verre .lg-glass, rangées 44px,
+     icônes au trait or, en-tête calme (plus de bloc navy), ressort à l'ouverture, déconnexion brique. */
+  .nav-dropdown.lg-glass { position: absolute; background: transparent; border: 0; border-radius: 20px; padding: 6px; min-width: 250px; overflow: visible;
+    box-shadow: 0 18px 50px rgba(10,31,68,.25), 0 2px 6px rgba(10,31,68,.08); }
+  .nav-dropdown.lg-glass.open { animation: ddGlassIn .28s cubic-bezier(.34,1.32,.64,1); transform-origin: top right; }
+  @keyframes ddGlassIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+  .nav-dropdown.lg-glass .nav-dropdown-head { background: none; padding: 10px 12px 8px; }
+  .nav-dropdown.lg-glass .nav-dropdown-head .dd-name { color: var(--navy); font-size: 14px; font-weight: 700; }
+  .nav-dropdown.lg-glass .nav-dropdown-head .dd-email { color: var(--ink-soft); font-size: 12px; }
+  .nav-dropdown.lg-glass .nav-dropdown-head .dd-score { background: rgba(201,169,97,.22); color: #7a5f22; }
+  .nav-dropdown.lg-glass a, .nav-dropdown.lg-glass button { min-height: 44px; padding: 11px 12px; border-radius: 13px; font: 500 14px 'DM Sans', sans-serif; color: var(--navy); }
+  .nav-dropdown.lg-glass a:hover, .nav-dropdown.lg-glass button:hover, .nav-dropdown.lg-glass a:focus-visible, .nav-dropdown.lg-glass button:focus-visible { background: rgba(10,31,68,.06); outline: none; }
+  .nav-dropdown.lg-glass svg { width: 18px; height: 18px; color: #8a6d2b; flex: 0 0 auto; }
+  .nav-dropdown.lg-glass .dd-sep { height: .5px; background: rgba(10,31,68,.12); margin: 4px 10px; }
+  .nav-dropdown.lg-glass .dd-logout, .nav-dropdown.lg-glass .dd-logout svg { color: #a3412f; }
+  .nav-dropdown.lg-glass .dd-badge { margin-left: auto; }
 
   /* ═══════════════════════════════════════════════
      AUTH MODAL
@@ -3322,6 +3344,9 @@
 .m1-section-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--navy); padding: 16px 20px 8px; }
 
 .budget-row { display: grid; grid-template-columns: 1fr 120px 120px 120px; gap: 12px; padding: 8px 20px; align-items: center; border-bottom: 1px solid var(--line); }
+/* « Repris de mon épargne » : ligne déduite du total épargne (épargne nette). */
+.budget-row--neg .row-label span { color: #a3412f; }
+.budget-row--neg .row-label span::before { content: '− '; }
 .budget-row:last-child { border-bottom: none; }
 .row-label { font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 6px; min-width: 0; }
 .row-label > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -3388,6 +3413,22 @@
 .m1-navcard-big { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1; margin-top: 6px; }
 .m1-navcard-side { text-align: right; font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.6; white-space: nowrap; }
 .m1-navcard-side b { color: #fff; font-weight: 700; }
+.m1-navcard-ok { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #8FD3B2; }
+.m1-navcard-ok .ficon { width: 13px; height: 13px; }
+.m1-navcard-ok[hidden], .m1-carry[hidden] { display: none; }
+/* Un [hidden] doit gagner sur les display:grid/flex des blocs du Budget (« Voir mes cibles » ne faisait que changer de libellé). */
+#m1Overlay [hidden] { display: none !important; }
+/* Report du mois précédent + case « Reporter » (Budget de paie à paie). */
+.m1-report { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; background: var(--cream-warm); border: 1px dashed #d8c9a6; border-radius: 14px; padding: 12px 16px; }
+.m1-report .l { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--navy); }
+.m1-report .l span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; }
+.m1-report .v { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.m1-report .lnk { background: none; border: none; color: #8a6d2b; font: 600 12.5px 'DM Sans', sans-serif; cursor: pointer; padding: 6px 2px; white-space: nowrap; }
+.m1-report input { width: 120px; height: 40px; border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; font: 600 16px 'DM Sans', sans-serif; color: var(--navy); background: #fff; }
+.m1-report .ok-btn { background: var(--navy); color: #fff; border: none; border-radius: 9px; height: 40px; padding: 0 14px; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+.m1-carry { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; cursor: pointer; }
+.m1-carry input { width: 19px; height: 19px; accent-color: var(--navy); margin-top: 1px; flex: 0 0 auto; }
+.m1-carry b { display: block; color: var(--navy); font-size: 13.5px; }
 .m1-navcard-rate { display: flex; align-items: baseline; gap: 8px; }
 .m1-navcard-rate strong { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1; }
 .m1-navcard-rate span { font-size: 12px; color: rgba(255,255,255,0.65); }
@@ -3794,6 +3835,7 @@
 .s360-hero-info p { font-size: 14px; color: var(--navy); opacity: 0.65; margin-bottom: 18px; }
 .s360-badges { display: flex; gap: 10px; flex-wrap: wrap; }
 .s360-badge {
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 14px; border-radius: 100px;
   font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
 }
@@ -3828,7 +3870,8 @@
 }
 .s360-profil-card:hover { border-color: var(--gold); transform: translateY(-2px); }
 .s360-profil-card.selected { border-color: var(--gold); background: linear-gradient(135deg,#fffdf5,#fff8e7); }
-.s360-profil-card .s360-pc-icon { font-size: 28px; margin-bottom: 8px; }
+.s360-profil-card .s360-pc-icon { margin-bottom: 8px; line-height: 0; }
+.s360-profil-card .s360-pc-icon .ficon { width: 28px; height: 28px; }
 .s360-profil-card .s360-pc-title { font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
 .s360-profil-card .s360-pc-sub { font-size: 12px; color: var(--navy); opacity: 0.6; }
 
@@ -3894,7 +3937,7 @@
   background: white; border-radius: 14px; padding: 18px 20px;
   margin-bottom: 10px; border: 1px solid rgba(10,31,68,0.08);
 }
-.s360-dim-icon { font-size: 24px; text-align: center; }
+.s360-dim-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(201,169,97,0.12); color: var(--gold); }
 .s360-dim-body .s360-dim-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 3px; }
 .s360-dim-body .s360-dim-desc { font-size: 12px; color: var(--navy); opacity: 0.6; line-height: 1.5; }
 .s360-dim-badge {
@@ -4284,8 +4327,8 @@
   background: linear-gradient(135deg, #0A1F44 0%, #061533 100%);
   color: #FAF7F2;
   border-radius: 20px;
-  padding: 40px;
-  margin-bottom: 40px;
+  padding: 34px 38px;
+  margin-bottom: 26px;
   position: relative;
   overflow: hidden;
 }
@@ -12244,6 +12287,10 @@ html, body { overflow-x: hidden; }
   .compare-table table { min-width: 0; }
   .compare-table thead { display: none; }
   .compare .compare-swipe-hint { display: none; }
+  /* Téléphone : 3 critères visibles, le reste derrière « Voir tout le comparatif » (≈ −1 200 px de défilement). */
+  .compare-table:not(.is-open) tbody tr:nth-child(n+4) { display: none; }
+  .compare-more { display: block; margin: 4px auto 20px; min-height: 44px; padding: 10px 20px; border-radius: 100px;
+    border: 1px solid var(--line); background: #fff; color: var(--navy); font: 600 14px 'DM Sans', sans-serif; cursor: pointer; }
 
   .compare-table tr {
     background: white; border: 1px solid var(--line); border-radius: 14px;
@@ -13539,6 +13586,30 @@ body.architecte-open { overflow: hidden; }
   .voyage-chapter--invite { padding: 64px 28px; border-radius: 18px; }
   .journey-arc { flex-direction: column; gap: 10px; padding: 14px 20px; }
   .journey-arc .arc-arrow { transform: rotate(90deg); }
+}
+/* — Téléphone : les 4 chapitres deviennent un carrousel à balayer (≈ 1 écran au lieu de 5).
+     La carte suivante dépasse à droite : le geste se devine sans consigne. Desktop inchangé. — */
+@media (max-width: 768px) {
+  .voyage-chapters { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 6px 20px 18px; scrollbar-width: none; }
+  .voyage-chapters::-webkit-scrollbar { display: none; }
+  .voyage-chapter { flex: 0 0 86%; scroll-snap-align: start; align-content: start; align-items: start; gap: 14px;
+    padding: 26px 22px; background: #fff; border: 1px solid rgba(201,169,97,0.20) !important; border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(10,31,68,0.05); }
+  .voyage-chapter-visual, .voyage-chapter--reverse .voyage-chapter-visual { order: -1; min-height: 0; justify-content: flex-start; }
+  .voyage-art { width: 88px; height: 88px; }
+  .voyage-chapter-eyebrow { margin-bottom: 12px; }
+  .voyage-chapter-symbol { font-size: 34px; margin-bottom: 8px; }
+  .voyage-chapter-title { font-size: 29px; margin-bottom: 12px; }
+  .voyage-chapter-quote { font-size: 18px; margin-bottom: 14px; }
+  .voyage-chapter-body { line-height: 1.6; margin-bottom: 16px; }
+  .voyage-chapter--invite { margin: 0; padding: 26px 22px; border-radius: 20px; }
+  .journey-intro { margin-bottom: 20px; }
+  /* Même carrousel pour les cartes « Différence » et « Conviction » (3 cartes empilées → 1 rangée). */
+  .diff-grid, .conviction-grid { display: flex !important; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin-left: -20px; margin-right: -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  .diff-grid::-webkit-scrollbar, .conviction-grid::-webkit-scrollbar { display: none; }
+  .diff-grid > *, .conviction-grid > * { flex: 0 0 84%; scroll-snap-align: start; margin: 0 !important; }
 }
 
 /* ── Comparatif — bloc Tarifs autonome (remplace les lignes de prix coincées) ── */
@@ -15015,6 +15086,163 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
 .dweb-greet{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .dweb-badge{ display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); background:rgba(201,169,97,.16); border:1px solid rgba(201,169,97,.55); padding:5px 11px; border-radius:100px; white-space:nowrap; }
 .dweb-badge[hidden]{ display:none !important; }
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCUEIL & NAVIGATION — maquette « widgets + Liquid Glass » validée le 10/12/2026
+   H1 widgets « Ce mois-ci » + « Récemment » · H2 dock mobile en verre · H3 menu de
+   l'avatar (retour bêta) · H4 web : la même capsule, en haut au centre (remplace la
+   barre latérale cachée). Un seul composant (#mtabBar), deux positions.
+═══════════════════════════════════════════════════════════════════════════ */
+/* H1 — Ce mois-ci / Récemment */
+.dash-month{ margin:4px 0 4px; }
+.dash-sec-h{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:22px 4px 10px; }
+.dash-month > .dash-sec-h:first-child{ margin-top:6px; }
+.dash-sec-h h4{ font-family:'DM Sans',sans-serif; font-size:19px; font-weight:700; color:var(--navy); letter-spacing:-.01em; margin:0; }
+.dash-sec-h--in{ margin:22px 4px 10px; }
+.dash-sec-link{ background:none; border:0; font:600 13px 'DM Sans',sans-serif; color:#8a6d2b; cursor:pointer; padding:6px 2px; min-height:36px; }
+.dash-month-grid{ display:grid; grid-template-columns:1fr; }
+.dash-widgets{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.dash-card-w{ background:#fff; border:0; border-radius:22px; box-shadow:0 1px 2px rgba(10,31,68,.04), 0 8px 24px rgba(10,31,68,.06); }
+.dash-w{ padding:14px 14px 13px; display:flex; flex-direction:column; align-items:stretch; text-align:left; min-height:148px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; color:var(--navy); transition:transform .15s ease, box-shadow .2s ease; -webkit-tap-highlight-color:transparent; }
+.dash-w:active{ transform:scale(.97); }
+@media (hover:hover){ .dash-w:hover{ box-shadow:0 1px 2px rgba(10,31,68,.05), 0 14px 32px rgba(10,31,68,.10); } }
+.dash-w .t{ display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--ink-soft); }
+.dash-w .t .ficon{ width:15px; height:15px; color:#8a6d2b; flex:0 0 auto; }
+.dash-w .big{ font-family:'Cormorant Garamond',serif; font-size:31px; font-weight:600; color:var(--navy); line-height:1; margin-top:auto; padding-top:12px; white-space:nowrap; }
+/* Chiffres serif : jamais de chasse fixe (tabular-nums écarte les « 1 » du Cormorant : « I 2I9 »). Bloc valeur centré
+   verticalement entre l'en-tête et le bas de la carte (plus de trou au milieu sur les cartes larges du web). */
+.dash-w > :last-child{ margin-bottom:auto; }
+.dash-w .big small{ font-size:18px; }
+.dash-w .em{ font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--navy); line-height:1.1; margin-top:auto; padding-top:14px; }
+.dash-w .cap{ font-size:11.5px; color:var(--ink-soft); margin-top:4px; line-height:1.3; }
+.dash-w .ok{ display:flex; align-items:center; gap:4px; font-size:10.5px; color:#2E6B57; font-weight:600; margin-top:8px; }
+.dash-w .ok .ficon{ width:12px; height:12px; }
+.dash-w .ok--soft{ color:var(--ink-soft); font-weight:500; }
+.dash-w .bar{ display:block; height:5px; border-radius:99px; background:rgba(10,31,68,.07); margin-top:9px; overflow:hidden; }
+.dash-w .bar i{ display:block; height:100%; border-radius:99px; background:var(--gold); }
+.dash-w .bar.over i{ background:#a3412f; }
+.dash-w .days{ display:flex; gap:4px; margin-top:9px; }
+.dash-w .days i{ flex:1; height:5px; border-radius:99px; background:rgba(10,31,68,.07); }
+.dash-w .days i.f{ background:var(--gold); }
+.dash-recent-wrap[hidden], #dashSeeAll[hidden]{ display:none !important; }
+.dash-list{ overflow:hidden; border-radius:18px; }
+.dash-li{ display:flex; align-items:center; gap:12px; width:100%; padding:11px 14px; min-height:56px; position:relative; cursor:pointer; background:none; border:0; text-align:left; font-family:'DM Sans',sans-serif; -webkit-tap-highlight-color:transparent; }
+.dash-li + .dash-li::before{ content:''; position:absolute; top:0; left:56px; right:0; height:.5px; background:rgba(10,31,68,.12); }
+.dash-li:active{ background:rgba(10,31,68,.04); }
+@media (hover:hover){ .dash-li:hover{ background:rgba(10,31,68,.03); } }
+.dash-li .sq{ width:30px; height:30px; border-radius:9px; background:var(--navy); color:var(--gold); display:grid; place-items:center; flex:0 0 auto; }
+.dash-li .sq .ficon{ width:17px; height:17px; }
+.dash-li .tx{ flex:1; min-width:0; }
+.dash-li .tx b{ display:block; font-size:14.5px; font-weight:600; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dash-li .tx span{ font-size:12px; color:var(--ink-soft); }
+.dash-li .ch{ color:#b9b2a5; font-size:20px; line-height:1; }
+.dash-quiet{ display:flex; align-items:center; gap:10px; width:100%; margin:14px 0 18px; padding:12px 14px; border-radius:16px; background:rgba(201,169,97,.12); border:0;
+  font:400 12.5px 'DM Sans',sans-serif; color:var(--navy); line-height:1.4; cursor:pointer; text-align:left; }
+.dash-quiet .st{ color:#8a6d2b; font-size:15px; } .dash-quiet .tx{ flex:1; } .dash-quiet .tx b{ color:var(--navy); } .dash-quiet .ch{ color:#b39a63; font-size:20px; }
+
+/* H3 — Avatar : pastille bêta + menu de verre */
+.dweb-avatar.has-beta, .dnav-avatar-m.has-beta{ position:relative; }
+.dweb-avatar.has-beta::after, .dnav-avatar-m.has-beta::after{ content:''; position:absolute; top:-1px; right:-1px; width:10px; height:10px; border-radius:50%; background:var(--gold); border:2px solid var(--cream); }
+.lg-glass{ isolation:isolate; }
+.lg-glass::before{ content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1;
+  background:linear-gradient(180deg, rgba(255,255,255,.80), rgba(250,247,242,.72));
+  backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); }
+.lg-glass::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  border:.5px solid rgba(255,255,255,.75); box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25);
+  background:radial-gradient(120% 60% at 30% 0%, rgba(255,255,255,.55), transparent 60%); }
+.ava-menu{ position:fixed; z-index:9050; width:250px; border-radius:20px; padding:6px; box-shadow:0 18px 50px rgba(10,31,68,.25), 0 2px 6px rgba(10,31,68,.08);
+  opacity:0; visibility:hidden; transform:scale(.92) translateY(-6px); transform-origin:top right; pointer-events:none;
+  transition:opacity .18s ease, transform .28s cubic-bezier(.34,1.32,.64,1), visibility 0s linear .28s; }
+.ava-menu.open{ opacity:1; visibility:visible; transform:none; pointer-events:auto; transition:opacity .18s ease, transform .28s cubic-bezier(.34,1.32,.64,1); }
+.ava-menu .who{ padding:10px 12px 8px; font-size:12px; color:var(--ink-soft); font-family:'DM Sans',sans-serif; }
+.ava-menu .who b{ display:block; font-size:14px; color:var(--navy); }
+.ava-menu .mi{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:11px 12px; border-radius:13px; border:0; background:none; text-align:left;
+  font:500 14px 'DM Sans',sans-serif; color:var(--navy); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ava-menu .mi:hover, .ava-menu .mi:focus-visible{ background:rgba(10,31,68,.06); outline:none; }
+.ava-menu .mi svg{ width:18px; height:18px; color:#8a6d2b; flex:0 0 auto; }
+.ava-menu .mi .tag{ margin-left:auto; font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:rgba(201,169,97,.22); color:#7a5f22; padding:3px 8px; border-radius:99px; }
+.ava-menu .sep{ height:.5px; background:rgba(10,31,68,.12); margin:4px 10px; }
+.ava-menu .mi.out, .ava-menu .mi.out svg{ color:#a3412f; }
+/* Le retour bêta vit dans le menu de l'avatar : plus de bouton flottant dans l'app (la landing le garde). */
+body.finea-in-app .fb-fab{ display:none !important; }
+/* Les barres collantes de la landing (Tarifs, Score) ne restent jamais au-dessus de l'app (ex. Tarifs → « Mon espace »). */
+body.finea-in-app #pricingStickyBar, body.finea-in-app #scoreStickyBar{ display:none !important; }
+#dashLogout{ display:none !important; }   /* la déconnexion passe dans le menu de l'avatar */
+
+/* H2 + H4 — la capsule de verre (#mtabBar) : pilule active qui glisse */
+.mtab-pill{ display:none; }
+@media (max-width:768px){
+  .mtab{ border:0; padding:4px; height:58px; box-shadow:0 10px 30px rgba(10,31,68,.16), 0 1px 3px rgba(10,31,68,.08);
+    transition:height .32s cubic-bezier(.34,1.2,.64,1); }
+  .mtab::before{ border-radius:inherit; background:linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.26));
+    backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); transition:background .35s ease; }
+  .mtab::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+    border:.5px solid rgba(255,255,255,.75); box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25);
+    background:radial-gradient(120% 60% at 30% 0%, rgba(255,255,255,.55), transparent 60%); }
+  .mtab-item{ z-index:2; min-height:0; padding:0 2px; gap:2px; border-radius:26px; color:#4f4a40; }
+  .mtab-item.active{ color:var(--navy); }
+  .mtab-item.active::before{ content:none; display:none; }
+  .mtab-lbl{ transition:opacity .2s ease, height .25s ease; height:12px; line-height:12px; }
+  .mtab.is-compact{ height:48px; }
+  .mtab.is-compact .mtab-lbl{ opacity:0; height:0; }
+  /* Teinte adaptative au-dessus d'une carte navy ([data-tone="dark"]). */
+  .mtab.on-dark::before{ background:linear-gradient(180deg, rgba(10,31,68,.38), rgba(10,31,68,.52)); }
+  .mtab.on-dark::after{ border-color:rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.08); background:radial-gradient(120% 60% at 30% 0%, rgba(255,255,255,.14), transparent 60%); }
+  .mtab.on-dark .mtab-item{ color:rgba(250,247,242,.82); }
+  .mtab.on-dark .mtab-item.active{ color:#fff; }
+  .mtab.on-dark .mtab-pill{ background:rgba(255,255,255,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
+}
+@media (min-width:769px){
+  /* H4 — la barre latérale cachée disparaît : la capsule vit en haut au centre, au-dessus de tous les écrans d'app. */
+  .dash-sidebar, .dash-sidebar-open, #dashFlyout{ display:none !important; }
+  .mtab{ display:flex; position:fixed; top:9px; left:50%; transform:translateX(-50%); z-index:1500; height:46px; padding:4px; border-radius:30px;
+    box-shadow:0 10px 30px rgba(10,31,68,.14), 0 1px 3px rgba(10,31,68,.08); }
+  .mtab[hidden]{ display:none !important; }
+  .mtab::before{ content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1;
+    background:linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.42));
+    backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.04); }
+  .mtab::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+    border:.5px solid rgba(255,255,255,.75); box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(10,31,68,.06);
+    background:radial-gradient(120% 60% at 30% 0%, rgba(255,255,255,.55), transparent 60%); }
+  .mtab-item{ position:relative; z-index:2; display:flex; align-items:center; gap:7px; padding:0 15px; border:0; border-radius:26px; background:none; cursor:pointer;
+    font:600 13px 'DM Sans',sans-serif; color:#4f4a40; transition:color .25s ease; white-space:nowrap; }
+  .mtab-item:hover{ color:var(--navy); }
+  .mtab-item.active{ color:var(--navy); }
+  .mtab-ico{ display:flex; align-items:center; }
+  .mtab-ico .ficon{ width:18px; height:18px; }
+  /* En-tête de l'Espace : verre plus dense que la capsule, filet seulement une fois le contenu défilé. */
+  #dashboardOverlay .dash-nav{ min-height:64px; padding-top:0; padding-bottom:0; border-bottom:.5px solid transparent;
+    background:linear-gradient(180deg, rgba(250,247,242,.88), rgba(250,247,242,.76));
+    backdrop-filter:blur(16px) saturate(1.9); -webkit-backdrop-filter:blur(16px) saturate(1.9); transition:border-color .25s ease; }
+  #dashboardOverlay.is-scrolled .dash-nav{ border-bottom-color:rgba(10,31,68,.1); }
+  /* Accueil web : 1040 px ; rangée « Ce mois-ci » = Budget · Rituel · Récemment. */
+  #dashMainView{ max-width:1040px; margin:0 auto; }
+  .dash-month-grid{ grid-template-columns:2fr 1.25fr; gap:14px; align-items:start; }
+  .dash-month-grid:has(> .dash-recent-wrap[hidden]){ grid-template-columns:1fr; }
+  .dash-widgets{ gap:14px; }
+  .dash-w{ min-height:164px; padding:18px 20px; }
+  .dash-w .big{ font-size:34px; }
+  .dash-sec-h--in{ margin:0 4px 10px; }
+  .dash-recent-wrap{ margin-top:-38px; }
+  .dash-see-all:not([hidden]){ display:block; width:100%; text-align:center; background:none; border:1px solid var(--line); border-radius:100px; padding:12px; margin-top:14px;
+    font:600 13px 'DM Sans',sans-serif; color:var(--navy); cursor:pointer; }
+}
+.mtab-pill{ position:absolute; z-index:1; top:4px; bottom:4px; left:0; width:0; border-radius:26px; pointer-events:none;
+  background:rgba(10,31,68,.07); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 .5px rgba(10,31,68,.05);
+  transition:transform .42s cubic-bezier(.34,1.32,.64,1), width .42s cubic-bezier(.34,1.32,.64,1), background .35s ease, opacity .2s ease; }
+.mtab-pill.is-on{ display:block; }
+.mtab-pill.no-anim{ transition:none; }
+/* Secours : pas de flou disponible, ou l'utilisateur réduit la transparence → verre opaque. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mtab::before, .lg-glass::before{ background:rgba(250,247,242,.96) !important; }
+  .mtab.on-dark::before{ background:rgba(10,31,68,.96) !important; }
+}
+@media (prefers-reduced-transparency:reduce){
+  .mtab::before, .lg-glass::before{ background:rgba(250,247,242,.96) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  .mtab.on-dark::before{ background:rgba(10,31,68,.96) !important; }
+}
+@media (prefers-reduced-motion:reduce){ .mtab, .mtab-pill, .mtab-lbl, .ava-menu{ transition:none !important; } }
+
 
 /* ═══════════════════════════════════════════════════════════════════════════
    REFONTE MOBILE — Espace à l'identique de la maquette téléphone (2026-11-12)
@@ -15195,6 +15423,35 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
   /* Le chevron décoratif cède sa place au badge d'offre (parité avec le catalogue « tous mes outils »). */
   .studio-tool-chev{ display:none; }
   .studio-tool-offer{ grid-area:chev; justify-self:end; align-self:center; }
+  /* Retour testeurs 09/12 : « tout est en vertical, trop de scroll ». La liste passe en GRILLE
+     2 colonnes de tuiles compactes (icône + badge en haut, nom dessous) ; la phase reste un titre
+     pleine largeur. ~40 % de hauteur en moins pour les 15 outils. La description reste dans l'outil. */
+  .studio-tools-nav{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:stretch; }
+  .studio-phase-label{ grid-column:1 / -1; margin:12px 2px 0; }
+  .studio-tools-nav > .studio-phase-label:first-of-type{ margin-top:0; }
+  .studio-phase-label + .studio-tool-btn ~ .studio-phase-label{ margin-top:12px; }
+  .studio-tool-btn{ position:relative; grid-template-columns:1fr auto; grid-template-areas:"em chev" "name name"; align-items:start; row-gap:10px; column-gap:6px; padding:12px; margin:0; min-height:104px; border-radius:14px; }
+  .studio-tool-btn.active{ padding-left:12px; }
+  .studio-tool-emoji{ width:36px; height:36px; border-radius:10px; }
+  .studio-tool-name{ align-self:end; font-size:13.5px; line-height:1.25; }
+  .studio-tool-desc{ display:none; }
+  .studio-tool-status{ position:absolute; right:10px; bottom:9px; font-size:12px; }
+  .studio-tool-offer{ align-self:start; }
+  /* Outils du Studio — la marge latérale était appliquée DEUX fois (.studio-content ET .tN-wrap,
+     cf. règle « padding-left: max(var(--m-pad-x)…) ») + 28 px dans chaque carte : 237 px utiles
+     sur 375 → chaque champ prenait une ligne. On rend la largeur, puis 2 colonnes pour les champs. */
+  .studio-content .t2-wrap, .studio-content .t3-wrap, .studio-content .t4-wrap, .studio-content .t5-wrap, .studio-content .t6-wrap, .studio-content .t7-wrap{ padding-left:0; padding-right:0; }
+  .t2-section, .t3-section, .t4-section, .t5-section, .t6-section, .t7-section{ padding:18px 16px; }
+  .t3-num-grid, .t4-num-grid, .t5-num-grid, .t7-num-grid, .t7-types{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; }
+  .t3-num, .t4-num, .t5-num, .t7-num{ display:flex; flex-direction:column; }
+  .t3-num label, .t4-num label, .t5-num label, .t7-num label{ font-size:10.5px; line-height:1.3; flex:1 0 auto; display:flex; align-items:flex-end; }
+  .t3-num-input, .t4-num-input, .t5-num-input, .t7-num-input{ padding-top:8px; padding-bottom:8px; }
+  .t3-num-grid > :only-child, .t4-num-grid > :only-child, .t5-num-grid > :only-child, .t7-num-grid > :only-child{ grid-column:1 / -1; }
+  /* Encarts pédagogiques (Pourquoi / Combien…) : carrousel horizontal au lieu d'un empilement
+     — la carte suivante dépasse de 14 % pour signaler le glissement ; l'outil remonte d'autant. */
+  .t2-pedago, .t3-pedago, .t4-pedago, .t5-pedago, .t6-pedago, .t7-pedago{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:86%; gap:14px; padding:18px 16px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .t2-pedago::-webkit-scrollbar, .t3-pedago::-webkit-scrollbar, .t4-pedago::-webkit-scrollbar, .t5-pedago::-webkit-scrollbar, .t6-pedago::-webkit-scrollbar, .t7-pedago::-webkit-scrollbar{ display:none; }
+  .t2-pedago > *, .t3-pedago > *, .t4-pedago > *, .t5-pedago > *, .t6-pedago > *, .t7-pedago > *{ scroll-snap-align:start; }
 
   /* ── Académie : titre, « Reprendre », onglets segmentés, parcours par piliers ── */
   .app-m-head{ display:block; }
@@ -15847,19 +16104,19 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <div class="nav-avatar" id="navAvatar">?</div>
         <span class="nav-username" id="navUsername">—</span>
         <span class="nav-chevron">▾</span>
-        <div class="nav-dropdown" id="navDropdown">
+        <div class="nav-dropdown lg-glass" id="navDropdown" role="menu">
           <div class="nav-dropdown-head">
             <div class="dd-name" id="ddName">—</div>
             <div class="dd-email" id="ddEmail">—</div>
             <div class="dd-score" id="ddScore">Score : —</div>
           </div>
-          <a href="#" id="ddDashboard">📊 Mon espace</a>
-          <a href="#" id="ddScore2" class="diag-trigger">⚡ Mon diagnostic</a>
-          <a href="#" id="ddFoyer">🏠 Gestion du foyer</a>
-          <a href="#" id="ddSharing">🔒 Mes partages</a>
-          <a href="#" id="ddNouveautes">✨ Nouveautés <span class="dd-badge" id="ddNouveautesBadge" style="display:none;">•</span></a>
+          <a href="#" id="ddDashboard" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Mon espace</a>
+          <a href="#" id="ddScore2" class="diag-trigger" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Mon diagnostic</a>
+          <a href="#" id="ddFoyer" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Gestion du foyer</a>
+          <a href="#" id="ddSharing" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Mes partages</a>
+          <a href="#" id="ddNouveautes" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Nouveautés <span class="dd-badge" id="ddNouveautesBadge" style="display:none;">•</span></a>
           <div class="dd-sep"></div>
-          <button class="dd-logout" id="ddLogout">⎋ Se déconnecter</button>
+          <button class="dd-logout" id="ddLogout" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Se déconnecter</button>
 	        </div>
 	      </div>
 	    </div>
@@ -16182,6 +16439,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         </tbody>
       </table>
     </div>
+    <button type="button" class="compare-more" onclick="var t=this.previousElementSibling;var o=t.classList.toggle('is-open');this.textContent=o?'Réduire le comparatif':'Voir tout le comparatif';this.setAttribute('aria-expanded',o);if(!o)t.scrollIntoView({block:'start',behavior:'smooth'});" aria-expanded="false">Voir tout le comparatif</button>
     <p class="compare-disclaimer">Ce comparatif porte sur l'offre <strong>pédagogique</strong>. FINEA ne remplace pas un Conseiller en Investissements Financiers (CIF), un CGP ou une banque pour les actes de conseil et de gestion réglementés — il les <strong>complète</strong>. Caractéristiques indicatives, susceptibles d'évoluer selon les acteurs.</p>
   </div>
 </section>
@@ -16204,6 +16462,13 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
     <h2 class="section-title">Quatre offres.<br>Une seule promesse : ta souveraineté.</h2>
     <p class="pricing-intro">Toutes nos offres sont sans engagement (sauf Architecte, 6 mois pour cohérence pédagogique). Tu progresses à ton rythme, ton Score et tes données te suivent partout.</p>
+
+    <!-- PASS 1 — Band manifesto (logique économique) -->
+    <div class="pricing-manifesto">
+      <div class="pricing-manifesto-eyebrow">— Notre logique économique —</div>
+      <p class="pricing-manifesto-quote">On ne facture pas <strong>1 % de ton patrimoine</strong>.<br>On facture <strong>une méthode</strong>.</p>
+      <p class="pricing-manifesto-anchor">Un CGP traditionnel : <strong>5 000 à 10 000 €/an</strong> sur 500 k–1 M€ — facturés en pourcentage de tes encours.<br>FINEA : un abonnement fixe, sans commission, sans produit à vendre.</p>
+    </div>
 
     <!-- Toggle Mensuel / Annuel — Niveau B : sliding indicator -->
     <div class="pricing-period" aria-label="Choisir la fréquence de paiement">
@@ -16238,13 +16503,6 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <div class="pricing-scope-copy" id="pricingScopeCopy">Ton parcours, ton rythme, ton espace.</div>
     </div>
 
-    <!-- PASS 1 — Band manifesto (logique économique) -->
-    <div class="pricing-manifesto">
-      <div class="pricing-manifesto-eyebrow">— Notre logique économique —</div>
-      <p class="pricing-manifesto-quote">On ne facture pas <strong>1 % de ton patrimoine</strong>.<br>On facture <strong>une méthode</strong>.</p>
-      <p class="pricing-manifesto-anchor">Un CGP traditionnel : <strong>5 000 à 10 000 €/an</strong> sur 500 k–1 M€ — facturés en pourcentage de tes encours.<br>FINEA : un abonnement fixe, sans commission, sans produit à vendre.</p>
-    </div>
-
     <!-- Cards 4 offres — PASS 1 restructuré 5 atomes -->
     <!-- Mobile : sélecteur segmenté (une offre à la fois). Desktop : 4 colonnes, sélecteur masqué. -->
     <div class="pricing-seg" id="pricingSeg" role="tablist" aria-label="Choisir une offre">
@@ -16266,7 +16524,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <ul class="pricing-card-diff">
           <li><svg class="ficon ficon--sm"><use href="#ficon-instrument"/></svg>Diagnostic FINEA · 5 axes</li>
           <li><svg class="ficon ficon--sm"><use href="#ficon-bars-fiscal"/></svg>Score initial · précision 50 %</li>
-          <li><svg class="ficon ficon--sm"><use href="#ficon-envelopes"/></svg>Mon Bilan — ton score + ta 1ère action</li>
+          <li><svg class="ficon ficon--sm"><use href="#ficon-envelopes"/></svg>Relevé de situation — ton Score et ta première action</li>
         </ul>
         <a href="#" class="pricing-card-cta pricing-card-cta--ghost" onclick="event.preventDefault(); startPurchase('declic')">Faire mon diagnostic →</a>
       </div>
@@ -16282,7 +16540,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <ul class="pricing-card-diff">
           <li><svg class="ficon ficon--sm"><use href="#ficon-columns"/></svg>Studio FINEA · la boîte à outils</li>
           <li><svg class="ficon ficon--sm"><use href="#ficon-envelopes"/></svg>Comparateur d'Enveloppes (PEA · AV · PER · CTO)</li>
-          <li><svg class="ficon ficon--sm"><use href="#ficon-calendar-fiscal"/></svg>Dashboard + Mon Plan 90 jours</li>
+          <li><svg class="ficon ficon--sm"><use href="#ficon-calendar-fiscal"/></svg>Dashboard + Dossier de pilotage (plan 90 jours)</li>
         </ul>
         <a href="#" class="pricing-card-cta pricing-card-cta--gold" onclick="event.preventDefault(); startPurchase('fondation')">Commencer Fondation →</a>
       </div>
@@ -16443,8 +16701,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <tr><td>Historique Score · 12 mois</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
 
           <tr class="pricing-section-row"><td colspan="5">L'ACADÉMIE · RAPPORTS &amp; FICHES</td></tr>
-          <tr><td>Mon Bilan (PDF · 3 pages)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Mon Plan 90 jours (PDF · 5 pages)</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Relevé de situation (PDF · 3 pages)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Dossier de pilotage (PDF · 5 pages + plan 90 jours)</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
           <tr><td>Bibliothèque FINEA (2 fiches/mois)</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
 
           <tr class="pricing-section-row"><td colspan="5">MON ESPACE · À DEUX / EN FAMILLE</td></tr>
@@ -16894,7 +17152,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     </div>
     <button class="dash-back" id="dashLogout"><svg class="lo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Déconnexion</button>
     <!-- Mobile (maquette) : avatar → Réglages ; la déconnexion vit dans Réglages › Aide -->
-    <button type="button" class="dnav-avatar-m" id="dnavAvatarM" onclick="dashShowReglages()" aria-label="Mon compte et réglages">A</button>
+    <button type="button" class="dnav-avatar-m" id="dnavAvatarM" onclick="dashAvatarMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Mon compte, retour bêta et déconnexion">A</button>
   </div>
   <div class="dash-body">
     <div id="dashMainView">
@@ -16905,14 +17163,13 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <p id="dashWelcomeSub" style="display:none;"></p>
       </div>
       <div class="dweb-actions">
-        <button class="dweb-pass" id="dwebPassArchi" onclick="(typeof openOfferOverlay==='function'?openOfferOverlay:function(){})()">✦ Passer Architecte</button>
-        <button class="dweb-avatar" id="dwebAvatar" onclick="(typeof dashShowReglages==='function'?dashShowReglages:function(){})()" aria-label="Compte">A</button>
+        <button class="dweb-avatar" id="dwebAvatar" onclick="dashAvatarMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Mon compte, retour bêta et déconnexion">A</button>
       </div>
     </div>
     <div id="dashFirstVisitWrap"><!-- injecté par renderDashFirstVisit() --></div>
     <div id="dashScopeBannerWrap"><!-- injecté par renderDashScopeBanner() --></div>
     <div id="dashChecklistWrap"><!-- injecté par renderDashChecklist() --></div>
-    <div class="dweb-hero">
+    <div class="dweb-hero" data-tone="dark">
       <div class="dweb-score">
         <div class="dweb-ring">
           <svg width="116" height="116" viewBox="0 0 116 116"><circle cx="58" cy="58" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle id="dwebRing" cx="58" cy="58" r="50" fill="none" stroke="#C9A961" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg>
@@ -16991,15 +17248,23 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       </div>
     </div>
 
-    <!-- Bandeau montée en gamme (discret) -->
+    <!-- LOT H1 (maquette validée 10/12/2026) : l'accueil ne répète plus le menu.
+         « Ce mois-ci » = widgets vivants (Budget, Rituel ou Académie) ; « Récemment » = 3 derniers outils ouverts.
+         Le catalogue complet reste à un clic (« Tous mes outils › »). Rendu : renderDashTools(). -->
+    <section class="dash-month" aria-label="Ce mois-ci">
+      <div class="dash-sec-h"><h4>Ce mois-ci</h4></div>
+      <div class="dash-month-grid">
+        <div class="dash-widgets" id="dashWidgets"></div>
+        <div class="dash-recent-wrap" id="dashRecentWrap" hidden>
+          <div class="dash-sec-h dash-sec-h--in"><h4>Récemment</h4><button type="button" class="dash-sec-link" onclick="dashShowCatalogue()">Tous mes outils ›</button></div>
+          <div class="dash-card-w dash-list" id="dashRecent"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Sans historique : le catalogue reste accessible -->
+    <button type="button" class="dash-see-all" id="dashSeeAll" onclick="dashShowCatalogue()">Voir tous mes outils →</button>
+    <!-- Montée en gamme : une ligne calme -->
     <div id="dashUpsellStrip"></div>
-    <!-- Tes outils (raccourcis, affichés selon l'offre) -->
-    <div class="dash-tools-sec">
-      <div class="dash-tools-head"><h4>Tes outils</h4><span class="dash-tools-offer" id="dashToolsOffer"></span></div>
-      <div class="dash-tools-grid" id="dashToolsGrid"></div>
-    </div>
-    <!-- Mobile (maquette) : catalogue complet des outils, groupé par section -->
-    <button type="button" class="dash-see-all" onclick="dashShowCatalogue()">Voir tous mes outils →</button>
     <!-- Bas de page : progression Académie + parrainage -->
     <div class="dash-bottom-row">
       <div class="dash-panel">
@@ -17332,42 +17597,41 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 <div class="m1-guide-overlay" id="m1GuideOverlay">
   <div class="m1-guide-modal">
     <button class="m1-guide-close" onclick="closeM1Guide(true)" aria-label="Fermer">✕</button>
-    <div class="m1-guide-eyebrow">Premier mois · Guide rapide</div>
+    <div class="m1-guide-eyebrow">Budget mensuel · Guide rapide</div>
     <h2>Bienvenue dans ton Budget mensuel</h2>
-    <p class="m1-guide-intro">3 minutes pour comprendre les 4 sections et démarrer. Tu peux toujours revoir ce guide depuis le menu.</p>
+    <p class="m1-guide-intro">Ton relevé fait le travail. Toi, tu ranges ce qu'il ne sait pas classer et tu lis ce qui te reste.</p>
     <div class="m1-guide-steps">
       <div class="m1-guide-step">
         <div class="m1-guide-step-num">1</div>
         <div>
-          <strong>4 sections, 2 colonnes</strong>
-          <p>Revenus · Charges fixes · Charges variables · Épargne. Pour chaque ligne, tu saisis ton montant <em>Prévu</em> et ton montant <em>Réel</em> à la fin du mois.</p>
+          <strong>Importe ton relevé</strong>
+          <p>Un export CSV de ta banque remplit la colonne <em>Réel</em>. Tout reste sur ton appareil. Tu peux aussi saisir tes lignes à la main.</p>
         </div>
       </div>
       <div class="m1-guide-step">
         <div class="m1-guide-step-num">2</div>
         <div>
-          <strong>L'écart, c'est le signal</strong>
-          <p>La colonne <em>Écart</em> se calcule automatiquement. C'est elle qui te montre où tes prévisions ont dévié — pas un jugement, juste un signal pour ajuster.</p>
+          <strong>Range le reste</strong>
+          <p>FINEA classe ce qu'elle reconnaît et retient tes choix. Ton épargne se note sur sa ligne (Livret A, PEA…) ; un retrait de ton épargne compte en <em>Repris de mon épargne</em>.</p>
         </div>
       </div>
       <div class="m1-guide-step">
         <div class="m1-guide-step-num">3</div>
         <div>
-          <strong>Onglet "Bilan & Diagnostic"</strong>
-          <p>Une fois ton mois rempli, va voir le bilan : taux d'épargne, ratios par rapport aux objectifs FINEA, et 3 alertes pédagogiques personnalisées.</p>
+          <strong>De paie à paie</strong>
+          <p>Si ta paie tombe en fin de mois, elle ouvre le budget suivant. FINEA te le propose une fois ; tu peux changer d'avis dans le Budget.</p>
         </div>
       </div>
       <div class="m1-guide-step">
         <div class="m1-guide-step-num">4</div>
         <div>
-          <strong>Mois après mois</strong>
-          <p>Utilise les flèches « ‹ Mai 2026 › » en haut à droite pour naviguer entre les mois. Chaque mois est sauvegardé automatiquement dans ton espace.</p>
+          <strong>Ton reste se reporte</strong>
+          <p>Ce qui reste d'un mois passe au suivant. La carte <em>Disponible avant ta paie</em> additionne report et reste du mois, et se vérifie au centime contre ton relevé.</p>
         </div>
       </div>
     </div>
     <div class="m1-guide-tip">
-      💡 <strong>Astuce.</strong> Commence par remplir uniquement les <em>Prévus</em> en début de mois.
-      Reviens à la fin du mois pour saisir les <em>Réels</em> — c'est là que le bilan devient vraiment utile.
+      💡 <strong>Astuce.</strong> Fixe tes <em>Prévus</em> une fois. Ensuite, un import par mois suffit : l'écart entre prévu et réel est ton signal, pas un jugement.
     </div>
     <div class="m1-guide-actions">
       <button class="m1-guide-cta" onclick="closeM1Guide(true)">J'ai compris, commencer →</button>
@@ -17409,17 +17673,20 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     <!-- SAISIE -->
     <div class="m1-saisie" id="saisieWrap">
       <!-- Carte navy live : reste à vivre (grammaire maquette) -->
-      <section class="m1-navcard" id="m1SaisieHero">
+      <section class="m1-navcard" id="m1SaisieHero" data-tone="dark">
         <div class="m1-navcard-main">
-          <span class="m1-navcard-lab">Reste à vivre · se met à jour en direct</span>
+          <span class="m1-navcard-lab" id="m1HeroLab">Disponible en fin de mois</span>
           <div class="m1-navcard-big" id="m1HeroSolde">—</div>
+          <div class="m1-navcard-ok" id="m1HeroOk" hidden></div>
           <div class="m1-navcard-day" id="m1HeroDay" style="font-size:12.5px;color:rgba(250,247,242,0.72);margin-top:4px;"></div>
         </div>
-        <div class="m1-navcard-side">Revenus <b id="m1HeroRev">—</b><br>Sorties <b id="m1HeroDep">—</b></div>
+        <div class="m1-navcard-side"><span id="m1HeroRepLab">Report</span> <b id="m1HeroRep">—</b><br>Reste du mois <b id="m1HeroReste">—</b></div>
       </section>
       <!-- IMPORT CSV → colonne Réel (spec CSV-0..3). Remplit « Réel », jamais « Prévu ». -->
       <div id="m1ImportBar" class="m1-import"></div>
       <input type="file" id="m1ImportFile" accept=".csv,text/csv" hidden />
+      <!-- Report du mois précédent (ce qu'il restait avant la paie / en fin de mois) : rendu par _m1RenderReport() -->
+      <div id="m1ReportRow"></div>
       <div class="m1-section">
         <div class="m1-section-title"><svg class="ficon ficon--sm ficon--gold" style="vertical-align:-3px;margin-right:7px;" aria-hidden="true"><use href="#ficon-coins"/></svg>Revenus</div>
         <div class="m1-section-head"><div>Catégorie</div><div class="col-num">Prévu</div><div class="col-num">Réel</div><div class="col-num">Écart</div></div>
@@ -17445,11 +17712,13 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <div class="m1-tot-row"><div class="col-label">Total Épargne</div><div id="tot-ep-prevu">0 €</div><div id="tot-ep-reel">0 €</div><div id="tot-ep-ecart">0 €</div></div>
       </div>
       <div class="m1-solde">
-        <div class="col-label">Solde du mois</div>
+        <div class="col-label">Reste du mois</div>
         <div id="solde-prevu">0 €</div>
         <div id="solde-reel">0 €</div>
         <div id="solde-ecart">0 €</div>
       </div>
+      <!-- Reporter le disponible sur le mois suivant (coché par défaut) : _m1RenderReport() -->
+      <label class="m1-carry" id="m1CarryRow" hidden><input type="checkbox" id="m1CarryBox" checked onchange="m1ToggleCarry(this.checked)"><span><b id="m1CarryTxt"></b><span id="m1CarrySub"></span></span></label>
     </div>
 
     <!-- BILAN -->
@@ -17597,7 +17866,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <div class="pdf-header-meta" id="pdfDate1">—</div>
     </div>
 
-    <div class="pdf-eyebrow">Rapport personnel · Niveau Déclic</div>
+    <div class="pdf-eyebrow">Relevé de situation · Personnel &amp; confidentiel</div>
     <div class="pdf-greeting" id="pdfGreeting">Bonjour,</div>
     <h1 class="pdf-h1">Ton <em>Score FINEA</em><br>en un coup d'œil.</h1>
 
@@ -17700,9 +17969,9 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     <div class="pdf-cta-block">
       <div class="pdf-cta-eyebrow">✦ Aller plus loin</div>
       <h3>Le plan complet t'attend.</h3>
-      <p>Dès <strong>Fondation</strong>, ton rapport passe à 5 pages : 12 actions séquencées sur 90 jours, précision 100 % et l'analyse approfondie de tes 5 axes.</p>
+      <p>Dès <strong>Fondation</strong>, ton Relevé devient un <strong>Dossier de pilotage</strong> de 5 pages : 12 actions séquencées sur 90 jours, précision 100 % et l'analyse approfondie de tes 5 axes.</p>
       <div class="pdf-cta-perks">
-        <div class="pdf-cta-perk">5 pages premium</div>
+        <div class="pdf-cta-perk">Dossier de pilotage</div>
         <div class="pdf-cta-perk">Plan 90 jours</div>
         <div class="pdf-cta-perk">Précision 100%</div>
       </div>
@@ -17725,7 +17994,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
   <div class="pdf-page-5p pdf-5p-cover" id="pdfPage5p1">
     <div class="pdf-5p-cover-logo">FINEA<span>.</span></div>
 
-    <div class="pdf-5p-cover-eyebrow">Rapport personnel · Niveau Maîtrise</div>
+    <div class="pdf-5p-cover-eyebrow">Dossier de pilotage · Personnel &amp; confidentiel</div>
     <div class="pdf-5p-cover-greeting" id="pdf5pGreeting">Bonjour,</div>
     <h1 class="pdf-5p-cover-h1">Ton <em>plan 90 jours</em><br>pour passer un cap.</h1>
 
@@ -17842,7 +18111,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
     <div class="pdf-5p-actions-stack" id="pdf5pActionsP4"></div>
 
-    <div class="pdf-5p-checklist" id="pdf5pChecklistBlock"></div>
+    <!-- La checklist 90 jours vit en page 5 : ici elle passait sous le pied de page (09/12). -->
 
     <div class="pdf-5p-footer">
       <span class="pdf-5p-footer-num">04 / 05</span>
@@ -17853,7 +18122,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
   <div class="pdf-page-5p" id="pdfPage5p5">
     <div class="pdf-5p-header">
       <div class="pdf-5p-header-logo">FINEA<span>.</span></div>
-      <div class="pdf-5p-header-meta">Projection · 3 ans</div>
+      <div class="pdf-5p-header-meta">Suivi · Projection 3 ans</div>
     </div>
 
     <div class="pdf-5p-eyebrow">Impact financier projeté</div>
@@ -17865,6 +18134,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     <div class="pdf-5p-projection-legend" id="pdf5pProjectionLegend"></div>
 
     <div class="pdf-5p-projection-insights" id="pdf5pProjectionInsights"></div>
+
+    <div class="pdf-5p-checklist" id="pdf5pChecklistBlock"></div>
 
     <div class="pdf-5p-cta-section">
       <div class="pdf-5p-cta-eyebrow">✦ Aller plus loin</div>
@@ -17920,12 +18191,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <div class="studio-sidebar-header">
         <div class="studio-sidebar-eyebrow">Boîte à outils</div>
         <div class="studio-sidebar-title">STUDIO</div>
-        <div class="studio-sidebar-progress-wrap">
-          <div class="studio-sidebar-progress-bar">
-            <div class="studio-sidebar-progress-fill" id="studioProgressFill"></div>
-          </div>
-          <div class="studio-sidebar-progress-label" id="studioProgressLabel">0 / 6 outils complétés</div>
-        </div>
+        <!-- Compteur « X / 6 outils complétés » retiré (retour testeurs 09/12) : il n'apportait
+             rien et affichait « 0 / 6 » d'entrée. updateStudioProgress() est null-safe. -->
       </div>
 
       <!-- Mobile (maquette) : titre d'écran + carte « Reprendre » -->
@@ -19895,7 +20162,7 @@ const FINEA_PROFILES = {
     offerSub: 'Premier rapport + plan 90 jours',
     price: '9 €',
     priceSub: 'paiement unique',
-    features: ['Rapport PDF détaillé sur 5 axes', 'Plan d\'action 90 jours personnalisé', 'Score FINEA précis et benchmark'],
+    features: ['Dossier de pilotage (PDF) sur tes 5 axes', 'Plan d\'action 90 jours personnalisé', 'Score FINEA précis et benchmark'],
     cta: 'Activer Déclic',
     candidature: false,
     scoreMin: 0, scoreMax: 39,
@@ -19911,7 +20178,7 @@ const FINEA_PROFILES = {
     offerSub: 'Studio + Bibliothèque + Dashboard',
     price: '19 €',
     priceSub: 'par mois · sans engagement',
-    features: ['Studio FINEA · la boîte à outils pédagogiques', 'Comparateur d\'enveloppes (PEA · AV · PER · CTO)', 'Dashboard + rapport 5 pages + plan 90j'],
+    features: ['Studio FINEA · la boîte à outils pédagogiques', 'Comparateur d\'enveloppes (PEA · AV · PER · CTO)', 'Dashboard + Dossier de pilotage (5 pages, plan 90 jours)'],
     cta: 'Activer Fondation',
     candidature: false,
     scoreMin: 40, scoreMax: 64,
@@ -21179,8 +21446,8 @@ const MODULES = [
   { icon: 'crystal', title: 'Score 360° holistique', sub: 'Vision patrimoniale complète · cadres pédagogiques', minLevel: 4 },
   // ── FINEA Studio (Budget mensuel en tête)
   { section: 'FINEA Studio', icon: 'document', title: 'Budget mensuel', sub: 'Suivi guidé revenus / dépenses / épargne', minLevel: 1 },
-  { icon: 'document', title: 'Mon Bilan', sub: 'PDF · ton score + ta 1ère action', minLevel: 1 },
-  { icon: 'document', title: 'Mon Plan 90 jours', sub: 'PDF · plan d\'action sur tes 5 axes', minLevel: 2 },
+  { icon: 'document', title: 'Relevé de situation', sub: 'PDF · 3 pages · ton Score et ta première action', minLevel: 1 },
+  { icon: 'document', title: 'Dossier de pilotage', sub: 'PDF · 5 pages · plan d\'action 90 jours sur tes 5 axes', minLevel: 2 },
   { icon: 'toolbox', title: 'Studio', sub: 'Désendettement, Épargne de sécurité, Trajectoire, Salaire Réel...', minLevel: 2 },
   { icon: 'diamond-bilan', title: 'Bilan Patrimonial', sub: 'Actifs / passifs · patrimoine net · ratios pédagogiques', minLevel: 3 },
   { icon: 'book', title: 'Bibliothèque FINEA', sub: 'Fiches concepts · audio · vidéo', minLevel: 2 },
@@ -22289,7 +22556,7 @@ function _foyer360M1SummaryForSpace(spaceId) {
     BUDGET_DEF[cat].reduce((sum, row) => {
       const d = data[row.key] || {};
       const v = parseFloat(d.reel) || parseFloat(d.prevu) || 0;
-      return sum + v;
+      return sum + (row.neg ? -1 : 1) * v;   // épargne nette (« Repris de mon épargne » déduit)
     }, 0);
   const isFilled = (data) =>
     sumSection(data, 'revenus') > 0 ||
@@ -23856,7 +24123,7 @@ function renderDashChecklist() {
   if (niveau >= 1) {
     items.push({ id: 'budget', label: 'Remplir ton premier mois de Budget', done: hasBudget,
       cta: 'Ouvrir',    onClick: "closeDashboard(); openM1();" });
-    items.push({ id: 'pdf',    label: 'Télécharger ton Rapport PDF', done: hasPdf,
+    items.push({ id: 'pdf',    label: 'Télécharger ton Relevé de situation', done: hasPdf,
       cta: 'Générer',   onClick: "closeDashboard(); generateFineaPdf();" });
   }
 
@@ -26602,9 +26869,9 @@ function openCategory(catKey, niveauId) {
   
   // Cas spécial : PDF 3p & 5p
   let onClickAttr = '';
-  if (t.title === 'Mon Bilan') {
+  if (t.title === 'Relevé de situation') {
     onClickAttr = 'onclick="closeCategoryModal(); generateFineaPdf();"';
-  } else if (t.title === 'Mon Plan 90 jours') {
+  } else if (t.title === 'Dossier de pilotage') {
     onClickAttr = unlocked ? 'onclick="closeCategoryModal(); generateFineaPdf5p();"' : '';
   }
   
@@ -26718,6 +26985,8 @@ const BUDGET_DEF = {
     { key:'assurance',   label:'Assurances',           custom:false },
     { key:'credit_auto', label:'Crédit auto',          custom:false },
     { key:'abos',        label:'Abonnements fixes',    custom:false },
+    { key:'impots',      label:'Impôts / Taxes',       custom:false },
+    { key:'frais_banc',  label:'Frais bancaires',      custom:false },
     { key:'fix_c1',      label:'',                     custom:true  },
     { key:'fix_c2',      label:'',                     custom:true  },
   ],
@@ -26729,6 +26998,10 @@ const BUDGET_DEF = {
     { key:'sante',     label:'Santé / Pharmacie',    custom:false },
     { key:'loisirs',   label:'Loisirs / Sport',      custom:false },
     { key:'enfants',   label:'Enfants / École',      custom:false },
+    { key:'achats',    label:'Achats / Maison',      custom:false },
+    { key:'voyages',   label:'Voyages / Vacances',   custom:false },
+    { key:'especes',   label:'Retraits d’espèces',   custom:false },
+    { key:'divers',    label:'Autres dépenses',      custom:false },
     { key:'var_c1',    label:'',                     custom:true  },
     { key:'var_c2',    label:'',                     custom:true  },
     { key:'var_c3',    label:'',                     custom:true  },
@@ -26739,9 +27012,16 @@ const BUDGET_DEF = {
     { key:'assurance_v', label:'Assurance-vie',  custom:false },
     { key:'pea',         label:'PEA / Bourse',   custom:false },
     { key:'per',         label:'PER / Retraite', custom:false },
+    { key:'ep_autre',    label:'Autre placement / apport', custom:false },
     { key:'ep_c1',       label:'',               custom:true  },
+    // Argent repris de son épargne vers le compte courant : DÉDUIT du total épargne (épargne nette).
+    { key:'ep_repris',   label:'Repris de mon épargne', custom:false, neg:true },
   ],
 };
+// Signe d'une ligne dans le total de sa section (épargne nette : « Repris de mon épargne » se soustrait).
+function _m1Sgn(row){ return row && row.neg ? -1 : 1; }
+// L'écart d'une ligne déduite se lit comme une dépense (moins = mieux).
+function _m1EcCat(key, cat){ return key === 'ep_repris' ? 'fixes' : cat; }
 
 const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 let t1Month = new Date().getMonth();
@@ -26766,7 +27046,7 @@ function openM1() {
   document.getElementById('m1Overlay').classList.add('active');
   document.body.style.overflow = 'hidden';
   // Guide première utilisation
-  if (!spaceStorage.rawGet(getCurrentSpaceId(), 'm1_guide_seen')) {
+  if (!spaceStorage.rawGet(getCurrentSpaceId(), 'm1_guide_seen_v2')) {
     setTimeout(showM1Guide, 200);
   }
 }
@@ -26780,7 +27060,7 @@ function closeM1Guide(dontShowAgain) {
   if (!ov) return;
   ov.classList.remove('active');
   if (dontShowAgain !== false && currentUser) {
-    spaceStorage.rawSet(getCurrentSpaceId(), 'm1_guide_seen', null, '1');
+    spaceStorage.rawSet(getCurrentSpaceId(), 'm1_guide_seen_v2', null, '1');
   }
 }
 function closeM1() {
@@ -26793,6 +27073,7 @@ function renderMonth() {
   loadT1();
   _m1CarryForward();   // B6 : mois vide → reprend le PRÉVU du mois précédent
   ['revenus','fixes','variables','epargne'].forEach(renderSection);
+  _m1RenderReport();   // report du mois précédent (avant computeTotals : la carte navy en dépend)
   computeTotals();
   if (typeof m1AfterRender === 'function') m1AfterRender(); // barre d'import CSV + marquage « importé »
 }
@@ -26844,7 +27125,8 @@ function _m1RowEl(cat, key, label, d, editable) {
   div.innerHTML = `${labelHTML}
     <input class="num-input" type="number" placeholder="0" value="${d.prevu||''}" oninput="setVal('${key}','prevu',this.value,'${cat}')" />
     <input class="num-input" type="number" placeholder="0" value="${d.reel||''}"  oninput="setVal('${key}','reel',this.value,'${cat}')" />
-    <div class="ecart-cell" id="ecart-${key}">${fmtEcart(d.prevu,d.reel,cat)}</div>`;
+    <div class="ecart-cell" id="ecart-${key}">${fmtEcart(d.prevu,d.reel,_m1EcCat(key,cat))}</div>`;
+  if (key === 'ep_repris') div.classList.add('budget-row--neg');
   return div;
 }
 function _m1AddRowEl(cat) {
@@ -26907,7 +27189,7 @@ function setVal(key, field, val, cat) {
   t1Data[key][field] = val;
   const d = t1Data[key];
   const el = document.getElementById('ecart-'+key);
-  if (el) el.innerHTML = fmtEcart(d.prevu, d.reel, cat);
+  if (el) el.innerHTML = fmtEcart(d.prevu, d.reel, _m1EcCat(key, cat));
   saveT1(); computeTotals();
 }
 function fmtEcart(prevu, reel, cat) {
@@ -26922,9 +27204,9 @@ function fmt(n) { return Number(n).toLocaleString('fr-FR', { minimumFractionDigi
 function sumSection(cat) {
   let prevu=0, reel=0;
   BUDGET_DEF[cat].forEach(r => {
-    const d = t1Data[r.key]||{};
-    prevu += parseFloat(d.prevu)||0;
-    reel  += parseFloat(d.reel)||0;
+    const d = t1Data[r.key]||{}, sg = _m1Sgn(r);
+    prevu += sg * (parseFloat(d.prevu)||0);
+    reel  += sg * (parseFloat(d.reel)||0);
   });
   // Catégories personnalisées libres rattachées à la section.
   Object.keys(t1Data).forEach(k => {
@@ -26970,10 +27252,27 @@ function computeTotals() {
   // ── Cartes navy "maquette" : alimentées en direct (Reste à vivre / Taux d'épargne / répartition)
   const _set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
   const hasData = revV > 0;
-  // Saisie : reste à vivre live
-  _set('m1HeroSolde', (soldeV >= 0 ? '+ ' : '− ') + fmt(Math.abs(soldeV)));
-  _set('m1HeroRev', fmt(revV));
-  _set('m1HeroDep', fmt(fixV + vrV));
+  // Saisie : DISPONIBLE live = report + reste du mois (Réel, sinon prévu) + mouvements hors budget.
+  const hasReel = _m1ResteReelC(t1Data) != null;
+  const resteM = hasReel ? soldeR : soldeV;
+  const rc0 = _m1RepCache || {}, repC = rc0.rep ? rc0.rep.c : null;
+  const dispo = Math.round(((repC || 0) + Math.round(resteM*100) + (hasReel ? (rc0.extra || 0) : 0))) / 100;
+  const sgn = v => (v >= 0 ? '+ ' : '− ') + fmt(Math.abs(v));
+  _set('m1HeroLab', (typeof _m1Prefs==='function' && _m1Prefs().paycycle) ? 'Disponible avant ta paie' : 'Disponible en fin de mois');
+  _set('m1HeroSolde', sgn(dispo));
+  _set('m1HeroRep', repC != null ? sgn(repC/100) : '—');
+  _set('m1HeroReste', sgn(resteM));
+  const okEl = document.getElementById('m1HeroOk');
+  if (okEl) { const same = hasReel && rc0.endC != null && Math.round(dispo*100) === rc0.endC;
+    okEl.hidden = !same; if (same) okEl.innerHTML = fIcon('check','ficon ficon--sm') + ' Identique à ton relevé'; }
+  const cr = document.getElementById('m1CarryRow');
+  if (cr) {
+    cr.hidden = !hasData;
+    const nym = _m1NextYm(_m1Ym()), on = !_m1RepGet(nym).off, nm = _m1YmLabel(nym);
+    const cb = document.getElementById('m1CarryBox'); if (cb) cb.checked = on;
+    _set('m1CarryTxt', on ? 'Reporter ' + sgn(dispo) + ' sur ' + nm : 'Ne pas reporter sur ' + nm);
+    _set('m1CarrySub', on ? 'Il apparaîtra en haut de ton budget ' + _m1De(nm) + '. Tu peux le décocher.' : 'Le budget ' + _m1De(nm) + ' démarrera sans report.');
+  }
   // Reste à vivre QUOTIDIEN (sur les jours restants du mois courant, sinon le mois entier).
   const _dayEl = document.getElementById('m1HeroDay');
   if (_dayEl) {
@@ -26981,8 +27280,8 @@ function computeTotals() {
     const isCur = (t1Month === now.getMonth() && t1Year === now.getFullYear());
     const daysInMonth = new Date(t1Year, t1Month + 1, 0).getDate();
     const daysLeft = isCur ? Math.max(1, daysInMonth - now.getDate() + 1) : daysInMonth;
-    if (hasData && soldeV > 0) _dayEl.textContent = `≈ ${fmt(soldeV / daysLeft)}/jour sur ${daysLeft} j restant${daysLeft > 1 ? 's' : ''}`;
-    else if (hasData && soldeV <= 0) _dayEl.textContent = 'Budget serré ce mois — pas de marge quotidienne.';
+    if (hasData && dispo > 0) _dayEl.textContent = `≈ ${fmt(dispo / daysLeft)}/jour sur ${daysLeft} j restant${daysLeft > 1 ? 's' : ''}`;
+    else if (hasData && dispo <= 0) _dayEl.textContent = 'Budget serré ce mois — pas de marge quotidienne.';
     else _dayEl.textContent = '';
   }
   // Bilan : taux d'épargne + insight
@@ -26990,14 +27289,16 @@ function computeTotals() {
   const insightEl = document.getElementById('m1HeroInsight');
   if (insightEl) {
     if (!hasData) insightEl.textContent = "Saisis tes revenus et dépenses pour voir ton taux d'épargne.";
+    else if (epV < 0) insightEl.textContent = `Ce mois-ci, tu as repris ${fmt(-epV)} net à ton épargne.`;
     else if (pEp >= 20) insightEl.textContent = `Objectif atteint : tu épargnes ${pEp}% de tes revenus. Continue.`;
     else { const manque = Math.max(0, Math.round((20 - pEp) / 100 * revV)); insightEl.textContent = `Il manque ${fmt(manque)} par mois pour atteindre la cible de 20 %.`; }
   }
   // Répartition "où va l'argent" : normalisée sur le total des sorties + épargne (somme = 100 %)
-  const outTot = fixV + vrV + epV;
+  const epPos = Math.max(0, epV);   // épargne nette négative (reprise) : rien à placer dans la répartition
+  const outTot = fixV + vrV + epPos;
   const nF = outTot ? Math.round(fixV / outTot * 100) : 0;
   const nV = outTot ? Math.round(vrV  / outTot * 100) : 0;
-  const nE = outTot ? Math.round(epV  / outTot * 100) : 0;
+  const nE = outTot ? Math.round(epPos / outTot * 100) : 0;
   const sf = document.getElementById('m1StackFix'), sv = document.getElementById('m1StackVar'), se = document.getElementById('m1StackEp');
   if (sf && sv && se) { sf.style.width = nF + '%'; sv.style.width = nV + '%'; se.style.width = nE + '%'; }
   _set('m1LegFix', nF + ' %');
@@ -27070,7 +27371,7 @@ function _m1RenderTrend() {
   const sid = (typeof getCurrentSpaceId === 'function') ? getCurrentSpaceId() : null;
   const sumCat = (data, cat) => {
     let s = 0;
-    BUDGET_DEF[cat].forEach(r => { const d = data[r.key] || {}; s += parseFloat(d.reel) || parseFloat(d.prevu) || 0; });
+    BUDGET_DEF[cat].forEach(r => { const d = data[r.key] || {}; s += _m1Sgn(r) * (parseFloat(d.reel) || parseFloat(d.prevu) || 0); });
     Object.keys(data).forEach(k => { const d = data[k]; if (d && d._cat === cat) s += parseFloat(d.reel) || parseFloat(d.prevu) || 0; });
     return s;
   };
@@ -27088,6 +27389,96 @@ function _m1RenderTrend() {
   sec.hidden = false;
   host.innerHTML = dbfBarsSvg(months);
 }
+
+/* ═══ REPORT & DISPONIBLE (Budget « de paie à paie », maquette validée le 10/12/2026) ═══
+   disponible(mois) = report(mois) + reste du mois (Réel) + mouvements entre comptes + à ranger
+   report(mois)     = disponible(mois précédent), sauf si l'utilisateur l'a saisi (c) ou décoché (off).
+   1er mois sans historique : lu sur le relevé (solde de fin de période − opérations de la période).
+   Montants en centimes. Clé spaceStorage 't1report' suffixe <ym> = { c?, off? }. */
+function _m1Ym(){ return t1Year+'_'+t1Month; }
+function _m1PrevYm(ym){ const p=ym.split('_'), y=+p[0], m=+p[1]; return m===0 ? (y-1)+'_11' : y+'_'+(m-1); }
+function _m1YmLabel(ym){ return MONTHS[+ym.split('_')[1]].toLowerCase(); }
+// « de novembre » / « d’octobre » (élision devant voyelle).
+function _m1De(m){ return (/^[aeiouâéèêîôûh]/i.test(m) ? 'd’' : 'de ') + m; }
+function _m1RepGet(ym){ try { return spaceStorage.get(getCurrentSpaceId(),'t1report',ym,null) || {}; } catch(e){ return {}; } }
+function _m1RepSet(ym, patch){
+  const r = Object.assign(_m1RepGet(ym), patch);
+  Object.keys(r).forEach(k=>{ if (r[k]==null || r[k]===false) delete r[k]; });
+  try { spaceStorage.set(getCurrentSpaceId(),'t1report',ym,r); } catch(e){}
+}
+// Reste du mois (Réel uniquement), en centimes ; null si aucun Réel saisi/importé.
+function _m1ResteReelC(data){
+  if (!data) return null;
+  let has = false, c = 0;
+  ['revenus','fixes','variables','epargne'].forEach(cat=>{
+    const sg = cat==='revenus' ? 1 : -1;
+    const add = (row, d) => { if (!d || d.reel===undefined || d.reel==='') return; const v=parseFloat(d.reel); if (isNaN(v)) return; has=true; c += sg*_m1Sgn(row)*Math.round(v*100); };
+    BUDGET_DEF[cat].forEach(r=>add(r, data[r.key]));
+    Object.keys(data).forEach(k=>{ const d=data[k]; if (d && d._cat===cat) add(null, d); });
+  });
+  return has ? c : null;
+}
+function _m1DataOf(ym){ if (ym===_m1Ym()) return t1Data; try { return spaceStorage.get(getCurrentSpaceId(),'t1',ym,null); } catch(e){ return null; } }
+function _m1LogOf(ym){ try { return spaceStorage.get(getCurrentSpaceId(),'t1imp',ym,null); } catch(e){ return null; } }
+// Mouvements hors budget de la période (entre comptes + à ranger) : ils font bouger le solde sans être du budget.
+function _m1ExtraC(ym){ const log=_m1LogOf(ym); if (!log) return 0; const rc=m1Reconcile(log); return rc.own + rc.todo; }
+// Report d'un mois : { c (centimes) | null, src:'manuel'|'auto'|'releve'|'off'|null }.
+function _m1ReportOf(ym, depth){
+  depth = depth || 0;
+  const st = _m1RepGet(ym);
+  if (st.off) return { c:0, src:'off' };
+  if (st.c != null) return { c:st.c, src:'manuel' };
+  if (depth < 12) { const d = _m1DispoOf(_m1PrevYm(ym), depth+1); if (d != null) return { c:d, src:'auto' }; }
+  {                                                      // 1er mois connu : on lit le report sur le relevé lui-même
+    const log = _m1LogOf(ym);
+    if (log && log.files && log.files.length) { const rc=m1Reconcile(log); if (rc.endC!=null) return { c: rc.endC - (rc.reste + rc.own + rc.todo), src:'releve' }; }
+  }
+  return { c:null, src:null };
+}
+function _m1DispoOf(ym, depth){
+  const r = _m1ResteReelC(_m1DataOf(ym)); if (r == null) return null;
+  const rep = _m1ReportOf(ym, depth || 0);
+  return (rep.c || 0) + r + _m1ExtraC(ym);
+}
+let _m1RepCache = { rep:{c:null,src:null}, extra:0, endC:null };
+function _m1RenderReport(){
+  const ym = _m1Ym(), prev = _m1PrevYm(ym), pay = !!_m1Prefs().paycycle;
+  const log = _m1LogOf(ym), rc = (log && log.files && log.files.length) ? m1Reconcile(log) : null;
+  _m1RepCache = { rep:_m1ReportOf(ym), extra:_m1ExtraC(ym), endC: rc ? rc.endC : null };
+  const host = document.getElementById('m1ReportRow'); if (!host) return;
+  const pm = _m1YmLabel(prev), rp = _m1RepCache.rep;
+  const lab = 'Report ' + _m1De(pm);
+  const when = pay ? 'avant ta paie de fin ' + pm : 'en fin de ' + pm;
+  const hasMonth = _m1ResteReelC(t1Data) != null;
+  if (rp.src === 'off') {
+    host.innerHTML = '<div class="m1-report"><div class="l">'+lab+'<span>Non reporté sur ce mois.</span></div><button class="lnk" onclick="m1ReportOn()">Reporter</button></div>';
+  } else if (rp.c != null) {
+    const sub = rp.src==='manuel' ? 'Ce qu’il te restait '+when+' · saisi par toi'
+              : rp.src==='releve' ? 'Ce qu’il te restait '+when+' · lu sur ton relevé'
+              : 'Ce qu’il te restait '+when+' · automatique';
+    host.innerHTML = '<div class="m1-report"><div class="l">'+lab+'<span>'+sub+'</span></div><div class="v">'+_m1ES(rp.c)+'</div><button class="lnk" onclick="m1EditReport()">Modifier</button></div>';
+  } else if (hasMonth) {
+    host.innerHTML = '<div class="m1-report"><div class="l">'+lab+'<span>Combien te restait-il '+when+' ?</span></div>'+
+      '<input type="number" inputmode="decimal" step="0.01" placeholder="0" id="m1RepInput" aria-label="'+lab+'" onkeydown="if(event.key===\'Enter\')m1SaveReport()"><button class="ok-btn" onclick="m1SaveReport()">OK</button></div>';
+  } else host.innerHTML = '';
+}
+function m1EditReport(){
+  const host = document.getElementById('m1ReportRow'); if (!host) return;
+  const ym = _m1Ym(), rp = _m1RepCache.rep, pm = _m1YmLabel(_m1PrevYm(ym));
+  host.innerHTML = '<div class="m1-report"><div class="l">Report '+_m1De(pm)+'<span>Ce qu’il te restait, en euros.'+(_m1RepGet(ym).c!=null?' <button class="lnk" onclick="m1ResetReport()">Revenir au calcul automatique</button>':'')+'</span></div>'+
+    '<input type="number" inputmode="decimal" step="0.01" id="m1RepInput" value="'+(rp.c!=null ? (rp.c/100).toFixed(2) : '')+'" aria-label="Report '+_m1De(pm)+'" onkeydown="if(event.key===\'Enter\')m1SaveReport()"><button class="ok-btn" onclick="m1SaveReport()">OK</button></div>';
+  const i = document.getElementById('m1RepInput'); if (i) { i.focus(); i.select && i.select(); }
+}
+function m1SaveReport(){
+  const i = document.getElementById('m1RepInput'); if (!i) return;
+  const v = parseFloat(String(i.value).replace(',','.'));
+  _m1RepSet(_m1Ym(), { c: isNaN(v) ? null : Math.round(v*100), off:false });
+  renderMonth();
+}
+function m1ResetReport(){ _m1RepSet(_m1Ym(), { c:null }); renderMonth(); }
+function m1ReportOn(){ _m1RepSet(_m1Ym(), { off:false }); renderMonth(); }
+// Case « Reporter X sur <mois suivant> » : écrit sur le mois SUIVANT.
+function m1ToggleCarry(on){ _m1RepSet(_m1NextYm(_m1Ym()), { off: !on }); computeTotals(); }
 function setTotRow(id, prevu, reel, cat) {
   document.getElementById(`tot-${id}-prevu`).textContent=fmt(prevu);
   document.getElementById(`tot-${id}-reel`).textContent =fmt(reel);
@@ -27128,6 +27519,13 @@ function buildDiag(pEp, solde, epReel, ctx) {
     text.textContent='Tu as déclaré tes revenus. Renseigne maintenant tes charges fixes (loyer, factures) et variables (courses, loisirs) pour obtenir ton diagnostic complet.';
     return;
   }
+  // Épargne nette négative : plus repris que placé ce mois-ci. Un constat, sans jugement.
+  if (epReel < 0) {
+    card.classList.add('orange'); icon.textContent='⚠️';
+    title.textContent='Épargne entamée ce mois-ci';
+    text.textContent=`Tu as repris ${fmt(-epReel)} net à ton épargne. Regarde quelle dépense a pesé le plus ce mois-ci.`;
+    return;
+  }
   if (pEp>=20 && solde>=0) {
     card.classList.add('green'); icon.textContent='✅';
     title.textContent='Budget sain — Continue !';
@@ -27163,36 +27561,49 @@ document.getElementById('m1Back').addEventListener('click', closeM1);
 ═══════════════════════════════════════════════════════════════════════════ */
 
 // ---- Dictionnaire de catégorisation (libellé → clé BUDGET_DEF). Spécifique d'abord. ----
+// sign:'in'  = ne s'applique qu'aux CRÉDITS (+) — sinon « Amazon Prime » partait en « Primes ».
+// sign:'out' = qu'aux DÉBITS (−). Sans sign : les deux ; un crédit sur une dépense = remboursement
+// (Ameli, avoir Zara…) qui vient EN DÉDUCTION de la catégorie (cf. m1ApplyLog).
 const M1_CAT_RULES = [
-  // Épargne & investissement (avant la règle « virement » générique)
-  { re:/livret\s*a\b|livret jeune|ldds|livret d[ée]veloppement/i, cat:'epargne', key:'livret_a' },
+  // Revenus (crédits uniquement)
+  { sign:'in', re:/salaire|\bpaye\b|\bpaie\b|r[ée]mun[ée]ration|traitement|net [àa] payer/i, cat:'revenus', key:'salaire' },
+  { sign:'in', re:/\bprimes?\b|bonus|int[ée]ressement|participation|13[eè]?me mois/i, cat:'revenus', key:'prime' },
+  { sign:'in', re:/freelance|honoraires?|auto.?entrepreneur|\bmalt\b|\bstripe\b|\bshine\b|qonto|\bfacture\b/i, cat:'revenus', key:'freelance' },
+  { sign:'in', re:/\bcaf\b|caisse d.allocation|p[ôo]le emploi|france travail|allocations?|\bapl\b|\brsa\b|\baides?\b|prime d.activit|\bmsa\b/i, cat:'revenus', key:'aides' },
+  { sign:'in', re:/pension|retraite|carsat|agirc|arrco|\bcnav\b|loyer per[çc]u|dividende/i, cat:'revenus', key:'autres_rev' },
+  // Épargne & investissement (un crédit venant d'ici = retrait d'épargne → virement interne)
+  { re:/livret\s*a\b|livret jeune|\bldds\b|livret d[ée]veloppement|livret [ée]pargne|\blep\b|super livret|livret\b/i, cat:'epargne', key:'livret_a' },
   { re:/\bpel\b|\bcel\b|[ée]pargne logement/i,                     cat:'epargne', key:'pel' },
-  { re:/assurance.?vie|linxea|nalo|yomoni|afer|boursorama vie/i,   cat:'epargne', key:'assurance_v' },
-  { re:/\bpea\b|trade republic|degiro|bourse direct|\betoro|boursobourse|scalable/i, cat:'epargne', key:'pea' },
-  { re:/\bper\b|retraite|pr[ée]fon/i,                              cat:'epargne', key:'per' },
-  // Revenus
-  { re:/salaire|\bpaye\b|\bpaie\b|r[ée]mun[ée]ration|traitement|vir.*salaire/i, cat:'revenus', key:'salaire' },
-  { re:/prime|bonus|int[ée]ressement|participation/i,              cat:'revenus', key:'prime' },
-  { re:/freelance|honoraire|auto.?entrepreneur|stripe|shine|qonto vir/i, cat:'revenus', key:'freelance' },
-  { re:/\bcaf\b|p[ôo]le emploi|allocation|\bapl\b|\brsa\b|aide|caisse d.allocation/i, cat:'revenus', key:'aides' },
+  { re:/assurance.?vie|linxea|\bnalo\b|yomoni|\bafer\b|boursorama vie|placement.?direct|lucya|ramify|goodvest/i, cat:'epargne', key:'assurance_v' },
+  { re:/\bpea\b|trade republic|degiro|bourse direct|\betoro\b|boursobourse|scalable|interactive brokers|\bibkr\b|saxo|\bxtb\b|fortuneo bourse/i, cat:'epargne', key:'pea' },
+  { re:/\bper\b|pr[ée]fon|[ée]pargne retraite|\bperin\b/i,         cat:'epargne', key:'per' },
   // Charges fixes
-  { re:/loyer|cr[ée]dit immo|pr[êe]t habitat|foncia|nexity|bailleur|\bscpi\b/i, cat:'fixes', key:'loyer' },
-  { re:/\bedf\b|engie|totalenergies|total [ée]nergies|ohm energie|\b[ée]lec|\bgaz\b|\beni\b|mint energie|primeo|eau\b|veolia|suez/i, cat:'fixes', key:'elec' },
-  { re:/\bfree\b|free mobile|free telecom|orange|\bsfr\b|bouygues|sosh|red by|bbox|freebox|internet|forfait mobile/i, cat:'fixes', key:'internet' },
-  { re:/maif|macif|\baxa\b|matmut|\bgmf\b|predica|allianz|groupama|mutuelle|assurance|april|direct assurance|pr[ée]voyance/i, cat:'fixes', key:'assurance' },
-  { re:/cr[ée]dit auto|\bloa\b|\blld\b|financement auto|sofinco|cetelem|cofidis/i, cat:'fixes', key:'credit_auto' },
-  { re:/netflix|spotify|disney|canal\+?|deezer|crunchyroll|youtube premium|icloud|apple\.com\/bill|apple\.com\/bil|prime video|amazon prime|basic.?fit|fitness park|cezam|salle de sport|abonnement|globe trotter/i, cat:'fixes', key:'abos' },
+  { re:/loyer|cr[ée]dit immo|pr[êe]t (habitat|immo)|[ée]ch[ée]ance pr[êe]t|foncia|nexity|citya|bailleur|syndic|copropri|charges locatives|quittance|\bscpi\b/i, cat:'fixes', key:'loyer' },
+  { sign:'out', re:/(?:^|\b)(?:cb|carte)\b.*total|total ?(access|relais)|station total/i, cat:'variables', key:'transport' }, // carburant TotalEnergies payé en CB ≠ facture d'énergie
+  { re:/\bedf\b|engie|totalenergies|total [ée]nergies|ohm [ée]nergie|ekwateur|vattenfall|mint [ée]nergie|primeo|\bgrdf\b|enedis|\b[ée]lectricit|\bgaz\b|\beau\b|veolia|\bsuez\b|\bsaur\b/i, cat:'fixes', key:'elec' },
+  { re:/\bfree\b|free mobile|freebox|orange|\bsfr\b|bouygues|\bbbox\b|\bsosh\b|red by|nrj mobile|prixtel|coriolis|la poste mobile|youprice|lebara|lycamobile|internet|forfait mobile/i, cat:'fixes', key:'internet' },
+  { re:/maif|macif|\baxa\b|matmut|\bgmf\b|\bmaaf\b|\bmma\b|predica|allianz|groupama|generali|swiss ?life|\bluko\b|\balan\b|leocare|lovys|hiscox|ag2r|harmonie|malakoff|\bmgen\b|mutuelle|assurance|\bapril\b|direct assurance|pr[ée]voyance/i, cat:'fixes', key:'assurance' },
+  { re:/cr[ée]dit auto|\bloa\b|\blld\b|financement auto|sofinco|cetelem|cofidis|diac|rci banque|psa banque|toyota financ/i, cat:'fixes', key:'credit_auto' },
+  { re:/^claude$|claude\.ai|anthropic|amazon prime|prime video|netflix|spotify|disney|canal\+?|deezer|crunchyroll|youtube premium|icloud|apple\.com|google (one|storage|play)|microsoft|office 365|adobe|openai|chatgpt|dropbox|\bocs\b|paramount|molotov|audible|basic.?fit|fitness park|neoness|keepcool|orange bleue|on air|cezam|salle de sport|abonnement|globe trotter/i, cat:'fixes', key:'abos' },
+  { re:/dgfip|imp[ôo]ts?\b|finances publiques|tr[ée]sor public|taxe fonci|taxe d.habitation|pr[ée]l[èe]vement [àa] la source|\bantai\b|amende|urssaf/i, cat:'fixes', key:'impots' },
   // Charges variables
-  { re:/carrefour|leclerc|lidl|auchan|monoprix|intermarch|franprix|casino|super ?u|\bu express|\bcora\b|\baldi\b|grand frais|picard|\bb&m\b|biocoop|davinci/i, cat:'variables', key:'courses' },
-  { re:/uber ?eats|deliveroo|just eat|restaurant|brasserie|\bmcdo|mcdonald|burger|\bkfc\b|starbucks|boulangerie|pizza|sushi|cantine|buffet|shinjuku|\bresto\b/i, cat:'variables', key:'resto' },
-  { re:/\bsncf\b|\bratp\b|navigo|\buber\b|\bbolt\b|total access|\besso\b|station|carburant|essence|vinci autoroute|autoroute|p[ée]age|blablacar|parking|velib|\blime\b/i, cat:'variables', key:'transport' },
-  { re:/zara|h&m|uniqlo|decathlon|\basos\b|primark|kiabi|celio|vinted|zalando|\bshein\b|dressing|v[êe]tement/i, cat:'variables', key:'vetements' },
-  { re:/pharmacie|doctolib|laboratoire|\bm[ée]decin|dentiste|opticien|h[ôo]pital|\bameli\b|kin[ée]|biologie/i, cat:'variables', key:'sante' },
-  { re:/\bugc\b|path[ée]|cin[ée]ma|\bfnac\b|\bsteam\b|playstation|nintendo|loisir|concert|spectacle|mus[ée]e|amicale/i, cat:'variables', key:'loisirs' },
-  { re:/\b[ée]cole\b|cr[èe]che|cantine scolaire|p[ée]riscolaire|\benfant/i, cat:'variables', key:'enfants' },
+  { re:/carrefour|leclerc|\blidl\b|auchan|monoprix|monop|intermarch|franprix|casino|super ?u\b|hyper ?u\b|\bu express|march[ée] u\b|\bcora\b|\baldi\b|\bnetto\b|leader price|\bspar\b|proxi|\bg20\b|naturalia|la vie claire|grand frais|picard|biocoop|davinci|la grande [ée]picerie|\bepicerie|primeur|boucherie|fromager/i, cat:'variables', key:'courses' },
+  { re:/uber ?eats|deliveroo|just ?eat|frichti|too ?good ?to ?go|restaurant|brasserie|\bmc ?do|mcdonald|burger|\bkfc\b|\bquick\b|o.?tacos|five guys|subway|domino|starbucks|boulangerie|brioche dor|pr[êe]t [àa] manger|pokawa|kebab|pizza|sushi|cantine|traiteur|\bcaf[ée]\b|buffet|\bresto\b/i, cat:'variables', key:'resto' },
+  { re:/airbnb|booking|h[ôo]tel|expedia|easyjet|ryanair|transavia|air france|vueling|volotea|lufthansa|\bklm\b|club med|pierre (et|&) vacances|abritel|camping/i, cat:'variables', key:'voyages' },
+  { re:/\bsncf\b|ouigo|\bratp\b|navigo|\buber\b|\bbolt\b|heetch|\bg7\b|\btaxi\b|free2move|getaround|\besso\b|\bbp\b|\bshell\b|\bavia\b|station.?service|carburant|essence|vinci autoroute|autoroute|p[ée]age|sanef|\baprr\b|\bulys\b|blablacar|parking|indigo|q.?park|saemes|velib|\blime\b|\bdott\b/i, cat:'variables', key:'transport' },
+  { re:/zara|h&m|h & m|uniqlo|decathlon|\basos\b|primark|kiabi|celio|vinted|zalando|\bshein\b|bershka|pull ?(&|and) ?bear|mango|sezane|galeries lafayette|printemps|dressing|v[êe]tement|chaussure/i, cat:'variables', key:'vetements' },
+  { re:/pharmacie|doctolib|laboratoire|m[ée]decin|dentiste|opticien|optique|h[ôo]pital|clinique|\bameli\b|\bcpam\b|kin[ée]|ost[ée]o|biologie|cerballiance|synlab|radiologie/i, cat:'variables', key:'sante' },
+  { re:/\bugc\b|path[ée]|cin[ée]ma|\bfnac\b|ticketmaster|billetreduc|\bsteam\b|playstation|xbox|nintendo|epic games|loisirs?|concert|spectacle|mus[ée]e|bowling|escape|amicale|cultura|librairie/i, cat:'variables', key:'loisirs' },
+  { re:/\b[ée]cole\b|cr[èe]che|cantine scolaire|p[ée]riscolaire|nounou|pajemploi|baby.?sit|\benfants?\b|jouet|king jouet|vertbaudet|cyrillus/i, cat:'variables', key:'enfants' },
+  { re:/\bb ?& ?m\b|amazon|\bamzn\b|cdiscount|ikea|leroy merlin|castorama|bricorama|brico|darty|boulanger|\baction\b|aliexpress|\btemu\b|la redoute|conforama|maisons du monde|\bbut\b|sephora|nocib[ée]|yves rocher|marionnaud|apple store|back ?market|\bebay\b|etsy/i, cat:'variables', key:'achats' },
+  { sign:'out', re:/^retrait|\bdab\b|\bgab\b|distributeur|retrait esp/i, cat:'variables', key:'especes' },
+  { sign:'out', re:/\bfrais\b|cotisation|\bcotis\b|commission|agios|int[ée]r[êe]ts d[ée]biteurs|offre group|tenue de compte|forfait (compte|bancaire)|carte (visa|gold|premier|infinite)/i, cat:'fixes', key:'frais_banc' },
 ];
-// Mouvements internes entre comptes du titulaire / vers ses sociétés → exclus du budget.
-const M1_TRANSFER_RE = /^to\s|^vir(ement)?\b|vir inst|virement (à|a|[ée]mis|en votre faveur|interne)|envoy[ée] par|vers belson|de m\.? *belson|belson djordan|bel holding|sci m&b|m&b property|ca djordan|revolut|transfert|paiement envoy[ée]/i;
+// Mouvements ENTRE LES COMPTES DU TITULAIRE (approvisionnement, épargne de poche, compte joint…)
+// → exclus du budget, mais comptés dans le rapprochement avec le relevé.
+const M1_INTERNAL_RE = /virement interne|entre (mes |vos )?comptes|compte joint|top.?up|\brecharg|approvisionnement|\brevolut\b|^to\s.*(savings|vault|coffre|pocket|tirelire)/i;
+// Virements avec un TIERS (employeur, proche, société…) : ce sont de vrais flux → « à ranger », avec suggestion.
+const M1_THIRD_RE = /^to\s|^from\s|^vir(ement)?\b|vir inst|virement|envoy[ée] par|paiement envoy[ée]|re[çc]u de|transfert|\blydia\b|\bpaylib\b|\bwero\b|\bpaypal\b/i;
 
 const M1_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 3h9l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 13h6M8 17h5"/></svg>';
 const M1_MONTHS_FR = { 'janv':0,'févr':1,'fevr':1,'mars':2,'avr':3,'mai':4,'juin':5,'juil':6,'août':7,'aout':7,'sept':8,'oct':9,'nov':10,'déc':11,'dec':11 };
@@ -27248,27 +27659,87 @@ function _m1MapColumns(rows){
     const creditCol= find(/^cr[ée]dit|cr[ée]dit euros/);
     const amtCol   = find(/montant|argent (entrant|sortant)/);
     const labelCol = find(/libell|description|nature|intitul|motif/); // PAS « opération » : matcherait « Date d'opération »
+    const balCol   = find(/^solde\b(?! d)/);          // solde après opération (Revolut, Boursorama…)
+    const bankCatCol = find(/^cat[ée]gorie/);
     const hasAmt = amtCol>=0 || (debitCol>=0 && creditCol>=0);
     if (dateCol>=0 && hasAmt) {
-      return { idx:i, dateCol, labelCol: labelCol>=0?labelCol:(dateCol===0?1:0), debitCol, creditCol, amtCol };
+      return { idx:i, dateCol, labelCol: labelCol>=0?labelCol:(dateCol===0?1:0), debitCol, creditCol, amtCol, balCol, bankCatCol };
     }
   }
   return null;
 }
 // ---- Catégorisation : règles apprises d'abord, puis dictionnaire, puis transfert. ----
 function _m1Rules(){ try { return spaceStorage.get(getCurrentSpaceId(),'t1rules','v1',{}) || {}; } catch(e){ return {}; } }
-function _m1Norm(s){ return String(s||'').toLowerCase().replace(/[0-9]+/g,'').replace(/[^a-zàâäéèêëîïôûùüç\s&]/g,' ').replace(/\s+/g,' ').trim().slice(0,40); }
-function m1Categorize(label){
+function _m1Norm(s){ return String(s||'').toLowerCase().replace(/[0-9]+/g,'').replace(/[^a-zàâäéèêëîïôûùüç\s&]/g,' ').replace(/\s+/g,' ').trim().slice(0,40); } // ancien format de clé (règles déjà apprises)
+function _m1Fold(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+// Préfixes bancaires qui varient d'une ligne à l'autre (CB, PRLV SEPA, VIR INST, date, n° de carte, réf.)
+const M1_PREFIX_RE = /^(?:(?:paiement|achat|facture)\s+(?:par\s+)?(?:carte|cb)(?:\s+du)?|carte\s+x?\d*|cb\*?|prlv(?:\s+sepa)?|pr[ée]l[èe]vement(?:\s+sepa)?|vir(?:ement)?(?:\s+(?:sepa|inst(?:antan[ée])?|permanent|re[çc]u|[ée]mis|de|en votre faveur))*|retrait(?:\s+(?:dab|gab|cb))?|avoir(?:\s+carte)?|remise|paiement envoy[ée] par|re[çc]u de|to|from)\b[\s:/*.\u00a0-]*/i;
+// Libellé lisible : « CB CARREFOUR CITY 12/11 X4521 » → « CARREFOUR CITY ».
+function _m1Clean(label){
+  const raw = String(label||'').replace(/\s+/g,' ').trim(); let s = raw;
+  for (let i=0;i<3;i++){ const n = s.replace(M1_PREFIX_RE,'').replace(/^[àa][\s\u00a0]*:[\s\u00a0]*/i,''); if (n===s) break; s=n; }
+  s = s.replace(/\b\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?\b/g,' ')
+       .replace(/\b(?:x|\*)+\d{3,4}\b/gi,' ')
+       .replace(/\b(?:ref|mdt|rum|ich|id|ech|no)\b[:.\s]*\S+/gi,' ')
+       .replace(/\s+/g,' ').trim();
+  return s || raw;
+}
+// Clé « marchand » stable (3 premiers mots utiles) : une règle apprise vaut pour CHAQUE passage chez lui.
+function _m1Key(label){
+  return _m1Fold(_m1Clean(label)).replace(/[0-9]+/g,' ').replace(/[^a-z&\s]/g,' ').replace(/\s+/g,' ').trim()
+    .split(' ').filter((w,_,a)=>w.length>1 || a.filter(x=>x.length>1).length<2).slice(0,3).join(' '); // « X - Y SARL » garde x y
+}
+// Titulaire (lu au runtime, jamais en dur). « Propre compte » = NOM + PRÉNOM dans le libellé, ou un
+// « To <compte> » portant son prénom (ex. « To CA Prénom »). Le nom seul ne suffit pas : « To <Autre prénom>
+// <Nom> » est un proche, donc un vrai flux.
+function _m1IsOwn(L){
+  try { const u = (typeof currentUser!=='undefined' && currentUser) || {};
+    const w = x => _m1Fold(x||'').replace(/[^a-z\s-]/g,' ').trim().split(/[\s-]+/).filter(t=>t.length>=3);
+    const nom = w(u.nom), pre = w(u.prenom), f = _m1Fold(L);
+    const has = arr => arr.length && arr.every(t => new RegExp('\\b'+t+'\\b').test(f));
+    return (has(nom) && has(pre)) || (/^to\s/.test(f) && has(pre));
+  } catch(e){ return false; }
+}
+// Suggestion pour un virement avec un tiers (pré-sélectionnée, jamais appliquée sans validation).
+function _m1Suggest(L, amount){
+  if (amount > 0) return (amount >= 1000 || /\b(sas|sarl|sa|eurl|snc|france|group|groupe|ltd|gmbh)\b/i.test(L)) ? 'revenus:salaire' : 'revenus:autres_rev';
+  return 'variables:divers';
+}
+function m1Categorize(label, amount, bankCat){
   const L = String(label||'').replace(/\s+/g,' ').trim();
-  const learned = _m1Rules()[_m1Norm(L)];
-  if (learned) { const p=learned.split(':'); return { cat:p[0], key:p[1] }; }
-  for (const r of M1_CAT_RULES) if (r.re.test(L)) return { cat:r.cat, key:r.key };
-  if (M1_TRANSFER_RE.test(L)) return { transfer:true };
+  const rules = _m1Rules(), k = _m1Key(L);
+  const learned = (k && rules[k]) || rules[_m1Norm(L)];
+  if (learned) {
+    if (learned === '__transfer__') return { transfer:true, learned:true };
+    const p = learned.split(':');
+    // Même marchand, sens inverse : « Livret A » appris en versement → un crédit de ce livret = argent repris.
+    if (p[0]==='epargne' && amount>0 && p[1]!=='ep_repris') return { cat:'epargne', key:'ep_repris', learned:true };
+    if (p[1]==='ep_repris' && amount<0) return { cat:'epargne', key:'ep_autre', learned:true };
+    return { cat:p[0], key:p[1], learned:true };
+  }
+  // Catégorie banque « Rechargez »/top-up : Revolut la met AUSSI sur un salaire reçu par virement →
+  // retenue seulement si le libellé ne désigne pas un tiers.
+  if (bankCat && M1_INTERNAL_RE.test(bankCat) && !M1_THIRD_RE.test(L)) return { transfer:true };
+  const credit = amount > 0;
+  for (const r of M1_CAT_RULES) {
+    if ((r.sign==='in' && !credit) || (r.sign==='out' && credit) || !r.re.test(L)) continue;
+    if (credit && r.cat==='epargne') return { cat:'epargne', key:'ep_repris' }; // retrait d'épargne vers le courant : ni revenu ni neutre → épargne nette
+    return { cat:r.cat, key:r.key };
+  }
+  if (_m1IsOwn(L) || M1_INTERNAL_RE.test(L)) return { transfer:true };
+  if (M1_THIRD_RE.test(L)) return { suggest:_m1Suggest(L, amount) };
   return null;
 }
+// Apprend UNIQUEMENT ce que l'utilisateur a rangé ou corrigé lui-même (pas les suggestions acceptées telles quelles).
 function _m1Learn(log){
-  try { const r=_m1Rules(); log.ops.forEach(o=>{ if (o.kind==='applied' && o.key) r[_m1Norm(o.label)] = o.cat+':'+o.key; });
-        spaceStorage.set(getCurrentSpaceId(),'t1rules','v1',r); } catch(e){}
+  try { const r=_m1Rules();
+    log.ops.forEach(o=>{ if (!o._touched) return; delete o._touched;
+      const k=_m1Key(o.label); if (!k || k.length<3) return;
+      if (o.kind==='applied' && o.key) r[k]=o.cat+':'+o.key;
+      else if (o.kind==='transfer') r[k]='__transfer__';
+      else delete r[k];
+    });
+    spaceStorage.set(getCurrentSpaceId(),'t1rules','v1',r); } catch(e){}
 }
 
 // ---- Journal d'import : hors t1Data (ne pollue pas le store de saisie). ----
@@ -27276,16 +27747,70 @@ function loadImpLog(){ try { return spaceStorage.get(getCurrentSpaceId(),'t1imp'
 function saveImpLog(log){ try { spaceStorage.set(getCurrentSpaceId(),'t1imp',t1Suffix(),log); } catch(e){} }
 
 // ---- Écrit « Réel » depuis le journal : agrège par clé, réécrit chaque clé gérée. ----
+// ── Mois de paie : la paie reçue en fin de mois (à partir du 25) sert à vivre le mois SUIVANT. ──
+function _m1Prefs(){ try { return spaceStorage.get(getCurrentSpaceId(),'t1prefs','v1',{}) || {}; } catch(e){ return {}; } }
+function _m1IsPayday(o){ return o.kind==='applied' && o.cat==='revenus' && o.key==='salaire' && o.amount>0 && !o.carried && o.date && o.date.d>=25; }
+const _m1Ord = o => o.date.y*400+o.date.mo*31+o.date.d;
+// La paie de fin de mois du relevé (la plus tardive), ou null.
+function _m1PayOp(log){
+  let p = null;
+  log.ops.forEach(o=>{ if (!_m1IsPayday(o)) return;
+    if (!p || _m1Ord(o)>_m1Ord(p) || (_m1Ord(o)===_m1Ord(p) && (o.seq||0)>(p.seq||0))) p = o; });
+  return p;
+}
+// Mois de paie : la paie ET tout ce qui la suit sur le relevé appartiennent au mois suivant.
+// Même fichier → ordre chronologique du relevé (seq) ; autre compte → jour strictement postérieur.
+function _m1AfterPay(o, p){
+  if (o === p) return true;
+  if (o.file === p.file && o.seq != null && p.seq != null) return o.seq > p.seq;
+  return _m1Ord(o) > _m1Ord(p);
+}
+function _m1NextYm(ym){ const p=ym.split('_'), y=+p[0], m=+p[1]; return m===11 ? (y+1)+'_0' : y+'_'+(m+1); }
 function m1ApplyLog(log){
+  const pd = _m1Prefs().paycycle ? _m1PayOp(log) : null;
+  log.ops.forEach(o=>{ o.deferred = !!pd && !o.carried && _m1AfterPay(o, pd); });
   const sums={}, catOf={};
-  log.ops.forEach(o=>{ if (o.kind==='applied' && o.key){ const id=o.cat+':'+o.key; sums[id]=(sums[id]||0)+Math.abs(o.amount); catOf[id]=o.cat; } });
+  // Signé : revenus = crédits ; dépenses & épargne = débits. Un remboursement (crédit sur une dépense) vient en déduction.
+  log.ops.forEach(o=>{ if (o.kind==='applied' && o.key && !o.deferred){ const id=o.cat+':'+o.key; sums[id]=(sums[id]||0)+((o.cat==='revenus' || o.key==='ep_repris') ? o.amount : -o.amount); catOf[id]=o.cat; } });
   log.managed = log.managed || {};
   Object.keys(sums).forEach(id=>{ log.managed[id]=catOf[id]; });
   Object.keys(log.managed).forEach(id=>{
-    const p=id.split(':'), cat=p[0], key=p[1], s=sums[id]||0;
-    setVal(key, 'reel', s>0 ? String(Math.round(s)) : '', cat); // RÉCONCILIATION : import = source des catégories importées
+    const p=id.split(':'), cat=p[0], key=p[1], s=Math.max(0, sums[id]||0);
+    setVal(key, 'reel', s>0 ? String(Math.round(s*100)/100) : '', cat); // RÉCONCILIATION : import = source des catégories importées
   });
   log.appliedKeys = Object.keys(sums);
+}
+// Exécute fn dans le contexte d'un autre mois du Budget (t1Data/t1Year/t1Month restaurés ensuite).
+function _m1WithMonth(ym, fn){
+  const py=t1Year, pm=t1Month, pd=t1Data, pc=_m1Carried, p=ym.split('_');
+  t1Year=+p[0]; t1Month=+p[1]; loadT1();
+  try { return fn(); } finally { t1Year=py; t1Month=pm; t1Data=pd; _m1Carried=pc; }
+}
+// Recopie les paies reportées de ce mois dans le journal du mois suivant (créé au besoin).
+function _m1SyncCarry(log){
+  try {
+    const nym = _m1NextYm(log.ym), sid = getCurrentSpaceId();
+    let nl = spaceStorage.get(sid,'t1imp',nym,null);
+    const keep = nl ? nl.ops.filter(o=>o.carriedFrom!==log.ym) : [];
+    // Ce que l'utilisateur a rangé lui-même dans le mois suivant est conservé (_here).
+    const mine = new Map((nl ? nl.ops : []).filter(o=>o.carriedFrom===log.ym && o._here).map(o=>[o.id,o]));
+    const add = log.ops.filter(o=>o.deferred).map(o=>{
+      const n = Object.assign({}, o, { id:'carry|'+o.id, carried:true, carriedFrom:log.ym, deferred:false });
+      const q = mine.get(n.id); if (q) { n.kind=q.kind; n.cat=q.cat; n.key=q.key; n._here=true; }
+      return n; });
+    if (!nl && !add.length) return;
+    nl = nl || { importedAt:Date.now(), ym:nym, files:[], ops:[], managed:{}, stmts:{} };
+    nl.ops = keep.concat(add);
+    _m1WithMonth(nym, ()=>{ m1ApplyLog(nl); });
+    spaceStorage.set(sid,'t1imp',nym,nl);
+  } catch(e){}
+}
+function m1TogglePaycycle(on){
+  try { const pr=_m1Prefs(); pr.paycycle=!!on; pr.paycycleAsked=true; spaceStorage.set(getCurrentSpaceId(),'t1prefs','v1',pr); } catch(e){}
+  const log = loadImpLog(); if (!log) return;
+  m1ApplyLog(log); saveImpLog(log); _m1SyncCarry(log);
+  renderMonth();
+  if (document.getElementById('m1MonthOverlay')?.classList.contains('active')) m1OpenMonth(true);
 }
 function m1MarkImported(){
   const log = loadImpLog(); if (!log) return;
@@ -27305,25 +27830,50 @@ function m1HandleFile(file){
   };
   reader.readAsArrayBuffer(file);
 }
+// Solde d'ouverture / de clôture annoncés dans l'en-tête du relevé (si la banque les donne).
+function _m1HeaderBalances(rows, upTo){
+  const out = {};
+  for (let i=0; i<Math.min(upTo, rows.length); i++){
+    const c = rows[i];
+    for (let j=0; j<c.length; j++){
+      const t = String(c[j]||'').toLowerCase();
+      const which = /solde d.ouverture|solde initial|ancien solde|solde pr[ée]c[ée]dent/.test(t) ? 'opening'
+                  : /solde de cl[ôo]ture|solde final|nouveau solde/.test(t) ? 'closing' : null;
+      if (!which) continue;
+      for (let k=j+1; k<c.length; k++){ const v=_m1Num(c[k]); if (!isNaN(v)) { out[which]=v; break; } }
+    }
+  }
+  return out;
+}
+const _m1C = v => Math.round(v*100);   // calculs en centimes (aucune dérive de flottants)
 function m1ProcessText(text, fileName){
   const sep  = _m1DetectSep(text);
   const rows = _m1ParseCSV(text, sep);
   const map  = _m1MapColumns(rows);
   if (!map) { alert("Format non reconnu : je ne retrouve pas les colonnes Date / Libellé / Montant. (Un écran de correspondance manuelle arrivera.)"); return; }
 
-  const raw=[];
+  const raw=[], occ={}; let skipped=0, fileTotal=null;
   for (let i=map.idx+1; i<rows.length; i++){
     const cells = rows[i]; if (!cells || !cells.length) continue;
     const first = String(cells[0]||'').trim();
-    if (!first || /^-{3,}$/.test(first) || /^total/i.test(first)) continue; // dividers / pied
+    if (/^total/i.test(first)) {                                   // ligne « Total » de la banque : sert de contrôle
+      let t; if (map.debitCol>=0 && map.creditCol>=0) t=(_m1Num(cells[map.creditCol])||0)-(_m1Num(cells[map.debitCol])||0); else t=_m1Num(cells[map.amtCol]);
+      if (!isNaN(t)) fileTotal = (fileTotal||0) + t; continue;
+    }
+    if (!first || /^-{3,}$/.test(first)) continue;
     const date = _m1Date(cells[map.dateCol]); if (!date) continue;
     let amount;
     if (map.debitCol>=0 && map.creditCol>=0) { const d=_m1Num(cells[map.debitCol]), c=_m1Num(cells[map.creditCol]);
-      amount = (!isNaN(c)&&c!==0) ? c : (!isNaN(d)&&d!==0 ? -d : 0); }
+      amount = (!isNaN(c)&&c!==0) ? c : (!isNaN(d)&&d!==0 ? -Math.abs(d) : 0); }
     else amount = _m1Num(cells[map.amtCol]);
-    if (!amount || isNaN(amount)) continue;
+    if (isNaN(amount)) { skipped++; continue; }
+    if (!amount) continue;
     const label = String(cells[map.labelCol]!=null?cells[map.labelCol]:'').replace(/\s+/g,' ').trim();
-    raw.push({ id: date.y+'-'+date.mo+'-'+date.d+'|'+label+'|'+amount, date, label, amount });
+    // Deux cafés identiques le même jour = deux opérations : n° d'occurrence dans l'id (réimporter le même fichier reste dédupliqué).
+    const base = date.y+'-'+date.mo+'-'+date.d+'|'+label+'|'+amount; occ[base]=(occ[base]||0)+1;
+    const bal = map.balCol>=0 ? _m1Num(cells[map.balCol]) : NaN;
+    raw.push({ id: base+'#'+occ[base], date, label, amount, bal: isNaN(bal)?null:bal, row:i,
+               bankCat: map.bankCatCol>=0 ? String(cells[map.bankCatCol]||'').trim() : '' });
   }
   if (!raw.length) { alert("Aucune opération datée trouvée dans ce fichier."); return; }
 
@@ -27339,100 +27889,293 @@ function m1ProcessText(text, fileName){
   }
   const monthOps = byYm[ym];
 
-  // Fusionne avec un éventuel import existant du même mois (ex. CA + Revolut), dédup par hash.
+  // ── Ce que dit le relevé pour ce mois (preuve) ──
+  const ord = o => o.date.y*400+o.date.mo*31+o.date.d;
+  const asc = ord(raw[0]) <= ord(raw[raw.length-1]);              // fichier chronologique ou antichronologique
+  const chrono = monthOps.slice().sort((a,b)=> asc ? a.row-b.row : b.row-a.row);
+  chrono.forEach((o,i)=>{ o.seq = i; });                         // ordre réel du relevé (sert au « mois de paie »)
+  const stmt = { file:fileName, n:monthOps.length, sumC: monthOps.reduce((a,o)=>a+_m1C(o.amount),0), skipped, wholeFile: monthOps.length===raw.length };
+  const fo=chrono[0], la=chrono[chrono.length-1];
+  if (fo.bal!=null && la.bal!=null) { stmt.opening=fo.bal-fo.amount; stmt.closing=la.bal; stmt.src='soldes'; }
+  else if (stmt.wholeFile) { const hb=_m1HeaderBalances(rows, map.idx); if (hb.opening!=null && hb.closing!=null) { stmt.opening=hb.opening; stmt.closing=hb.closing; stmt.src='en-tête'; } }
+  if (stmt.wholeFile && fileTotal!=null) stmt.totalC = _m1C(fileTotal);
+  stmt.refC = stmt.opening!=null ? _m1C(stmt.closing)-_m1C(stmt.opening) : (stmt.totalC!=null ? stmt.totalC : null);
+  stmt.ok = stmt.refC==null ? null : stmt.refC===stmt.sumC;
+
+  // Fusionne avec un éventuel import existant du même mois (ex. CA + Revolut), dédup par id.
   let log = loadImpLog();
-  if (!log || log.ym !== ym) log = { importedAt:Date.now(), ym, files:[], ops:[], managed:{} };
+  if (!log || log.ym !== ym) log = { importedAt:Date.now(), ym, files:[], ops:[], managed:{}, stmts:{} };
+  log.stmts = log.stmts || {};
   const seen = new Set(log.ops.map(o=>o.id));
-  let added=0;
   monthOps.forEach(o=>{
-    if (seen.has(o.id)) return; seen.add(o.id); added++;
-    const c = m1Categorize(o.label);
+    if (seen.has(o.id)) return; seen.add(o.id);
+    const c = m1Categorize(o.label, o.amount, o.bankCat);
     if (c && c.transfer) o.kind='transfer';
-    else if (c) { o.kind='applied'; o.cat=c.cat; o.key=c.key; }
-    else o.kind='review';
+    else if (c && c.cat) { o.kind='applied'; o.cat=c.cat; o.key=c.key; }
+    else { o.kind='review'; if (c && c.suggest) o.suggest=c.suggest; }
+    o.file = fileName; delete o.row;
     log.ops.push(o);
   });
+  log.stmts[fileName] = stmt;
   if (log.files.indexOf(fileName)<0) log.files.push(fileName);
   log.importedAt = Date.now();
   m1ApplyLog(log);
-  saveImpLog(log);
+  saveImpLog(log); _m1SyncCarry(log);
   renderMonth();
-  const toReview = log.ops.filter(o=>o.kind==='review').length;
-  const transfers= log.ops.filter(o=>o.kind==='transfer').length;
-  if (toReview || transfers) setTimeout(m1OpenReview, 250);
+  // Une paie en fin de mois ? Une seule question, une seule fois (« de paie à paie »), puis le classement.
+  setTimeout(()=>_m1MaybeAskPaycycle(m1OpenReview), 250);
 }
+
+// ── Rapprochement : relevé ⇄ classement FINEA, au centime. ──
+function m1Reconcile(log){
+  const r = { rev:0, dep:0, ep:0, epIn:0, epOut:0, own:0, todo:0, all:0, defer:0, carried:0 };
+  log.ops.forEach(o=>{ const c=_m1C(o.amount);
+    if (o.deferred) { r.all+=c; r.defer+=c; return; }            // après la paie de fin de mois → mois suivant
+    if (o.carried) r.carried+=c; else r.all+=c;                   // reporté du mois dernier : hors relevé de ce mois, mais dans son budget
+    if (o.kind==='applied' && o.cat==='revenus') r.rev+=c;
+    else if (o.kind==='applied' && o.cat==='epargne') { r.ep-=c; if (c<0) r.epIn-=c; else r.epOut+=c; }   // épargne nette = placé − repris
+    else if (o.kind==='applied') r.dep-=c;
+    else if (o.kind==='transfer') r.own+=c;
+    else r.todo+=c; });
+  r.reste = r.rev - r.dep - r.ep;                       // = « Reste » du Budget (revenus − dépenses − épargne)
+  const st = Object.values(log.stmts||{});
+  r.refC = st.length && st.every(x=>x.refC!=null) ? st.reduce((a,x)=>a+x.refC,0) : null;
+  r.ok = r.refC==null ? null : r.refC===r.all;
+  // La paie (salaire, à partir du 25) et le solde du compte juste avant qu'elle arrive.
+  const p = _m1PayOp(log);
+  if (p) r.pay = { d:p.date.d, mo:p.date.mo, c:_m1C(p.amount), before: p.bal!=null ? _m1C(p.bal)-_m1C(p.amount) : null };
+  // Solde des comptes importés à la fin de la période (dernière opération gardée de chaque relevé).
+  let endC = 0, okEnd = (log.files||[]).length > 0;
+  (log.files||[]).forEach(f=>{
+    const ops = log.ops.filter(o=>o.file===f && !o.carried && !o.deferred && o.seq!=null);
+    if (!ops.length) return;
+    const last = ops.reduce((a,o)=> o.seq>a.seq ? o : a);
+    if (last.bal==null) okEnd = false; else endC += _m1C(last.bal);
+  });
+  r.endC = okEnd ? endC : null;
+  return r;
+}
+const _m1E = c => (c<0?'−':'')+(Math.abs(c)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const _m1ES = c => (c>0?'+':'')+_m1E(c);
 
 // ---- Barre d'import (dans #saisieWrap). États : vierge / importé. ----
 function m1RenderImportBar(){
   _m1ImportEnsure();
   const bar = document.getElementById('m1ImportBar'); if (!bar) return;
   const log = loadImpLog();
-  if (!log || !log.ops.length) {
+  if (!log || !log.files || !log.files.length) {
+    const cops = log ? log.ops.filter(o=>o.carried) : [], cpay = cops.filter(o=>o.kind==='applied' && o.cat==='revenus' && o.key==='salaire');
+    const car = cpay.reduce((a,o)=>a+_m1C(o.amount),0), more = cops.length > cpay.length;
     bar.innerHTML =
       '<div class="ico">'+M1_ICON+'</div>'+
       '<div class="txt"><b>Importer ton relevé bancaire</b>'+
-      '<span>Tu exportes ton relevé en CSV depuis ta banque, tu l’importes ici. FINEA remplit la colonne <b>Réel</b> toute seule — <b>aucun accès à ta banque</b>, le fichier ne quitte pas l’appareil.</span></div>'+
+      '<span>Tu exportes ton relevé en CSV depuis ta banque, tu l’importes ici. FINEA remplit la colonne <b>Réel</b> toute seule — <b>aucun accès à ta banque</b>, le fichier ne quitte pas l’appareil.</span>'+
+      (car ? '<span class="ok">Ta paie de fin '+MONTHS[(t1Month+11)%12].toLowerCase()+' ('+_m1ES(car)+')'+(more?' et ce qui l’a suivie sont déjà comptés':' est déjà comptée')+' ce mois-ci.</span>' : '')+'</div>'+
       '<div class="act"><button class="btn-i" onclick="document.getElementById(\'m1ImportFile\').click()">Importer un CSV</button></div>';
     return;
   }
   const applied  = log.ops.filter(o=>o.kind==='applied').length;
-  const toReview = log.ops.filter(o=>o.kind==='review').length;
+  const toReview = log.ops.filter(o=>o.kind==='review' && !o.deferred).length;
   const transfers= log.ops.filter(o=>o.kind==='transfer').length;
-  const badge = toReview + transfers;
+  const badge = toReview;
+  const rc = m1Reconcile(log);
+  const proof = rc.ok===true ? '<span class="ok">'+fIcon('check','ficon ficon--sm')+' Identique à ton relevé ('+_m1ES(rc.all)+')</span>'
+              : rc.ok===false ? '<span class="ko">Écart de '+_m1E(Math.abs(rc.refC-rc.all))+' avec ton relevé</span>' : '';
   bar.innerHTML =
     '<div class="ico">'+M1_ICON+'</div>'+
     '<div class="txt"><b>Relevé de '+MONTHS[t1Month]+' importé</b>'+
     '<span><span class="ok">'+applied+' opération'+(applied>1?'s':'')+' classée'+(applied>1?'s':'')+' en Réel</span>'+
-    (transfers?' · '+transfers+' virement'+(transfers>1?'s':'')+' interne'+(transfers>1?'s':'')+' ignoré'+(transfers>1?'s':''):'')+
-    ' · FINEA n’a aucun accès à ta banque.</span></div>'+
+    (transfers?' · '+transfers+' mouvement'+(transfers>1?'s':'')+' entre tes comptes (hors budget)':'')+
+    (toReview?' · <b>'+toReview+' à ranger</b>':'')+
+    ' · FINEA n’a aucun accès à ta banque.</span>'+(proof?'<span class="m1-proof">'+proof+'</span>':'')+'</div>'+
     '<div class="act">'+
-    (badge?'<button class="btn-v" onclick="m1OpenReview()">Vérifier le classement · '+badge+'</button>':'')+
+    (badge ? '<button class="btn-v" onclick="m1OpenReview()">Ranger · '+badge+' à classer</button>'
+           : '<button class="btn-v" onclick="m1OpenMonth()">Voir ton mois</button>')+
     '<button class="btn-re" onclick="document.getElementById(\'m1ImportFile\').click()">Réimporter / ajouter un relevé</button>'+
     '</div>';
 }
 
 // ---- Écran « Vérifier le classement » (le geste) : à ranger + virements ignorés. ----
-let _m1ReviewLog = null;
-function m1EnvOptions(sel){
+let _m1ReviewLog = null, _m1RevGroups = [];
+function m1EnvOptions(sel, credit){
   const groups = { revenus:'Revenus', fixes:'Charges fixes', variables:'Charges variables', epargne:'Épargne & Investissement' };
   let h = '<option value="__skip__"'+(sel==='__skip__'?' selected':'')+'>— À ranger —</option>'+
-          '<option value="__transfer__"'+(sel==='__transfer__'?' selected':'')+'>Virement interne (ignorer)</option>';
+          '<option value="__transfer__"'+(sel==='__transfer__'?' selected':'')+'>Entre mes comptes (hors budget)</option>';
   for (const cat in groups) {
     h += '<optgroup label="'+groups[cat]+'">';
-    BUDGET_DEF[cat].filter(r=>!r.custom).forEach(r=>{ const v=cat+':'+r.key; h += '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+r.label+'</option>'; });
+    BUDGET_DEF[cat].filter(r=>!r.custom && (credit ? true : r.key!=='ep_repris')).forEach(r=>{ const v=cat+':'+r.key; h += '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+r.label+'</option>'; });
     h += '</optgroup>';
   }
   return h;
 }
+function _m1OpSel(o){ return o.kind==='transfer' ? '__transfer__' : (o.kind==='applied' && o.key ? o.cat+':'+o.key : '__skip__'); }
+// Regroupe par marchand : « Carrefour × 7 » se range en UN geste, pas sept.
+function _m1Group(ops){
+  const m = new Map();
+  ops.forEach(o=>{ const sel=_m1OpSel(o), k=(_m1Key(o.label)||o.id)+'|'+sel;
+    if (!m.has(k)) m.set(k,{ sel, ops:[], total:0 }); const g=m.get(k); g.ops.push(o); g.total+=o.amount; });
+  return [...m.values()].sort((a,b)=>Math.abs(b.total)-Math.abs(a.total));
+}
 function m1OpenReview(){
   const log = loadImpLog(); if (!log) return;
-  _m1ReviewLog = log;
-  const review    = log.ops.filter(o=>o.kind==='review');
-  const transfers = log.ops.filter(o=>o.kind==='transfer');
+  _m1ReviewLog = log; _m1RevGroups = [];
   const dfmt  = o => String(o.date.d).padStart(2,'0')+' '+MONTHS[o.date.mo].slice(0,3).toLowerCase()+'.';
-  const money = o => (o.amount<0?'−':'+')+Math.round(Math.abs(o.amount))+' €';
-  const txHtml = (o, defSel) => '<div class="m1tx"><div class="amt">'+money(o)+'</div>'+
-    '<div class="d"><b>'+_escapeHtml(o.label).slice(0,46)+'</b><span>'+dfmt(o)+'</span></div>'+
-    '<select data-op="'+_escapeHtml(o.id)+'">'+m1EnvOptions(defSel)+'</select></div>';
-  let h = '<div class="m1rev-sec">À ranger · '+review.length+'</div>';
-  h += review.length ? review.map(o=>txHtml(o, o.key?(o.cat+':'+o.key):'__skip__')).join('')
-                     : '<div class="m1tx"><div class="d"><span>Tout est rangé 🎉</span></div></div>';
-  if (transfers.length) { h += '<div class="m1rev-sec">Virements internes (ignorés) · '+transfers.length+'</div>';
-    h += transfers.map(o=>txHtml(o,'__transfer__')).join(''); }
+  const money = v => (v<0?'−':'+')+Math.round(Math.abs(v)).toLocaleString('fr-FR')+' €';
+  const ord = o => o.date.y*400+o.date.mo*31+o.date.d;
+  const row = g => { const i=_m1RevGroups.push(g)-1, o=g.ops[0], n=g.ops.length;
+    const srt=g.ops.slice().sort((a,b)=>ord(a)-ord(b)), first=srt[0], last=srt[n-1];
+    return '<div class="m1tx"><div class="amt">'+money(g.total)+'</div>'+
+      '<div class="d"><b title="'+_escapeHtml(o.label)+'">'+_escapeHtml(_m1Clean(o.label))+'</b>'+
+      '<span>'+(n>1 ? n+' opérations · '+dfmt(first)+' → '+dfmt(last) : dfmt(o))+'</span></div>'+
+      (g.sel==='__skip__' && o.suggest ? '<i class="sug">suggestion</i>' : '')+
+      '<select data-g="'+i+'" aria-label="Catégorie">'+m1EnvOptions(g.sel==='__skip__' && o.suggest ? o.suggest : g.sel, g.total>0)+'</select></div>'; };
+  let h = '';
+  const after = log.ops.filter(o=>o.deferred);
+  if (after.length) {
+    const nm = MONTHS[(t1Month+1)%12].toLowerCase(), p = _m1PayOp(log);
+    h += '<div class="m1rev-sec">Après ta paie du '+dfmt(p)+' → '+nm+'</div>'+
+      after.map(o=>'<div class="m1tx m1tx--info"><div class="amt">'+money(o.amount)+'</div><div class="d"><b>'+_escapeHtml(_m1Clean(o.label))+'</b><span>'+dfmt(o)+(o===p?' · ta paie':' · après ta paie')+'</span></div><span class="pill">'+MONTHS[(t1Month+1)%12]+'</span></div>').join('');
+  }
+  const review    = _m1Group(log.ops.filter(o=>o.kind==='review' && !o.deferred));
+  const transfers = _m1Group(log.ops.filter(o=>o.kind==='transfer' && !o.deferred));
+  const applied   = _m1Group(log.ops.filter(o=>o.kind==='applied' && !o.deferred));
+  h = '<div class="m1rev-sec">À ranger · '+review.length+(review.length>1?' marchands':' marchand')+'</div>' +
+      (review.length ? review.map(row).join('') : '<div class="m1tx m1tx--ok"><div class="d"><span>'+fIcon('check','ficon ficon--sm')+' Tout est rangé.</span></div></div>') + h;
+  if (transfers.length) h += '<details class="m1rev-det"'+(transfers.length<=6?' open':'')+'><summary class="m1rev-sec">Entre tes comptes (hors budget) · '+transfers.length+'</summary>'+transfers.map(row).join('')+'</details>';
+  if (applied.length)   h += '<details class="m1rev-det"><summary class="m1rev-sec">Classées automatiquement · '+applied.length+' — vérifier</summary>'+applied.map(row).join('')+'</details>';
   document.getElementById('m1RevBody').innerHTML = h;
   document.getElementById('m1ReviewOverlay').classList.add('active');
 }
+// Rapprochement au centime (affiché dans « Voir le détail » de Ton mois).
+function _m1RecHtml(log){
+  const rc = m1Reconcile(log), st = Object.values(log.stmts||{});
+  const line = (k,v,cls) => '<div class="rl'+(cls?' '+cls:'')+'"><span>'+k+'</span><b>'+v+'</b></div>';
+  let h = '<div class="m1rec"><div class="m1rec-t">Rapprochement avec ton relevé</div>';
+  st.forEach(x=>{ h += '<div class="m1rec-f">'+_escapeHtml(x.file)+' · '+x.n+' opérations'+
+      (x.opening!=null ? ' · solde '+_m1E(_m1C(x.opening))+' → '+_m1E(_m1C(x.closing)) : '')+
+      (x.skipped ? ' · <span class="ko">'+x.skipped+' ligne'+(x.skipped>1?'s':'')+' illisible'+(x.skipped>1?'s':'')+'</span>' : '')+'</div>'; });
+  h += line('Revenus', _m1ES(rc.rev)) + line('Dépenses', _m1ES(-rc.dep)) + line('Épargne nette', _m1ES(-rc.ep));
+  if (rc.carried) h += '<div class="m1rec-f">dont ce qui a suivi ta paie de fin '+MONTHS[(t1Month+11)%12].toLowerCase()+' ('+_m1ES(rc.carried)+'), sur ton relevé du mois dernier.</div>';
+  h += line('Reste du mois', _m1ES(rc.reste), 'tot');
+  if (rc.own)  h += line('Entre tes comptes (hors budget)', _m1ES(rc.own));
+  if (rc.defer) h += line('Après ta paie, compté en '+MONTHS[(t1Month+1)%12].toLowerCase(), _m1ES(rc.defer));
+  if (rc.todo) h += line('À ranger', _m1ES(rc.todo), 'todo');
+  if (rc.carried) h += line('Venu du relevé du mois dernier', _m1ES(-rc.carried));
+  h += line('= Variation de ton solde', _m1ES(rc.all), 'tot');
+  h += rc.ok===true  ? '<div class="m1rec-ok">'+fIcon('check','ficon ficon--sm')+' Identique à ton relevé, au centime.</div>'
+     : rc.ok===false ? '<div class="m1rec-ko">Ton relevé indique '+_m1ES(rc.refC)+' : écart de '+_m1E(Math.abs(rc.refC-rc.all))+'.</div>'
+     : '<div class="m1rec-f">Ton relevé n’indique pas de solde : contrôle fait sur la somme des opérations.</div>';
+  if (rc.own) h += '<div class="m1rec-f">Ton Reste du mois exclut les mouvements entre tes propres comptes : ce n’est ni un revenu ni une dépense.</div>';
+  if (rc.pay) {
+    const pd = rc.pay.d+' '+MONTHS[rc.pay.mo].slice(0,3).toLowerCase()+'.', on = !!_m1Prefs().paycycle;
+    if (rc.pay.before!=null) h += '<div class="m1rec-pay"><span>Sur ce compte, juste avant ta paie du '+pd+'</span><b>'+_m1E(rc.pay.before)+'</b></div>';
+    h += '<label class="m1rec-cycle"><input type="checkbox" '+(on?'checked':'')+' onchange="m1TogglePaycycle(this.checked)">'+
+         '<span><b>Ma paie du '+pd+' sert à vivre en '+MONTHS[(rc.pay.mo+1)%12].toLowerCase()+'</b>'+
+         'Elle est alors comptée dans le budget du mois suivant (mois de paie). Le rapprochement avec le relevé reste exact.</span></label>';
+  }
+  if (_m1Prefs().paycycle && !rc.carried) {
+    const pm = MONTHS[(t1Month+11)%12].toLowerCase();
+    h += '<div class="m1rec-ko" style="color:#7a5f22">Mois de paie : ta paie de fin '+pm+' se trouve sur ton relevé de '+pm+'. Importe-le (mois de '+pm+') pour qu’elle soit comptée ici — sinon ce mois n’a pas de revenu.</div>';
+  }
+  return h + '</div>';
+}
 function m1ConfirmReview(){
   const log = _m1ReviewLog; if (!log) return;
-  document.querySelectorAll('#m1RevBody select[data-op]').forEach(sel=>{
-    const op = log.ops.find(o=>o.id===sel.getAttribute('data-op')); if (!op) return;
-    const v = sel.value;
-    if (v==='__skip__') { op.kind='review'; op.cat=null; op.key=null; }
-    else if (v==='__transfer__') { op.kind='transfer'; op.cat=null; op.key=null; }
-    else { const p=v.split(':'); op.kind='applied'; op.cat=p[0]; op.key=p[1]; }
+  document.querySelectorAll('#m1RevBody select[data-g]').forEach(sel=>{
+    const g = _m1RevGroups[+sel.getAttribute('data-g')]; if (!g) return;
+    const v = sel.value; if (v === g.sel) return;          // inchangé → rien à apprendre
+    g.ops.forEach(op=>{
+      op._touched = true; if (op.carried) op._here = true;
+      if (v==='__skip__') { op.kind='review'; op.cat=null; op.key=null; }
+      else if (v==='__transfer__') { op.kind='transfer'; op.cat=null; op.key=null; }
+      else { const p=v.split(':'); op.kind='applied'; op.cat=p[0]; op.key=p[1]; }
+    });
   });
-  m1ApplyLog(log); saveImpLog(log); _m1Learn(log);
+  _m1Learn(log); m1ApplyLog(log); saveImpLog(log); _m1SyncCarry(log);
   renderMonth(); m1CloseReview();
+  m1OpenMonth();                         // le geste fini → la preuve : Ton mois
+}
+
+// ── La seule question (« de paie à paie »), posée une fois, au 1er import qui contient une paie à partir du 25. ──
+function _m1MaybeAskPaycycle(next){
+  const log = loadImpLog(), pr = _m1Prefs();
+  const p = log ? _m1PayOp(log) : null;
+  if (!p || pr.paycycleAsked) { _m1AfterImport(); return; }
+  const mo = MONTHS[p.date.mo].toLowerCase(), nm = MONTHS[(p.date.mo+1)%12].toLowerCase(), pm = MONTHS[(p.date.mo+11)%12].toLowerCase().slice(0,3)+'.';
+  _m1Sheet('<div class="m1rev-h"><div class="k">Une seule question · on ne te la reposera pas</div>'+
+    '<h3>Ta paie arrive le '+p.date.d+'.<br>Ton budget va de paie à paie ?</h3>'+
+    '<p>La paie de fin de mois sert à vivre le mois suivant. FINEA la range là où tu la dépenses.</p></div>'+
+    '<div class="m1ask">'+
+    '<button class="m1ask-c rec" onclick="_m1AnswerPaycycle(true)"><span class="tag">Recommandé</span><b>Oui, de paie à paie</b><span>La paie du '+p.date.d+' '+mo.slice(0,3)+'. compte pour '+nm+'.</span></button>'+
+    '<button class="m1ask-c" onclick="_m1AnswerPaycycle(false)"><b>Non, du 1er au '+new Date(p.date.y, p.date.mo+1, 0).getDate()+'</b><span>Chaque paie compte dans le mois où elle arrive.</span></button>'+
+    '<p class="m1ask-n">Tu pourras changer d’avis dans « Voir le détail » de ton mois.</p></div>', false);
+}
+function _m1AnswerPaycycle(on){
+  _m1SheetClose();
+  if (on) m1TogglePaycycle(true);
+  else { try { const pr=_m1Prefs(); pr.paycycleAsked=true; spaceStorage.set(getCurrentSpaceId(),'t1prefs','v1',pr); } catch(e){} }
+  _m1AfterImport();
+}
+// Après un import : s'il reste à ranger → le geste ; sinon → la preuve (Ton mois).
+function _m1AfterImport(){
+  const log = loadImpLog(); if (!log) return;
+  if (log.ops.some(o=>o.kind==='review' && !o.deferred)) m1OpenReview(); else m1OpenMonth();
+}
+// Feuille générique (question / Ton mois) — même grammaire que l'écran « Dans quelle enveloppe ? ».
+function _m1Sheet(html, closable){
+  _m1ImportEnsure();
+  const ov = document.getElementById('m1MonthOverlay');
+  ov.querySelector('.m1rev').innerHTML = html;
+  ov.dataset.closable = closable ? '1' : '';
+  ov.classList.add('active');
+}
+function _m1SheetClose(){ const o=document.getElementById('m1MonthOverlay'); if (o) o.classList.remove('active'); }
+
+// ── Écran « Ton mois » : la preuve, avec ses mots à lui. Décrit — ne recommande jamais. ──
+function m1OpenMonth(keepOpen){
+  const log = loadImpLog(); if (!log) return;
+  const rc = m1Reconcile(log), pay = !!_m1Prefs().paycycle;
+  const rev = sumSection('revenus').reel, dep = sumSection('fixes').reel + sumSection('variables').reel;
+  const epNet = sumSection('epargne').reel, repris = parseFloat((t1Data.ep_repris||{}).reel)||0, placed = epNet + repris;
+  const reste = rev - dep - epNet, extra = (_m1RepCache.extra||0)/100, repC = _m1RepCache.rep.c;
+  const dispo = Math.round(((repC||0) + Math.round(reste*100) + (_m1RepCache.extra||0)))/100;
+  const mon = MONTHS[t1Month].toLowerCase().slice(0,3)+'.', pmF = MONTHS[(t1Month+11)%12].toLowerCase();
+  const last = new Date(t1Year, t1Month+1, 0).getDate();
+  const car = log.ops.find(o=>o.carried && o.kind==='applied' && o.cat==='revenus' && o.key==='salaire');
+  const endD = pay && rc.pay ? rc.pay.d - 1 : last;
+  const per = car ? 'du '+car.date.d+' '+MONTHS[car.date.mo].toLowerCase().slice(0,3)+'. au '+endD+' '+mon
+                  : 'du 1er au '+endD+' '+mon;
+  const E = v => (v<0?'− ':'')+fmt(Math.abs(Math.round(v*100)/100)), ES = v => (v>0?'+ ':v<0?'− ':'')+fmt(Math.abs(Math.round(v*100)/100));
+  const l = (k, v, sub, id) => '<div class="m1m-l"'+(id?' id="'+id+'"':'')+'><span>'+k+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+v+'</b></div>';
+  // Phrase de lucidité : un constat chiffré sur SES opérations, jamais un conseil.
+  let ins;
+  if (!rev && !dep) ins = 'Range tes opérations pour voir ton mois.';
+  else if (dep > rev) {
+    const big = _m1Group(log.ops.filter(o=>o.kind==='applied' && !o.deferred && o.cat!=='revenus' && o.cat!=='epargne' && o.amount<0))[0];
+    ins = 'Tes dépenses ont dépassé tes revenus de <b>'+E(dep-rev)+'</b> ce mois-ci'+(big ? ', surtout <b>'+_escapeHtml(_m1Clean(big.ops[0].label))+' ('+E(-big.total)+')</b>' : '')+'.'+
+          (repris>0 ? ' Ton épargne a fait la différence.' : (repC>0 ? ' Ton report a fait la différence.' : ''));
+  } else ins = 'Tes revenus ont couvert toutes tes dépenses ce mois-ci, avec <b>'+E(rev-dep)+'</b> d’avance.';
+  const nym = _m1NextYm(_m1Ym()), on = !_m1RepGet(nym).off, nm = _m1YmLabel(nym);
+  const same = rc.endC!=null && Math.round(dispo*100)===rc.endC;
+  const h =
+    '<div class="m1rev-h"><div class="k">Ton mois · '+per+'</div><h3>'+MONTHS[t1Month]+' '+t1Year+'</h3></div>'+
+    '<div class="m1m">'+
+      l('Tu as gagné', E(rev), car ? 'Paie de fin '+pmF : '')+
+      l('Tu as dépensé', E(dep))+
+      l('Épargne', ES(epNet).replace('+ ',''), [placed>0?'placé '+E(placed):'', repris>0?'repris '+E(repris):''].filter(Boolean).join(' · ') || 'rien ce mois-ci')+
+      '<div class="m1m-sep"></div>'+
+      l('<strong>Reste du mois</strong>', ES(reste))+
+      (rc.own ? l('Venu de tes autres comptes', ES(rc.own/100)) : '')+
+      (rc.todo ? l('Pas encore rangé', ES(rc.todo/100)) : '')+
+      (repC!=null ? l('Report '+_m1De(pmF), ES(repC/100)) : '')+
+      '<div class="m1m-hero"><div class="lab">'+(pay?'Disponible avant ta paie':'Disponible en fin de mois')+'</div><div class="big">'+E(dispo)+'</div>'+
+        (same ? '<div class="ok">'+fIcon('check','ficon ficon--sm')+' Identique à ton relevé au '+endD+' '+mon+'</div>' : '')+'</div>'+
+      '<div class="m1m-ins">'+ins+'</div>'+
+      '<label class="m1-carry"><input type="checkbox" '+(on?'checked':'')+' onchange="m1ToggleCarry(this.checked);m1OpenMonth(true)"><span><b>'+(on?'Reporter '+E(dispo)+' sur '+nm:'Ne pas reporter sur '+nm)+'</b>'+(on?'Il apparaîtra en haut de ton budget '+_m1De(nm)+'. Tu peux le décocher.':'Le budget '+_m1De(nm)+' démarrera sans report.')+'</span></label>'+
+      '<details class="m1m-det"'+(keepOpen===true && document.querySelector('#m1MonthOverlay .m1m-det[open]') ? ' open' : '')+'><summary>Voir le détail</summary>'+_m1RecHtml(log)+'</details>'+
+    '</div>'+
+    '<div class="m1rev-f"><button class="cancel" onclick="_m1SheetClose();m1OpenReview()">Classement</button><button class="confirm" onclick="_m1SheetClose()">Voir mon budget '+_m1De(MONTHS[t1Month].toLowerCase())+' →</button></div>';
+  _m1Sheet(h, true);
 }
 function m1CloseReview(){ const o=document.getElementById('m1ReviewOverlay'); if (o) o.classList.remove('active'); }
 function m1AfterRender(){ try { m1RenderImportBar(); m1MarkImported(); } catch(e){} }
@@ -27454,30 +28197,69 @@ function _m1ImportEnsure(){
    '.num-input.m1-imp{box-shadow:inset 0 0 0 1.5px var(--gold);border-radius:7px}'+
    '#m1ReviewOverlay{position:fixed;inset:0;background:rgba(10,31,68,.55);z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px}'+
    '#m1ReviewOverlay.active{display:flex}'+
-   '.m1rev{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.5)}'+
+   '#m1MonthOverlay{position:fixed;inset:0;background:rgba(10,31,68,.55);z-index:2147483001;display:none;align-items:center;justify-content:center;padding:18px}#m1MonthOverlay.active{display:flex}'+
+   '.m1ask{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}'+
+   '.m1ask-c{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:inherit;cursor:pointer;color:var(--navy)}'+
+   '.m1ask-c.rec{border:1.5px solid var(--navy);background:var(--cream-warm)}.m1ask-c b{display:block;font-size:14.5px}.m1ask-c span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:3px}'+
+   '.m1ask-c .tag{position:absolute;top:12px;right:12px;margin:0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a5f22;background:rgba(201,169,97,.22);border-radius:99px;padding:3px 8px}'+
+   '.m1ask-n{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:2px}'+
+   '.m1m{padding:6px 18px 14px}.m1m-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:14px;color:var(--navy)}'+
+   '.m1m-l b{font-family:var(--display,"Cormorant Garamond",serif);font-size:21px;font-weight:600;white-space:nowrap}'+
+   '.m1m-l small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:1px}.m1m-sep{border-top:1px solid var(--line);margin:4px 0}'+
+   '.m1m-hero{margin-top:10px;background:var(--navy);color:#fff;border-radius:16px;padding:16px}'+
+   '.m1m-hero .lab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}'+
+   '.m1m-hero .big{font-family:var(--display,"Cormorant Garamond",serif);font-size:42px;font-weight:600;line-height:1.05;margin-top:4px}'+
+   '.m1m-hero .ok{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:600;color:#8FD3B2}'+
+   '.m1m-ins{margin-top:12px;font-size:13px;line-height:1.5;color:var(--navy);background:var(--cream-warm);border-radius:12px;padding:12px 14px;border-left:3px solid var(--gold)}'+
+   '.m1m-det{margin-top:12px}.m1m-det>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--navy);padding:6px 0}.m1m-det .m1rec{margin:8px 0 2px}'+
+   '.m1tx--info{background:#fbf8f2}.m1tx--info .pill{flex:0 0 auto;font-size:10.5px;font-weight:700;background:rgba(10,31,68,.07);color:var(--navy);border-radius:99px;padding:4px 9px}'+
+   '.m1rev{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.5)}'+
    '.m1rev-h{background:var(--cream-warm);padding:15px 18px;border-bottom:1px solid var(--line);position:sticky;top:0}'+
    '.m1rev-h .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}'+
    '.m1rev-h h3{font-family:var(--display,"Cormorant Garamond",serif);font-size:21px;font-weight:700;color:var(--navy);margin-top:3px}'+
    '.m1rev-h p{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.45}'+
    '.m1rev-sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);padding:12px 18px 4px}'+
+   '.m1rev-sum{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 2px}.m1rev-sum span{font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--cream-warm);color:var(--navy)}'+
+   '.m1rev-sum .ok{background:rgba(46,125,91,.1);color:#2E7D5B}.m1rev-sum .todo{background:rgba(201,169,97,.2);color:#7a5f22}'+
+   '.m1rev-det>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:12px;padding-bottom:10px}'+
+   '.m1rev-det>summary::-webkit-details-marker{display:none}.m1rev-det>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto;transition:transform .2s}'+
+   '.m1rev-det[open]>summary::after{transform:rotate(-135deg)}'+
+   '.m1rec{margin:12px 18px 2px;background:var(--cream-warm);border:1px solid var(--line);border-radius:12px;padding:12px 14px}'+
+   '.m1rec-t{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}'+
+   '.m1rec-f{font-size:11.5px;color:var(--ink-soft);line-height:1.45;margin:2px 0 6px}'+
+   '.m1rec .rl{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--navy);padding:3px 0}'+
+   '.m1rec .rl b{font-family:var(--display,"Cormorant Garamond",serif);font-size:16px;font-variant-numeric:tabular-nums}'+
+   '.m1rec .rl.tot{border-top:1px solid var(--line);margin-top:3px;padding-top:6px;font-weight:600}.m1rec .rl.todo{color:#7a5f22}'+
+   '.m1rec-ok{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;color:#2E7D5B}'+
+   '.m1rec-ko,.m1-import .ko,.m1rec .ko{color:#a3412f;font-weight:600;font-size:12.5px}.m1rec-ko{margin-top:8px}'+
+   '.m1rec-pay{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--navy)}'+
+   '.m1rec-pay b{font-family:var(--display,"Cormorant Garamond",serif);font-size:18px;font-variant-numeric:tabular-nums}'+
+   '.m1rec-cycle{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:11.5px;line-height:1.45;color:var(--ink-soft);cursor:pointer}'+
+   '.m1rec-cycle input{width:18px;height:18px;margin-top:1px;accent-color:var(--navy);flex:0 0 auto}.m1rec-cycle b{display:block;font-size:12.5px;color:var(--navy);font-weight:600}'+
+   '.m1-import .m1-proof{display:flex;align-items:center;gap:6px;margin-top:4px}.m1-import .m1-proof .ok{display:inline-flex;align-items:center;gap:5px}'+
+   '.m1tx .sug{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a5f22;background:rgba(201,169,97,.2);border-radius:99px;padding:3px 7px}'+
+   '.m1tx--ok .d span{display:inline-flex;align-items:center;gap:6px;color:#2E7D5B;font-size:12.5px}'+
    '.m1tx{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px solid var(--line)}'+
-   '.m1tx .amt{font-family:var(--display,"Cormorant Garamond",serif);font-size:17px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;flex:0 0 auto;width:62px}'+
+   '.m1tx .amt{font-family:var(--display,"Cormorant Garamond",serif);font-size:17px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:68px}'+
    '.m1tx .d{flex:1;min-width:0}.m1tx .d b{font-size:12.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
    '.m1tx .d span{font-size:11px;color:#9a958c}'+
-   '.m1tx select{flex:0 0 auto;max-width:150px;font-family:inherit;font-size:12px;color:var(--navy);background:var(--cream-warm);border:1px solid var(--line);border-radius:8px;padding:7px 8px}'+
+   '.m1tx select{flex:0 0 auto;max-width:180px;font-family:inherit;font-size:12px;color:var(--navy);background:var(--cream-warm);border:1px solid var(--line);border-radius:8px;padding:7px 8px}'+
    '.m1rev-f{padding:14px 18px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}'+
    '.m1rev-f .confirm{flex:1;background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:600;font-size:14px;padding:13px;border-radius:11px;cursor:pointer}'+
    '.m1rev-f .cancel{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:11px;padding:13px 16px;cursor:pointer;font-family:inherit}'+
-   '@media(max-width:520px){.m1-import{flex-wrap:wrap}.m1-import .txt{flex:1 1 60%}.m1-import .act{flex:1 1 100%;flex-direction:row;justify-content:flex-end;align-items:center;margin-top:2px}.m1tx select{max-width:118px}}';
+   '@media(max-width:520px){.m1-import{flex-wrap:wrap}.m1-import .txt{flex:1 1 60%}.m1-import .act{flex:1 1 100%;flex-direction:row;justify-content:flex-end;align-items:center;margin-top:2px}.m1tx{flex-wrap:wrap;row-gap:8px}.m1tx select{flex:1 1 100%;max-width:none;font-size:16px;padding:5px 10px;height:38px}.m1tx{padding:10px 16px}}';
   document.head.appendChild(css);
 
   const ov = document.createElement('div'); ov.id='m1ReviewOverlay';
   ov.innerHTML = '<div class="m1rev"><div class="m1rev-h"><div class="k">Le geste · ton rendez-vous mensuel</div>'+
     '<h3>Dans quelle enveloppe ?</h3><p>FINEA propose, tu décides. Une fois rangées, elles remplissent la colonne Réel. FINEA décrit tes chiffres — jamais quoi acheter ou placer.</p></div>'+
     '<div id="m1RevBody"></div>'+
-    '<div class="m1rev-f"><button class="cancel" onclick="m1CloseReview()">Plus tard</button><button class="confirm" onclick="m1ConfirmReview()">Ranger et continuer →</button></div></div>';
+    '<div class="m1rev-f"><button class="cancel" onclick="m1CloseReview()">Plus tard</button><button class="confirm" onclick="m1ConfirmReview()">Ranger et voir mon mois →</button></div></div>';
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ if (e.target===ov) m1CloseReview(); });
+  const mo = document.createElement('div'); mo.id='m1MonthOverlay'; mo.innerHTML='<div class="m1rev" role="dialog" aria-modal="true"></div>';
+  document.body.appendChild(mo);
+  mo.addEventListener('click', e=>{ if (e.target===mo && mo.dataset.closable) _m1SheetClose(); });
 
   const fi = document.getElementById('m1ImportFile');
   if (fi) fi.addEventListener('change', e=>{ const f=e.target.files && e.target.files[0]; if (f) m1HandleFile(f); e.target.value=''; });
@@ -27695,7 +28477,7 @@ function renderS30() {
 
     <!-- Footer actions -->
 <div class="s30-actions">
-  <button class="pdf-download-btn" onclick="generateFineaPdf()">📄 Télécharger mon rapport PDF</button>
+  <button class="pdf-download-btn" onclick="generateFineaPdf()"><svg class="ficon ficon--sm"><use href="#ficon-document"/></svg> Télécharger mon Relevé de situation</button>
   <button class="pdf-download-btn" onclick="generateFineaPdf5p()">📄 Accéder au plan 90j (Rapport Maîtrise)</button>
   <button class="s30-btn-redo diag-trigger">↻ Refaire le diagnostic</button>
   <button class="s30-btn-back2" id="s30BackBtn">← Retour à mon espace</button>
@@ -28143,7 +28925,7 @@ function renderS60() {
         <div class="s60-pw-feat">✦ Analyse fiscale éducative</div>
         <div class="s60-pw-feat">✦ Transmission & succession</div>
         <div class="s60-pw-feat">✦ Accompagnement Architecte (Cercle)</div>
-        <div class="s60-pw-feat">✦ Rapport PDF premium</div>
+        <div class="s60-pw-feat">✦ Dossier de pilotage (PDF)</div>
       </div>
       ${_hasArchi
         ? `<button class="s60-pw-btn" onclick="closeS60(); openS360();">Voir mon Score 360° →</button>`
@@ -28315,11 +29097,11 @@ function renderS360() {
   // Badges
   const vulnScore = Math.round((axes.protection + axes.dette) / 2);
   const vulnClass = vulnScore >= 65 ? 'vuln-low' : vulnScore >= 45 ? 'vuln-mid' : 'vuln-high';
-  const vulnLabel = vulnScore >= 65 ? '🛡️ Vulnérabilité faible' : vulnScore >= 45 ? '⚠️ Vulnérabilité modérée' : '🔴 Vulnérabilité élevée';
+  const vulnLabel = fIcon(vulnScore >= 65 ? 'shield-confidential' : 'shield-stress', 'ficon ficon--sm') + ' ' + (vulnScore >= 65 ? 'Vulnérabilité faible' : vulnScore >= 45 ? 'Vulnérabilité modérée' : 'Vulnérabilité élevée');
 
   const momentumScore = Math.round((axes.croissance + axes.structure) / 2);
   const momentClass = momentumScore >= 60 ? 'moment-pos' : 'moment-neu';
-  const momentLabel = momentumScore >= 60 ? '📈 Momentum positif' : '📊 Momentum neutre';
+  const momentLabel = fIcon(momentumScore >= 60 ? 'growth' : 'chart-consolidated', 'ficon ficon--sm') + ' ' + (momentumScore >= 60 ? 'Momentum positif' : 'Momentum neutre');
 
   const levelLabel = global >= 70 ? 'Expert' : global >= 55 ? 'En progression' : global >= 40 ? 'En construction' : 'À structurer';
 
@@ -28354,12 +29136,12 @@ function renderS360() {
       <p>Sélectionne ton profil pour afficher les benchmarks correspondants à ta situation.</p>
       <div class="s360-profil-cards">
         <div class="s360-profil-card selected" id="s360ProfilConstruction" onclick="selectS360Profil('construction', ${global})">
-          <div class="s360-pc-icon">🌱</div>
+          <div class="s360-pc-icon">${fIcon('tree-line','ficon ficon--lg ficon--gold')}</div>
           <div class="s360-pc-title">Construction</div>
           <div class="s360-pc-sub">Je construis mon patrimoine (< 100k€)</div>
         </div>
         <div class="s360-profil-card" id="s360ProfilConsolidation" onclick="selectS360Profil('consolidation', ${global})">
-          <div class="s360-pc-icon">🏛️</div>
+          <div class="s360-pc-icon">${fIcon('columns','ficon ficon--lg ficon--gold')}</div>
           <div class="s360-pc-title">Consolidation</div>
           <div class="s360-pc-sub">J'ai déjà un patrimoine à structurer (100k€+)</div>
         </div>
@@ -28416,19 +29198,21 @@ function renderS360() {
 
     </div><!-- /vue plan -->
 
-    <!-- CTA -->
+    <!-- CTA — suite réelle du 360° : du constat au pilotage.
+         (L'ancien « Réserver mon appel stratégique » promettait un échange avec un expert
+         humain — promesse abandonnée — et n'ouvrait qu'un toast « bientôt disponible ».) -->
     <div class="s360-cta">
-      <div class="lbl">✦ Architecte — Accompagnement par les pairs</div>
-      <h2>Prêt à passer à l'étape suivante ?</h2>
-      <p>Échange avec un expert FINEA pour structurer ta réflexion patrimoniale. Sans commission, sans produit à vendre.</p>
-      <button class="s360-cta-btn" onclick="showNotification('Fonctionnalité bientôt disponible — rejoins la liste d\'attente !', 'success')">
-        Réserver mon appel stratégique →
+      <div class="lbl">✦ Architecte — Et maintenant</div>
+      <h2>De la photographie au pilotage.</h2>
+      <p>Ton Score 360° fixe un point de départ. Le Patrimoine 360° en fait un tableau de bord : projection à 5, 10 et 20 ans, cartographie des risques. Tu décides de la suite.</p>
+      <button class="s360-cta-btn" onclick="closeS360(); setTimeout(()=>openD1(),300)">
+        Ouvrir mon Patrimoine 360° →
       </button>
     </div>
 
     <!-- ACTIONS -->
     <div class="s360-actions">
-      <button class="s360-btn-redo" onclick="closeS360(); setTimeout(()=>openDiag(),300)">🔄 Refaire le diagnostic</button>
+      <button class="s360-btn-redo" onclick="closeS360(); setTimeout(()=>openDiag(),300)">${fIcon('refresh','ficon ficon--sm')} Refaire le diagnostic</button>
       <button class="s360-btn-back" onclick="closeS360()">← Retour</button>
     </div>
   `;
@@ -28463,14 +29247,14 @@ function selectS360Profil(profil, global) {
 function renderS360Bench(profil, global) {
   const data = {
     construction: {
-      label: '🌱 Profil Construction',
+      label: 'Profil Construction',
       avgScore: 51,
       avgEpargne: '8%',
       avgDette: '34%',
       note: 'Moyenne française — moins de 35 ans, patrimoine < 100k€ (BdF 2023)'
     },
     consolidation: {
-      label: '🏛️ Profil Consolidation',
+      label: 'Profil Consolidation',
       avgScore: 63,
       avgEpargne: '15%',
       avgDette: '18%',
@@ -28556,52 +29340,52 @@ function renderS360Dims(axes) {
 
   const dims = [
     {
-      icon: '🎯', title: 'Cohérence revenus / charges',
+      icon: 'target', title: 'Cohérence revenus / charges',
       desc: 'Rapport entre ce que tu génères et ce que tu dépenses. Comprendre cet équilibre est la première étape d\'une organisation saine.',
       score: avg(['liquidite','structure']),
     },
     {
-      icon: '💧', title: 'Réserve de sécurité',
+      icon: 'droplet', title: 'Réserve de sécurité',
       desc: 'Capacité à absorber un choc financier sans déstabiliser ta situation. Notion éducative fondamentale en gestion personnelle.',
       score: axes.liquidite ?? 0,
     },
     {
-      icon: '🔄', title: 'Diversification des sources',
+      icon: 'link-spaces', title: 'Diversification des sources',
       desc: 'Nombre et nature des vecteurs qui font évoluer ta situation patrimoniale. Une seule source crée une dépendance.',
       score: axes.croissance ?? 0,
     },
     {
-      icon: '⏱️', title: 'Cohérence horizon / objectifs',
+      icon: 'clock', title: 'Cohérence horizon / objectifs',
       desc: 'Adéquation entre la durée de tes engagements et tes projets de vie. Le bon outil au bon horizon est un principe de base.',
       score: avg(['croissance','structure']),
     },
     {
-      icon: '🧾', title: 'Conscience de la pression fiscale',
+      icon: 'bars-fiscal', title: 'Conscience de la pression fiscale',
       desc: 'Niveau de compréhension de ton imposition. Connaître sa situation fiscale, c\'est un droit — pas un privilège.',
       score: avg(['structure','croissance']),
     },
     {
-      icon: '👨‍👩‍👧', title: 'Prise en compte de la situation familiale',
+      icon: 'home-foyer', title: 'Prise en compte de la situation familiale',
       desc: 'Intégration des paramètres personnels (nombre de personnes à charge, situation matrimoniale) dans la réflexion patrimoniale.',
       score: avg(['protection','structure']),
     },
     {
-      icon: '📊', title: 'Trajectoire estimée',
+      icon: 'chart-consolidated', title: 'Trajectoire estimée',
       desc: 'Sens de l\'évolution de ta situation dans le temps. Comprendre si on progresse ou stagne est utile pour ajuster ses priorités.',
       score: avg(['croissance','liquidite']),
     },
     {
-      icon: '⚖️', title: 'Équilibre dette / actifs',
+      icon: 'scale', title: 'Équilibre dette / actifs',
       desc: 'Rapport entre tes engagements et ce que tu détiens. Un endettement ne s\'évalue pas seul — il se met toujours en perspective.',
       score: axes.dette ?? 0,
     },
     {
-      icon: '🛡️', title: 'Niveau de résilience globale',
+      icon: 'shield-confidential', title: 'Niveau de résilience globale',
       desc: 'Capacité d\'ensemble à traverser une période difficile sans rupture. La résilience se construit, elle ne s\'improvise pas.',
       score: avg(['protection','liquidite','dette']),
     },
     {
-      icon: '🔮', title: 'Lisibilité de la situation globale',
+      icon: 'crystal', title: 'Lisibilité de la situation globale',
       desc: 'Dans quelle mesure ta situation financière est claire et lisible pour toi-même. La clarté est le premier outil de pilotage.',
       score: avg(['structure','liquidite','croissance']),
     }
@@ -28612,7 +29396,7 @@ function renderS360Dims(axes) {
     const badge = d.score >= 65 ? 'Solide' : d.score >= 45 ? 'À renforcer' : 'Prioritaire';
     return `
       <div class="s360-dim-card">
-        <div class="s360-dim-icon">${d.icon}</div>
+        <div class="s360-dim-icon">${fIcon(d.icon, 'ficon ficon--lg')}</div>
         <div class="s360-dim-body">
           <div class="s360-dim-title">${d.title}</div>
           <div class="s360-dim-desc">${d.desc}</div>
@@ -28631,7 +29415,7 @@ function renderS360Plan(axes, global) {
   const quarters = [
     {
       tag: 'Trimestre 1 — Mois 1 à 3',
-      title: '🔍 Clarifier & Mesurer',
+      icon: 'compass', title: 'Clarifier & Mesurer',
       items: [
         'Cartographier l\'ensemble de tes flux (entrées / sorties)',
         `Comprendre ton axe "${axisName[weak[0]]}" — ton point le plus faible`,
@@ -28641,7 +29425,7 @@ function renderS360Plan(axes, global) {
     },
     {
       tag: 'Trimestre 2 — Mois 4 à 6',
-      title: '🏗️ Structurer & Organiser',
+      icon: 'structure', title: 'Structurer & Organiser',
       items: [
         'Mettre en place un suivi mensuel régulier',
         `Travailler l\'axe "${axisName[weak[1]]}" — deuxième priorité`,
@@ -28651,7 +29435,7 @@ function renderS360Plan(axes, global) {
     },
     {
       tag: 'Trimestre 3 — Mois 7 à 9',
-      title: '📈 Consolider & Progresser',
+      icon: 'growth', title: 'Consolider & Progresser',
       items: [
         'Vérifier la cohérence entre tes objectifs et tes actions',
         'Comprendre ta pression fiscale globale',
@@ -28661,7 +29445,7 @@ function renderS360Plan(axes, global) {
     },
     {
       tag: 'Trimestre 4 — Mois 10 à 12',
-      title: '🔮 Projeter & Ajuster',
+      icon: 'crystal', title: 'Projeter & Ajuster',
       items: [
         'Faire un bilan annuel complet de ta situation',
         'Ajuster tes priorités pour l\'année suivante',
@@ -28674,7 +29458,7 @@ function renderS360Plan(axes, global) {
   return quarters.map(q => `
     <div class="s360-plan-quarter">
       <div class="s360-pq-tag">${q.tag}</div>
-      <div class="s360-pq-title">${q.title}</div>
+      <div class="s360-pq-title">${fIcon(q.icon, 'ficon ficon--gold')} ${q.title}</div>
       <ul>
         ${q.items.map(item => `<li>${item}</li>`).join('')}
       </ul>
@@ -28811,7 +29595,7 @@ function _showPdfLoader(label) {
     document.body.appendChild(host);
   }
   const lbl = host.querySelector('#fineaPdfLoaderLabel');
-  if (lbl) lbl.textContent = label || 'Génération de ton rapport PDF…';
+  if (lbl) lbl.textContent = label || 'Génération de ton document…';
   host.classList.add('active');
 }
 function _hidePdfLoader() {
@@ -28825,6 +29609,56 @@ function openMonBilan() {
   var niv = currentUser ? ((typeof getEffectiveNiveauId === 'function') ? getEffectiveNiveauId(currentUser) : (currentUser.niveauId || 0)) : 0;
   if (niv >= 2) { if (typeof generateFineaPdf5p === 'function') generateFineaPdf5p(); }
   else { if (typeof generateFineaPdf === 'function') generateFineaPdf(); }
+}
+
+/* ═══ PDF — « tout tient sur la page » (retour testeurs 09/12) ═══
+   Chaque page est un gabarit HTML de 794×1123 px en overflow:hidden : un contenu trop
+   long était COUPÉ et passait sous le pied de page. On mesure la hauteur réelle du
+   contenu (hors éléments en position absolue : pied de page, décors) ; si elle dépasse,
+   on capture la page à cette hauteur puis on la réduit uniformément dans l'A4 —
+   rien n'est coupé, rien n'est déformé. En temps normal (gabarits ajustés), aucune
+   réduction n'a lieu ; le console.warn signale toute page qui en aurait besoin. */
+const PDF_PAGE_PX = { w: 794, h: 1123 };
+function _pdfNeededHeight(page) {
+  const pr = page.getBoundingClientRect();
+  const footer = page.querySelector('.pdf-footer, .pdf-5p-footer');
+  const fTop = footer ? footer.getBoundingClientRect().top - pr.top : PDF_PAGE_PX.h;
+  let bottom = 0;
+  (function walk(node) {
+    for (const c of node.children) {
+      const pos = getComputedStyle(c).position;
+      if (pos === 'absolute' || pos === 'fixed') continue;
+      const r = c.getBoundingClientRect();
+      if (r.height) bottom = Math.max(bottom, r.bottom - pr.top);
+      walk(c);
+    }
+  })(page);
+  return Math.ceil(bottom + 16 + (PDF_PAGE_PX.h - fTop));
+}
+async function _pdfAddPageFitted(pdf, page, isFirst, o) {
+  const PH = PDF_PAGE_PX.h;
+  const need = _pdfNeededHeight(page);
+  const fit = need > PH;
+  if (fit) page.style.height = need + 'px';
+  try {
+    const canvas = await html2canvas(page, Object.assign({
+      scale: 2, useCORS: true, logging: false,
+      windowWidth: PDF_PAGE_PX.w, windowHeight: fit ? need : PH
+    }, o.h2c || {}));
+    const png = o.mime === 'png';
+    const img = canvas.toDataURL(png ? 'image/png' : 'image/jpeg', 0.92);
+    if (!isFirst) o.addPage();
+    if (fit) {
+      const k = PH / need, dw = o.w * k;
+      pdf.setFillColor(250, 247, 242); pdf.rect(0, 0, o.w, o.h, 'F');
+      pdf.addImage(img, png ? 'PNG' : 'JPEG', (o.w - dw) / 2, 0, dw, o.h);
+      console.warn('[PDF] page ' + page.id + ' trop longue (' + need + ' px) : réduite à ' + Math.round(k * 100) + ' %');
+    } else {
+      pdf.addImage(img, png ? 'PNG' : 'JPEG', 0, 0, o.w, o.h);
+    }
+  } finally {
+    if (fit) page.style.height = '';
+  }
 }
 
 async function generateFineaPdf() {
@@ -28846,7 +29680,7 @@ async function generateFineaPdf() {
   if (currentUser) spaceStorage.rawSet(getCurrentSpaceId(), 'pdf_opened', null, '1');
 
   _pdfGenerating = true;
-  _showPdfLoader('Génération de ton rapport PDF (3 pages)…');
+  _showPdfLoader('Génération de ton Relevé de situation…');
 
   // UI feedback boutons modal
   const triggers = document.querySelectorAll('.pdf-download-btn');
@@ -28879,17 +29713,11 @@ async function generateFineaPdf() {
 
     for (let i = 0; i < pages.length; i++) {
       const el = document.getElementById(pages[i]);
-      const canvas = await html2canvas(el, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#FAF7F2',
-        logging: false,
-        windowWidth: 794,
-        windowHeight: 1123
+      await _pdfAddPageFitted(pdf, el, i === 0, {
+        w: 794, h: 1123, mime: 'jpeg',
+        addPage: () => pdf.addPage([794, 1123], 'portrait'),
+        h2c: { backgroundColor: '#FAF7F2' }
       });
-      const imgData = canvas.toDataURL('image/jpeg', 0.92);
-      if (i > 0) pdf.addPage([794, 1123], 'portrait');
-      pdf.addImage(imgData, 'JPEG', 0, 0, 794, 1123);
     }
 
     zone.classList.remove('rendering');
@@ -28898,7 +29726,7 @@ async function generateFineaPdf() {
     const u = currentUser || { prenom: 'utilisateur' };
     const prenom = u.prenom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
     const dateStr = new Date().toISOString().split('T')[0];
-    pdf.save(`rapport-finea-${prenom}-${dateStr}.pdf`);
+    pdf.save(`finea-releve-de-situation-${prenom}-${dateStr}.pdf`);
 
     if (typeof showNotification === 'function') {
       showNotification('Rapport téléchargé ✓', 'success');
@@ -28912,7 +29740,7 @@ async function generateFineaPdf() {
   } finally {
     triggers.forEach(b => {
       b.disabled = false;
-      b.innerHTML = b.dataset.origText || '📄 Télécharger mon rapport PDF';
+      b.innerHTML = b.dataset.origText || 'Télécharger mon Relevé de situation';
     });
     _hidePdfLoader();
     _pdfGenerating = false;
@@ -29213,7 +30041,7 @@ async function generateFineaPdf5p() {
     if (currentUser) spaceStorage.rawSet(getCurrentSpaceId(), 'pdf_opened', null, '1');
 
     _pdfGenerating = true;
-    _showPdfLoader('Génération de ton rapport PDF (5 pages + plan 90j)…');
+    _showPdfLoader('Génération de ton Dossier de pilotage…');
 
     const { global: globalScore, axes } = scoreData;
     const actions = generateActionsPlan(axes);
@@ -29391,7 +30219,7 @@ await new Promise(r => setTimeout(r, 300));
     
     const prenom = currentUser?.prenom || 'utilisateur';
     const dateStr = new Date().toISOString().split('T')[0];
-    const filename = `rapport-finea-${prenom}-${dateStr}.pdf`;
+    const filename = `finea-dossier-de-pilotage-${prenom}-${dateStr}.pdf`;
     
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({
@@ -29419,20 +30247,12 @@ await new Promise(r => setTimeout(r, 300));
       
       await new Promise(r => setTimeout(r, 200));
       
-      // Capture
-      const canvas = await html2canvas(page, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-        logging: false,
-        allowTaint: true,
-        windowHeight: 1123,
-        windowWidth: 794
+      // Capture (avec filet « tout tient sur la page »)
+      await _pdfAddPageFitted(pdf, page, i === 0, {
+        w: 210, h: 297, mime: 'png',
+        addPage: () => pdf.addPage(),
+        h2c: { backgroundColor: '#ffffff', allowTaint: true }
       });
-      
-      if (i > 0) pdf.addPage();
-      const imgData = canvas.toDataURL('image/png');
-      pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
     }
     
     // Télécharger
@@ -29546,7 +30366,7 @@ function getM1Summary() {
     BUDGET_DEF[cat].reduce((sum, row) => {
       const d = data[row.key] || {};
       const v = parseFloat(d.reel) || parseFloat(d.prevu) || 0;
-      return sum + v;
+      return sum + (row.neg ? -1 : 1) * v;   // épargne nette (« Repris de mon épargne » déduit)
     }, 0);
 
   const isFilled = (data) =>
@@ -33759,7 +34579,7 @@ const QUICK_GUIDES = {
     steps: [
       ['Score global', 'Lis d’abord le score sur 100 : il donne la température générale de ton système financier.'],
       ['Axes prioritaires', 'Regarde ensuite les axes les plus faibles. Ce sont eux qui méritent ton attention en premier.'],
-      ['Rapport PDF', 'Le rapport 3 pages reprend la lecture de base et t’aide à garder une trace.'],
+      ['Relevé de situation', 'Le Relevé de situation (3 pages) reprend la lecture de base et t’aide à garder une trace.'],
       ['Passage Fondation', 'La précision 100 % ajoute une lecture plus profonde, avec dimensions et plan 90 jours.'],
     ],
     tip: 'Ne cherche pas à tout corriger d’un coup : choisis un axe faible et avance dessus pendant 30 jours.',
@@ -33791,26 +34611,38 @@ const QUICK_GUIDES = {
   studio: {
     eyebrow: 'Studio · Guide rapide',
     title: 'Bienvenue dans Studio',
-    intro: 'Le Studio rassemble les outils pratiques : désendettement, sécurité, trajectoire, salaire réel, projet de vie, transition pro.',
+    intro: 'Le Studio rassemble tes outils, rangés par étape : sécuriser, comprendre, projeter, optimiser. Chacun répond à une question concrète.',
     steps: [
-      ['Choisis un outil', 'Utilise la colonne de gauche : chaque outil répond à une question concrète et limitée.'],
-      ['Budget connecté', 'Le badge Budget mensuel indique quand les outils peuvent lire tes données Budget mensuel.'],
-      ['Un outil à la fois', 'Remplis l’outil utile maintenant, puis marque-le comme complété en bas de page.'],
-      ['Progression', 'Le Studio sert à passer de l’idée floue au calcul concret.'],
+      ['Choisis un outil', 'Sur ordinateur, la liste est à gauche ; sur téléphone, en haut de l’écran. Commence par l’étape où tu en es.'],
+      ['Tes données circulent', 'Ce que tu saisis dans le Budget et le Bilan alimente les autres outils : pas besoin de tout ressaisir.'],
+      ['Un outil à la fois', 'Remplis l’outil utile maintenant. Il reviendra dans « Récemment » sur ton Accueil.'],
+      ['Du flou au chiffre', 'Le Studio sert à passer d’une idée vague à un ordre de grandeur que tu comprends. Tu décides.'],
     ],
-    tip: 'Si tu ne sais pas par où commencer, ouvre Budget mensuel puis Épargne de sécurité.',
+    tip: 'Si tu ne sais pas par où commencer : importe ton relevé dans le Budget, puis ouvre Épargne de sécurité.',
   },
-  biblio: {
-    eyebrow: 'Bibliothèque · Guide rapide',
-    title: 'Bienvenue dans la Bibliothèque FINEA',
-    intro: 'La Bibliothèque rassemble les ressources pédagogiques pour comprendre les mécanismes avant de décider.',
+  apprendre: {
+    eyebrow: 'Académie · Guide rapide',
+    title: 'Bienvenue dans l’Académie',
+    intro: 'Comprendre avant de décider. Des leçons courtes, chacune terminée par un geste à poser cette semaine.',
     steps: [
-      ['Choisis un thème', 'Parcours les contenus selon ton besoin du moment : budget, patrimoine, fiscalité ou transmission.'],
-      ['Lis pour cadrer', 'Chaque ressource sert à clarifier le vocabulaire et les ordres de grandeur.'],
-      ['Reviens aux outils', 'Quand un concept devient concret, ouvre le module associé pour le chiffrer.'],
-      ['Garde le firewall', 'La bibliothèque explique des cadres : elle ne remplace pas un professionnel agréé.'],
+      ['Ton parcours', 'Les leçons suivent un ordre : chaque pilier prépare le suivant. Reprends où tu t’es arrêté.'],
+      ['Un geste par leçon', 'Le bloc « Le geste » transforme ce que tu viens de lire en une action réelle et limitée.'],
+      ['La Bibliothèque', 'Toutes les fiches, par thème : budget, épargne, dette, fiscalité, transmission. Pour vérifier un mot ou un mécanisme.'],
+      ['Puis tu chiffres', 'Quand une notion devient concrète, ouvre l’outil associé dans le Studio.'],
     ],
-    tip: 'Utilise-la avant un rendez-vous : tu poseras de meilleures questions.',
+    tip: 'L’Académie explique des mécanismes ; elle ne te dit jamais quoi acheter. Tu décides.',
+  },
+  dashbase: {
+    eyebrow: 'Pilotage · Guide rapide',
+    title: 'Bienvenue dans ton Pilotage',
+    intro: 'Tout ce que tu as saisi, lu au même endroit : le rythme du mois, tes indicateurs et leur évolution.',
+    steps: [
+      ['Le rythme du mois', 'Où en est ton mois en cours : budget, prochaines échéances, prochain pas.'],
+      ['Indicateurs de santé', 'Quelques ratios clés, calculés sur tes propres données. Un signal, pas une note.'],
+      ['3M · 6M · 12M', 'Choisis la période dans l’Analyse complète : tes courbes s’ajustent au nombre de mois choisi.'],
+      ['Zones d’attention', 'Ce qui mérite un regard en premier. Tu décides de ce que tu en fais.'],
+    ],
+    tip: 'Le Pilotage se nourrit du Budget et du Bilan : plus ils sont à jour, plus la lecture est juste.',
   },
   per: {
     eyebrow: 'PER · Guide rapide',
@@ -33829,7 +34661,7 @@ const QUICK_GUIDES = {
     title: 'Bienvenue dans ton Rituel mensuel',
     intro: 'Le Rituel transforme FINEA en routine courte : faire le point, noter les écarts et décider du prochain pas.',
     steps: [
-      ['Bilan du mois', 'Commence par relire les chiffres clés : budget, score, patrimoine et alertes.'],
+      ['Bilan du mois', 'Prêt le 1er de chaque mois (l’Accueil affiche le compte à rebours). Relis d’abord les chiffres clés : budget, score, patrimoine.'],
       ['Écart principal', 'Identifie ce qui a le plus bougé depuis le mois précédent.'],
       ['Décision du mois', 'Choisis une seule action réaliste à traiter avant le prochain rituel.'],
       ['Sauvegarde', 'Le rituel conserve l’historique pour suivre ta progression.'],
@@ -33899,14 +34731,14 @@ const QUICK_GUIDES = {
   d1: {
     eyebrow: 'Patrimoine 360° · Guide rapide',
     title: 'Bienvenue dans Patrimoine 360°',
-    intro: 'Le Tableau de bord est une synthèse multi-modules : il lit le Budget mensuel, le Bilan Patrimonial, le Stress Test, le Simulateur Fiscal, le Comparateur d\'Enveloppes, Achat vs Location et ton score.',
+    intro: 'Patrimoine 360° est une synthèse multi-outils : il lit le Budget mensuel, le Bilan Patrimonial, le Stress Test, le Simulateur Fiscal, le Comparateur d\'Enveloppes, Achat vs Location et ton score.',
     steps: [
       ['Complétion', 'La table de complétion indique quelles sources sont remplies ou manquantes.'],
       ['Indices clés', 'Score, épargne de sécurité, concentration, endettement, résilience et TMI donnent les signaux centraux.'],
       ['Risques et allocation', 'Heatmap, donut et projection mettent en relation les données saisies ailleurs.'],
       ['Angles morts', 'Les sujets juridiques et assurantiels sont à traiter avec notaire, courtier ou expert.'],
     ],
-    tip: 'Si le Tableau de bord semble vide, remplis d’abord Budget mensuel et Bilan Patrimonial.',
+    tip: 'Si cette vue semble vide, remplis d’abord le Budget mensuel et le Bilan Patrimonial.',
   },
   d2: {
     eyebrow: 'Cockpit · Guide rapide',
@@ -33989,6 +34821,7 @@ const QUICK_GUIDE_ROUTES = {
   s360: { open: 'openS360', overlay: 's360Overlay' },
   studio: { open: 'openStudio', overlay: 'studioOverlay' },
   apprendre: { open: 'openApprendre', overlay: 'appOverlay' },
+  dashbase: { open: 'openDashBase', overlay: 'dbOverlay' },
   per: { open: 'openPer', overlay: 'perOverlay' },
   rituel: { open: 'openRituel', overlay: 'rituelOverlay' },
   s1: { open: 'openS1', overlay: 's1Overlay' },
@@ -34408,7 +35241,7 @@ function renderOfferOverlay() {
 }
 
 function _offerCardFeatures(lvl, scope) {
-  if (lvl === 1) return ['Diagnostic + Score 50%', 'Mon Bilan (PDF)', 'Budget mensuel'];
+  if (lvl === 1) return ['Diagnostic + Score 50%', 'Relevé de situation (PDF)', 'Budget mensuel'];
   if (lvl === 2) return ['Tout Déclic', 'Score 100% + Studio', 'Comparateur d\'Enveloppes', 'Dashboard de base'];
   if (lvl === 3) return ['Tout Fondation', 'Bilan Patrimonial + Stress Test', 'Achat vs Location + Simulateur Fiscal', 'Dashboard complet + Le Rituel', scope !== 'solo' ? `Espace ${scope === 'duo' ? 'Duo' : 'Foyer'} + Foyer Étendu` : 'Espaces Duo/Foyer disponibles'];
   if (lvl === 4) return ['Tout Maîtrise', 'Score 360° + Patrimoine 360°', 'Cockpit Décision + Fiscalité Pluriannuelle', 'Architecture de Transmission + Decision OS', 'Cercle Architecte (places limitées)'];
@@ -39699,7 +40532,7 @@ const MODNAV_DEF = [
 
   { section: 'Rapports' },
   { id: 'monbilan', icon: 'document', label: 'Mon bilan',           minLevel: 1, action: () => openMonBilan(), keepOverlay: true },
-  { id: 'pdf5',     icon: 'document', label: 'Rapport PDF · 5p + plan 90j', minLevel: 2, action: () => generateFineaPdf5p(), keepOverlay: true },
+  { id: 'pdf5',     icon: 'document', label: 'Dossier de pilotage · 5 p. + plan 90 j', minLevel: 2, action: () => generateFineaPdf5p(), keepOverlay: true },
 
   { section: 'Modules' },
   { id: 'm1',       icon: 'document', label: 'Budget mensuel',             minLevel: 1, action: () => openM1() },
@@ -44294,8 +45127,7 @@ function renderDashHeroWeb() {
   if (av && currentUser) av.textContent = (currentUser.prenom || '?').slice(0, 1).toUpperCase();
   const avm = document.getElementById('dnavAvatarM');
   if (avm && currentUser) avm.textContent = (currentUser.prenom || '?').slice(0, 1).toUpperCase();
-  const pass = document.getElementById('dwebPassArchi');
-  if (pass) { const niv = currentUser ? getEffectiveNiveauId(currentUser) : 0; pass.style.display = (niv >= 4) ? 'none' : ''; }
+  if (typeof _dashAvaSync === 'function') _dashAvaSync();
 }
 function renderDashNextWeb() {
   const t = document.getElementById('dwebNextTitle');
@@ -44335,9 +45167,8 @@ function renderDashUpsell() {
   const niveau = currentUser ? getEffectiveNiveauId(currentUser) : 0;
   if (niveau >= 4) { el.innerHTML = ''; el.style.display = 'none'; return; }
   el.style.display = '';
-  el.innerHTML = '<div class="dash-upsell"><span class="dash-upsell-ic">\u2726</span>'
-    + '<span class="dash-upsell-tx"><b>Architecte</b> débloque la transmission, le Score 360° et le Cockpit décision.</span>'
-    + '<button class="dash-upsell-btn" onclick="(typeof openOfferOverlay===\'function\'?openOfferOverlay:function(){})()">Voir l\'offre</button></div>';
+  el.innerHTML = '<button type="button" class="dash-quiet" onclick="(typeof openOfferOverlay===\'function\'?openOfferOverlay:function(){})()">'
+    + '<span class="st" aria-hidden="true">\u2726</span><span class="tx"><b>Architecte</b> ajoute la transmission, le Score 360° et le Cockpit décision.</span><span class="ch" aria-hidden="true">\u203A</span></button>';
 }
 const DASH_TILE_SUB = { diag: 'Recalcule ton Score', m1: 'Ton budget du mois', studio: 'Tes outils', rituel: 'Bilan mensuel', s360: 'Vue holistique' };
 function _dashAcademieSubLine() {
@@ -44347,31 +45178,118 @@ function _dashAcademieSubLine() {
   if (!total) return '';
   return done ? ('En cours · ' + Math.round(done / total * 100) + '%') : 'À commencer';
 }
+/* ── LOT H1 · « Ce mois-ci » + « Récemment » (remplace la grille « Tes outils »). ──
+   Budget : même calcul que la carte navy du Budget (report + reste du mois + hors budget), sur le dernier mois
+   qui a du Réel (ce mois-ci, sinon le précédent). Rituel : source existante (_ritLoad / bilan du mois).
+   Récemment : clé spaceStorage 'recentTools' v1 = [{id, ts}], alimentée par modnavGo() pour les OUTILS. */
+const DASH_RECENT_SKIP = { home:1, monscore:1, studio:1, dashbase:1, apprendre:1, reglages:1, parrainage:1 };
+function _dashRecentGet() { try { return spaceStorage.get(getCurrentSpaceId(), 'recentTools', 'v1', []) || []; } catch (e) { return []; } }
+function _dashRecentPush(id) {
+  if (!id || DASH_RECENT_SKIP[id] || !currentUser) return;
+  try {
+    const l = _dashRecentGet().filter(x => x && x.id !== id);
+    l.unshift({ id, ts: Date.now() });
+    spaceStorage.set(getCurrentSpaceId(), 'recentTools', 'v1', l.slice(0, 8));
+  } catch (e) {}
+}
+function _dashAgo(ts) {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const d = new Date(ts); d.setHours(0, 0, 0, 0);
+  const n = Math.round((d0 - d) / 864e5);
+  return n <= 0 ? 'aujourd’hui' : n === 1 ? 'hier' : 'il y a ' + n + ' jours';
+}
+function _dashMoney(v) {   // 298,10 € → « 298 » + « ,10 € » (chiffre serif, centimes plus petits)
+  const a = Math.abs(v), e = Math.floor(a), c = Math.round((a - e) * 100);
+  return (v < 0 ? '− ' : '') + e.toLocaleString('fr-FR') + '<small>' + (c ? ',' + String(c).padStart(2, '0') : '') + ' €</small>';
+}
+// Dernier mois du Budget avec du Réel : { ym, dispoC, revR, depR, same, pay } ou null.
+function _dashBudgetData() {
+  if (typeof _m1WithMonth !== 'function' || !currentUser) return null;
+  const now = new Date(), prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const cands = [now.getFullYear() + '_' + now.getMonth(), prev.getFullYear() + '_' + prev.getMonth()];
+  for (const ym of cands) {
+    let data = null; try { data = spaceStorage.get(getCurrentSpaceId(), 't1', ym, null); } catch (e) {}
+    if (_m1ResteReelC(data) == null) continue;
+    try {
+      return _m1WithMonth(ym, () => {
+        const reste = _m1ResteReelC(t1Data), rep = _m1ReportOf(ym), extra = _m1ExtraC(ym);
+        const dispoC = (rep.c || 0) + reste + extra;
+        const log = _m1LogOf(ym), rc = (log && log.files && log.files.length) ? m1Reconcile(log) : null;
+        const revR = sumSection('revenus').reel, depR = sumSection('fixes').reel + sumSection('variables').reel;
+        return { ym, dispoC, revR, depR, same: !!rc && rc.endC != null && rc.endC === dispoC, pay: !!_m1Prefs().paycycle };
+      });
+    } catch (e) { return null; }
+  }
+  return null;
+}
+function _dashWidgetBudget() {
+  const b = _dashBudgetData();
+  const ic = '<svg class="ficon" aria-hidden="true"><use href="#ficon-coins"/></svg>';
+  if (!b) return '<button type="button" class="dash-w dash-card-w" onclick="modnavGo(\'m1\')"><span class="t">' + ic + 'Budget</span>'
+    + '<span class="em">Importe ton relevé</span><span class="cap">FINEA remplit ton mois, au centime près.</span></button>';
+  const mo = MONTHS[+b.ym.split('_')[1]].toLowerCase();
+  const pct = b.revR > 0 ? Math.min(100, Math.round(b.depR / b.revR * 100)) : (b.depR > 0 ? 100 : 0);
+  return '<button type="button" class="dash-w dash-card-w" onclick="modnavGo(\'m1\')" aria-label="Budget de ' + mo + '"><span class="t">' + ic + 'Budget · ' + mo + '</span>'
+    + '<span class="big">' + _dashMoney(b.dispoC / 100) + '</span><span class="cap">' + (b.pay ? 'Disponible avant ta paie' : 'Disponible en fin de mois') + '</span>'
+    + '<span class="bar' + (b.depR > b.revR ? ' over' : '') + '" title="Dépensé / gagné"><i style="width:' + pct + '%"></i></span>'
+    + (b.same ? '<span class="ok">' + fIcon('check', 'ficon ficon--sm') + 'Identique à ton relevé</span>' : '') + '</button>';
+}
+function _dashWidgetSecond(niveau) {
+  if (niveau >= 3 && typeof _ritLoad === 'function') {     // Le Rituel (inclus à partir du palier 3)
+    const ic = '<svg class="ficon" aria-hidden="true"><use href="#ficon-calendar-fiscal"/></svg>';
+    const st = _ritLoad(), key = _ritCurrentMonthKey(), now = new Date();
+    const read = !!(st.bilans && st.bilans[key] && st.bilans[key].isRead);
+    if (!read) return '<button type="button" class="dash-w dash-card-w" onclick="modnavGo(\'rituel\')"><span class="t">' + ic + 'Rituel</span>'
+      + '<span class="big">Prêt</span><span class="cap">Ton bilan de ' + MONTHS_FR[now.getMonth()].toLowerCase() + ' t’attend</span>'
+      + '<span class="ok ok--soft">3 min</span></button>';
+    const total = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), left = total - now.getDate() + 1;
+    const nm = MONTHS_FR[(now.getMonth() + 1) % 12].toLowerCase(), fill = Math.round(7 * (now.getDate() - 1) / total);
+    return '<button type="button" class="dash-w dash-card-w" onclick="modnavGo(\'rituel\')"><span class="t">' + ic + 'Rituel</span>'
+      + '<span class="big">' + left + ' <small>jour' + (left > 1 ? 's' : '') + '</small></span><span class="cap">avant ton bilan ' + (/^[aeiou]/.test(nm) ? 'd’' : 'de ') + nm + '</span>'
+      + '<span class="days" aria-hidden="true">' + Array.from({ length: 7 }, (_, i) => '<i' + (i < fill ? ' class="f"' : '') + '></i>').join('') + '</span>'
+      + '<span class="ok ok--soft">3 min · le 1er ' + nm + '</span></button>';
+  }
+  // Avant le Rituel : la progression Académie (même source que le panneau Académie).
+  const ic = '<svg class="ficon" aria-hidden="true"><use href="#ficon-book"/></svg>';
+  let done = 0, total = 0;
+  if (typeof APP_PARCOURS !== 'undefined' && typeof getParcoursProgress === 'function')
+    APP_PARCOURS.forEach((pc) => { total += (pc.lessons || []).length; done += ((getParcoursProgress(pc.id) || {}).lessons_completed || []).length; });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  return '<button type="button" class="dash-w dash-card-w" onclick="modnavGo(\'apprendre\')"><span class="t">' + ic + 'Académie</span>'
+    + (done ? '<span class="big">' + pct + ' <small>%</small></span><span class="cap">' + done + ' leçon' + (done > 1 ? 's' : '') + ' sur ' + total + '</span>'
+            : '<span class="em">À commencer</span><span class="cap">' + (total ? total + ' leçons, à ton rythme' : 'Les fondations, à ton rythme') + '</span>')
+    + '<span class="bar"><i style="width:' + pct + '%"></i></span></button>';
+}
+function _dashRecentSub(id, ts) {
+  if (id === 'm1') {
+    try {
+      const now = new Date();
+      for (let k = 0; k < 2; k++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - k, 1);
+        const log = spaceStorage.get(getCurrentSpaceId(), 't1imp', d.getFullYear() + '_' + d.getMonth(), null);
+        if (log && log.files && log.files.length && log.importedAt) {
+          const di = new Date(log.importedAt);
+          return 'Relevé importé le ' + di.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+        }
+      }
+    } catch (e) {}
+  }
+  return 'Ouvert ' + _dashAgo(ts);
+}
 function renderDashTools() {
-  const grid = document.getElementById('dashToolsGrid'); if (!grid) return;
+  const wEl = document.getElementById('dashWidgets'); if (!wEl) return;
   const niveau = currentUser ? getEffectiveNiveauId(currentUser) : 0;
-  const ids = ['diag','m1','studio','apprendre','rituel','s360'];
-  let html = '';
-  ids.forEach((id) => {
-    const it = MODNAV_DEF.find((x) => x.id === id);
-    if (!it) return;
-    if (typeof it.showIf === 'function' && !it.showIf()) return;
+  wEl.innerHTML = _dashWidgetBudget() + _dashWidgetSecond(niveau);
+  const wrap = document.getElementById('dashRecentWrap'), list = document.getElementById('dashRecent'), all = document.getElementById('dashSeeAll');
+  const items = _dashRecentGet().map(r => ({ r, it: (typeof MODNAV_DEF !== 'undefined') ? MODNAV_DEF.find(x => x.id === r.id) : null }))
+    .filter(x => x.it && !(typeof x.it.showIf === 'function' && !x.it.showIf()) && x.it.minLevel <= niveau).slice(0, 3);
+  if (wrap) wrap.hidden = !items.length;
+  if (all) all.hidden = !!items.length;
+  if (list) list.innerHTML = items.map(({ r, it }) => {
     const label = (typeof it.label === 'function') ? it.label() : it.label;
-    const locked = it.minLevel > niveau;
-    const offerLbl = (typeof OFFERS !== 'undefined' && OFFERS[it.minLevel]) ? OFFERS[it.minLevel].label : '';
-    const offerKey = (typeof OFFERS !== 'undefined' && OFFERS[it.minLevel]) ? OFFERS[it.minLevel].key : 'architecte';
-    // Sous-titre (maquette mobile) : inclus \u2192 badge, verrouill\u00e9 \u2192 palier requis, sinon une ligne de sens.
-    const sub = (id === 'apprendre') ? _dashAcademieSubLine() : (DASH_TILE_SUB[id] || '');
-    const tag = locked ? ('<span class="dtt-lock">\ud83d\udd12 ' + offerLbl + '</span>')
-              : (it.minLevel === 0 ? '<span class="dtt-inc">Inclus</span>' : (sub ? '<small>' + _escapeHtml(sub) + '</small>' : ''));
-    const onclick = locked ? ("showPaywall({offer:'" + offerKey + "'})") : ("modnavGo('" + id + "')");
-    html += '<button class="dash-tile' + (locked ? ' locked' : '') + '" onclick="' + onclick + '">'
-      + '<span class="dash-tile-ic"><svg class="ficon"><use href="#ficon-' + it.icon + '"/></svg></span>'
-      + '<b>' + _escapeHtml(label) + '</b>' + tag + '</button>';
-  });
-  grid.innerHTML = html;
-  const ol = document.getElementById('dashToolsOffer');
-  if (ol) { const o = (typeof OFFERS !== 'undefined') ? OFFERS[niveau] : null; ol.textContent = o ? ('Offre ' + o.label) : ''; }
+    return '<button type="button" class="dash-li" onclick="modnavGo(\'' + r.id + '\')"><span class="sq"><svg class="ficon" aria-hidden="true"><use href="#ficon-' + it.icon + '"/></svg></span>'
+      + '<span class="tx"><b>' + _escapeHtml(label.split(' · ')[0]) + '</b><span>' + _escapeHtml(_dashRecentSub(r.id, r.ts)) + '</span></span><span class="ch" aria-hidden="true">›</span></button>';
+  }).join('');
 }
 function renderDashAcademie() {
   const el = document.getElementById('dashAcademiePanel'); if (!el) return;
@@ -44440,6 +45358,51 @@ function dashShowMain() {
   if (typeof renderDashHome === 'function') renderDashHome();
   if (typeof renderDashSidebar === 'function') renderDashSidebar('home');
   _dashScrollTop();
+}
+
+/* ── LOT H3 · Menu de l'avatar (mobile + web) : retour bêta, compte & réglages, déconnexion. ──
+   Remplace le bouton flottant de feedback. Pastille or sur l'avatar tant que la bêta est active. */
+const FINEA_BETA_FEEDBACK = true;   // bêta : retour testeurs mis en avant (pastille + 1re ligne du menu)
+function _dashAvaSync() {
+  ['dwebAvatar', 'dnavAvatarM'].forEach(id => { const a = document.getElementById(id); if (a) a.classList.toggle('has-beta', FINEA_BETA_FEEDBACK); });
+}
+function dashAvatarMenu(ev) {
+  if (ev) ev.stopPropagation();
+  const anchor = (ev && ev.currentTarget) || document.getElementById('dwebAvatar');
+  let m = document.getElementById('dashAvaMenu');
+  if (m && m.classList.contains('open')) { _dashAvaClose(); return; }
+  if (!m) {
+    m = document.createElement('div'); m.id = 'dashAvaMenu'; m.className = 'ava-menu lg-glass'; m.setAttribute('role', 'menu');
+    document.body.appendChild(m);
+    m.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', _dashAvaClose);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') _dashAvaClose(); });
+    window.addEventListener('resize', _dashAvaClose);
+    document.addEventListener('scroll', _dashAvaClose, { capture: true, passive: true });   // menu ancré à l'avatar : on le ferme au défilement
+  }
+  const u = currentUser || {}, niv = currentUser ? getEffectiveNiveauId(currentUser) : 0;
+  const offer = (typeof OFFERS !== 'undefined' && OFFERS[niv]) ? 'Offre ' + OFFERS[niv].label : '';
+  const svg = d => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  m.innerHTML = '<div class="who"><b>' + _escapeHtml(u.prenom || 'Mon compte') + '</b>' + _escapeHtml(offer) + '</div>'
+    + (FINEA_BETA_FEEDBACK ? '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'fb\')">' + svg('<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-5.1A8.38 8.38 0 0 1 3.5 11 8.5 8.5 0 0 1 12 3a8.38 8.38 0 0 1 9 8.5z"/>') + 'Envoyer un retour<span class="tag">Bêta</span></button>' : '')
+    + '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'rg\')">' + svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>') + 'Mon compte et réglages</button>'
+    + '<div class="sep" role="separator"></div>'
+    + '<button type="button" role="menuitem" class="mi out" onclick="_dashAvaPick(\'out\')">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>') + 'Se déconnecter</button>';
+  const r = anchor.getBoundingClientRect();
+  m.style.top = Math.round(r.bottom + 8) + 'px';
+  m.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
+  m._anchor = anchor; anchor.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => { m.classList.add('open'); const f = m.querySelector('.mi'); if (f) f.focus({ preventScroll: true }); });
+}
+function _dashAvaClose() {
+  const m = document.getElementById('dashAvaMenu'); if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open'); if (m._anchor) m._anchor.setAttribute('aria-expanded', 'false');
+}
+function _dashAvaPick(k) {
+  _dashAvaClose();
+  if (k === 'fb' && typeof openFeedback === 'function') openFeedback();
+  else if (k === 'rg') dashShowReglages();
+  else if (k === 'out') { const b = document.getElementById('dashLogout'); if (b) b.click(); else if (typeof _fineaDoLogout === 'function') _fineaDoLogout(); }
 }
 function dashShowCatalogue() {
   if (!document.getElementById('dashCatalogueView')) return;
@@ -45026,6 +45989,15 @@ function modnavGo(id) {
       showNotification(item.label + ' — bientôt disponible.', 'info');
     return;
   }
+  if (typeof _dashRecentPush === 'function') _dashRecentPush(id);   // « Récemment » de l'accueil (outils seulement)
+  // Accueil = la vue principale de l'Espace (pas Réglages ni le catalogue restés ouverts) ; déjà dessus → remonte en haut.
+  if (id === 'home' && typeof _dashSetView === 'function' && document.getElementById('dashMainView')) {
+    const _dashOn = document.getElementById('dashboardOverlay');
+    const _onTop = _dashOn && _dashOn.classList.contains('active') && !document.getElementById('dashMainView').hidden
+      && Array.from(document.querySelectorAll(_NAV_OVERLAY_SEL)).every(el => el === _dashOn);
+    _dashSetView('main');
+    if (_onTop && typeof _dashScrollTop === 'function') _dashScrollTop();
+  }
   if (item.keepOverlay) {
     try { item.action(); } catch (e) { console.error(e); }
     return;
@@ -45064,15 +46036,23 @@ function _navSwitchTo(action, opts) {
   if (typeof opts.beforeOpen === 'function') opts.beforeOpen();
 
   // 1) OUVRIR la cible (synchrone : l'overlay devient .active avant la fermeture).
+  //    On note aussi les overlays que l'action (ré)active : si la cible était DÉJÀ active en fond
+  //    (ex. l'Espace gardé derrière l'Académie), elle n'est pas « nouvelle » — sans ce relevé, plus
+  //    rien ne se fermait et l'écran quitté restait par-dessus (Accueil depuis Académie/Studio).
+  const _touchObs = new MutationObserver(() => {});
+  _touchObs.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
   _navInternalCall = true;
   try { action(); } catch (e) { console.error(e); }
   finally { _navInternalCall = false; }
+  const touched = new Set(_touchObs.takeRecords().map(r => r.target));
+  _touchObs.disconnect();
 
   // 2) Fermer les ANCIENS overlays dans la même frame, en gardant la cible.
   requestAnimationFrame(() => {
     const nowList = Array.from(document.querySelectorAll(_NAV_OVERLAY_SEL));
     const newlyOpened = nowList.filter(el => !prevSet.has(el));
-    const keep = new Set(newlyOpened.length ? newlyOpened : nowList); // la cible reste ouverte
+    const reTouched = nowList.filter(el => touched.has(el));
+    const keep = new Set(newlyOpened.length ? newlyOpened : (reTouched.length ? reTouched : nowList)); // la cible reste ouverte
     prevActive.forEach(el => { if (!keep.has(el)) el.classList.remove('active'); });
 
     if (typeof opts.afterClose === 'function') opts.afterClose();
@@ -45643,7 +46623,7 @@ function dbfBarsSvg(months) {
   // Libellés X (1 sur 3 + dernier)
   let xlab = '';
   months.forEach((m, i) => {
-    if (i % 3 === 0 || i === n - 1) xlab += `<text x="${X(i).toFixed(1)}" y="${(H - 8).toFixed(1)}" font-size="10" fill="var(--ink-soft)" text-anchor="middle" font-family="DM Sans">${m.label}</text>`;
+    if (i % (n <= 6 ? 1 : 3) === 0 || i === n - 1) xlab += `<text x="${X(i).toFixed(1)}" y="${(H - 8).toFixed(1)}" font-size="10" fill="var(--ink-soft)" text-anchor="middle" font-family="DM Sans">${m.label}</text>`;
   });
   // Courbes
   let defs = '', paths = '', dots = '';
@@ -45688,7 +46668,7 @@ function getM112M() {
     const data = spaceStorage.get(spaceId, 't1', `${d.getFullYear()}_${d.getMonth()}`, null);
     const sumSec = (cat) => data ? BUDGET_DEF[cat].reduce((a, row) => {
       const r = data[row.key] || {};
-      return a + (parseFloat(r.reel) || parseFloat(r.prevu) || 0);
+      return a + (row.neg ? -1 : 1) * (parseFloat(r.reel) || parseFloat(r.prevu) || 0);
     }, 0) : 0;
     months.push({
       month: d.toISOString().slice(0, 7),
@@ -45746,9 +46726,12 @@ function renderDashFull(targetId, opts) {
   const score = (typeof userScoreData === 'object' && userScoreData)
     ? (userScoreData.global || userScoreData.score || null) : null;
   const axes = (userScoreData && userScoreData.axes) ? userScoreData.axes : null;
-  const series = getScoreSeries12M();
+  // Période 3M / 6M / 12M : les boutons changeaient d'état sans rien filtrer — on tronque
+  // les deux séries temporelles (courbe du Score + Flux) aux N derniers mois.
+  const _perN = ({ '3M': 3, '6M': 6, '12M': 12 })[_dbfPeriod] || 12;
+  const series = getScoreSeries12M().slice(-_perN);
   const m1 = getM1Summary();
-  const months = getM112M();
+  const months = getM112M().slice(-_perN);
   const studioData = getStudioData();
 
   // Score trend — calculé sur l'HISTORIQUE RÉEL uniquement.
@@ -45844,8 +46827,8 @@ function renderDashFull(targetId, opts) {
 
       <div class="dbf-section">
         <div class="dbf-section-head">
-          <h2 class="dbf-section-title">Flux 12 mois</h2>
-          <span class="dbf-section-sub">Budget · ${months.filter(m => m.hasData).length}/12 mois renseignés</span>
+          <h2 class="dbf-section-title">Flux ${_perN} mois</h2>
+          <span class="dbf-section-sub">Budget · ${months.filter(m => m.hasData).length}/${_perN} mois renseignés</span>
         </div>
         ${months.some(m => m.hasData) ? `
           <div class="dbf-card dbf-bars-card">
@@ -45896,7 +46879,7 @@ function renderDBFHero(score, delta, trendCls, trendArrow, series) {
       <div class="dbf-hero-spark">
         ${dbfLineSvg(series.map(s => ({ value: s.score, synthetic: s.synthetic })), { stroke: 'var(--gold)', fillTop: 'rgba(201,169,97,0.32)', fillBottom: 'rgba(201,169,97,0)', dotBorder: 'var(--navy)' })}
         <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:rgba(250,247,242,0.5);letter-spacing:0.05em;">
-          ${series.filter((_, i) => i % 3 === 0 || i === series.length - 1).map(s => `<span>${s.label}</span>`).join('')}
+          ${series.filter((_, i) => i % (series.length <= 6 ? 1 : 3) === 0 || i === series.length - 1).map(s => `<span>${s.label}</span>`).join('')}
         </div>
       </div>
     </div>`;
@@ -49680,6 +50663,7 @@ else _v3LandingInit();
      TOUT nav enfant direct de body et imposerait top:0 → barre pleine hauteur.
      role="navigation" conserve la sémantique pour les lecteurs d'écran. -->
 <div class="mtab" id="mtabBar" hidden role="navigation" aria-label="Navigation FINEA">
+  <span class="mtab-pill" aria-hidden="true"></span>
   <button type="button" class="mtab-item" data-mtab="home" onclick="modnavGo('home')">
     <span class="mtab-ico"><svg class="ficon"><use href="#ficon-home-foyer"/></svg></span>
     <span class="mtab-lbl">Accueil</span>
@@ -49750,6 +50734,7 @@ else _v3LandingInit();
 
     BAR.hidden = !on;
     document.body.classList.toggle('mtab-on', on);
+    document.body.classList.toggle('finea-in-app', !!user && appOpen);   // masque le bouton feedback flottant dans l'app
     if (!on) return;
 
     let active = null;
@@ -49764,9 +50749,64 @@ else _v3LandingInit();
        (on y accède via l'avatar de l'en-tête). */
     BAR.querySelectorAll('[data-mtab]').forEach(b => {
       b.classList.toggle('active', b.dataset.mtab === active);
+      if (b.dataset.mtab === active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    placePill();
   }
   window.mtabSync = mtabSync;
+
+  /* ── Capsule « Liquid Glass » (maquette validée 10/12/2026) ──
+     Pilule active UNIQUE qui glisse (transform + width : composité, pas de reflow du contenu). */
+  const PILL = BAR.querySelector('.mtab-pill');
+  let _pillShown = false;
+  function placePill() {
+    if (!PILL || BAR.hidden) return;
+    const a = BAR.querySelector('.mtab-item.active');
+    if (!a || !a.offsetWidth) { PILL.classList.remove('is-on'); _pillShown = false; return; }
+    if (!_pillShown) PILL.classList.add('no-anim');          // 1re apparition : pas de glissé depuis la gauche
+    PILL.classList.add('is-on');
+    PILL.style.width = a.offsetWidth + 'px';
+    PILL.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    if (!_pillShown) { void PILL.offsetWidth; PILL.classList.remove('no-anim'); _pillShown = true; }
+  }
+  window.addEventListener('resize', () => { _pillShown = false; placePill(); }, { passive: true });
+
+  /* Mobile : compact au défilement (descente > 24 px) + teinte sombre au-dessus d'une carte navy.
+     Les écrans sont des overlays qui défilent eux-mêmes → écoute en capture, un calcul par frame. */
+  const MQ = window.matchMedia('(max-width: 768px)');
+  const lastTop = new WeakMap();
+  let acc = 0, raf = 0, lastEl = null;
+  function toneCheck() {
+    raf = 0;
+    if (!MQ.matches || BAR.hidden) { BAR.classList.remove('on-dark', 'is-compact'); return; }
+    const r = BAR.getBoundingClientRect(), y = r.top + r.height / 2;
+    let dark = false;
+    document.querySelectorAll('[data-tone="dark"]').forEach(el => {
+      if (dark || !el.offsetParent) return;
+      const b = el.getBoundingClientRect();
+      if (b.top <= y && b.bottom >= y && b.left < r.right && b.right > r.left) dark = true;
+    });
+    BAR.classList.toggle('on-dark', dark);
+  }
+  document.addEventListener('scroll', (e) => {
+    const el = e.target === document ? document.scrollingElement : e.target;
+    if (!el || typeof el.scrollTop !== 'number') return;
+    const t = el.scrollTop, prev = lastTop.has(el) ? lastTop.get(el) : t;
+    lastTop.set(el, t);
+    if (el !== lastEl) { acc = 0; lastEl = el; }
+    const d = t - prev;
+    if (MQ.matches) {
+      if (t < 12) { acc = 0; BAR.classList.remove('is-compact'); }
+      else if (d > 0) { acc = Math.max(0, acc) + d; if (acc > 24) BAR.classList.add('is-compact'); }
+      else if (d < 0) { acc = Math.min(0, acc) + d; if (acc < -8) BAR.classList.remove('is-compact'); }
+    }
+    const dash = document.getElementById('dashboardOverlay');
+    if (dash && el === dash) dash.classList.toggle('is-scrolled', t > 4);
+    if (!raf) raf = requestAnimationFrame(toneCheck);
+  }, { capture: true, passive: true });
+  /* La barre déplie à chaque changement d'écran (on ne garde pas l'état compact d'un autre écran). */
+  new MutationObserver(() => { BAR.classList.remove('is-compact'); acc = 0; if (!raf) raf = requestAnimationFrame(toneCheck); })
+    .observe(BAR, { attributes: true, attributeFilter: ['hidden'] });
 
   /* Un observateur sur la classe des overlays capte TOUTES les navigations,
      quel que soit le point d'entrée — pas besoin de patcher chaque fonction
@@ -49951,7 +50991,9 @@ if ('serviceWorker' in navigator) {
     var wrap = document.createElement('div');
     wrap.id = 'fineaDevTier';
     wrap.setAttribute('style', [
-      'position:fixed','left:12px','bottom:12px','z-index:2147483646',
+      // Panneau replié par défaut, ancré au bord droit à mi-hauteur : en bas à gauche il
+      // recouvrait le contenu et le dock de nav sur mobile (retour testeurs 09/12).
+      'position:fixed','right:40px','top:38%','z-index:2147483646',
       'background:rgba(10,31,68,0.94)','color:#FAF7F2','border:1px solid rgba(201,169,97,0.5)',
       'border-radius:12px','padding:8px 9px','font:600 11px/1.2 system-ui,-apple-system,sans-serif',
       'box-shadow:0 8px 28px rgba(10,31,68,0.35)','backdrop-filter:blur(6px)','user-select:none','max-width:220px'
@@ -50000,6 +51042,30 @@ if ('serviceWorker' in navigator) {
     wrap.appendChild(hint);
 
     document.body.appendChild(wrap);
+
+    // Languette repliée « DEV · Lx » : seul élément visible tant qu'on ne l'ouvre pas.
+    var OPEN_KEY = 'finea_dev_tier_open';
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.id = 'fineaDevTierChip';
+    chip.setAttribute('aria-label', 'Outil DEV : niveau d’abonnement');
+    chip.textContent = 'DEV · ' + (cur==null ? 'β' : 'L'+cur);
+    chip.setAttribute('style', [
+      'position:fixed','right:0','top:38%','z-index:2147483647','cursor:pointer',
+      'writing-mode:vertical-rl','transform:rotate(180deg)',
+      'background:rgba(10,31,68,0.92)','color:#C9A961','border:1px solid rgba(201,169,97,0.5)','border-left:none',
+      'border-radius:0 9px 9px 0','padding:10px 6px','font:700 10px/1 system-ui,-apple-system,sans-serif',
+      'letter-spacing:.08em','box-shadow:0 6px 18px rgba(10,31,68,0.25)','opacity:.85'
+    ].join(';'));
+    function setOpen(o){
+      wrap.style.display = o ? 'block' : 'none';
+      try { o ? localStorage.setItem(OPEN_KEY,'1') : localStorage.removeItem(OPEN_KEY); } catch(e){}
+    }
+    var startOpen = false;
+    try { startOpen = localStorage.getItem(OPEN_KEY) === '1'; } catch(e){}
+    setOpen(startOpen);
+    chip.onclick = function(){ setOpen(wrap.style.display === 'none'); };
+    document.body.appendChild(chip);
   }
 
   function setTier(v){
