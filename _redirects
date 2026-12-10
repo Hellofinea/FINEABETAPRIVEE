@@ -8,5 +8,8 @@
 /mentions-legales   /mentions-legales.html  200
 /mentions           /mentions-legales.html  200
 
+# ⚠️ Cette réécriture n'est PAS forcée (pas de « ! ») : Netlify sert d'abord tout fichier
+# qui existe vraiment (favicon.ico, robots.txt, sitemap.xml, icons/…). Ne jamais ajouter
+# « 200! » ici, sinon Google recevrait de nouveau l'app HTML à la place de ces fichiers.
 # L'app (FINEA.html) sur toutes les autres routes. 200 = rewrite (l'URL reste propre).
 /*                  /FINEA.html             200

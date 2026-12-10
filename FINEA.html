@@ -21,6 +21,40 @@
 <meta name="apple-mobile-web-app-title" content="FINEA">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/finea-icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icons/finea-icon-512.png">
+<!-- Icône dans les résultats Google : favicon multiple de 48 px (48/96) + /favicon.ico statique
+     (servi tel quel par Netlify avant la réécriture SPA), et données structurées Organization.logo. -->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/finea-icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/finea-icon-96.png">
+<link rel="canonical" href="https://hellofinea.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hellofinea.com/#organization",
+      "name": "FINEA",
+      "url": "https://hellofinea.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hellofinea.com/icons/finea-icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "contact@hellofinea.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hellofinea.com/#website",
+      "name": "FINEA",
+      "url": "https://hellofinea.com",
+      "inLanguage": "fr-FR",
+      "publisher": { "@id": "https://hellofinea.com/#organization" }
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --navy: #0A1F44;
@@ -15813,41 +15847,27 @@ body.finea-locked{ overflow:hidden; }
 body.finea-locked > *:not(#comingSoon){ display:none !important; }
 body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; display:block; background:#FAF7F2; }
 #comingSoon video{ width:100%; height:100%; object-fit:contain; display:block; background:#FAF7F2; }
-#comingSoon .cs-dev{ position:fixed; bottom:14px; right:16px; z-index:2; background:none; border:none; padding:8px; cursor:pointer;
-  font:600 11px/1 'DM Sans',system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:rgba(10,31,68,.26); transition:color .15s; }
-#comingSoon .cs-dev:hover{ color:rgba(10,31,68,.6); }
 </style>
 <div id="comingSoon" role="dialog" aria-label="FINEA — bientôt disponible">
   <video src="FINEA-LePoint-16x9.mp4" autoplay muted loop playsinline preload="auto"></video>
-  <button type="button" class="cs-dev" onclick="fineaDevUnlock()">Accès développeur</button>
 </div>
 <script>
 (function(){
   /* ══ TEASER « bientôt » ══
      • JOUR DE LA SORTIE : passer COMING_SOON à false → le teaser disparaît pour tout le monde,
        la vraie page d'accueil (jamais supprimée, juste masquée) revient telle quelle.
-     • DEV_KEY = ton code privé. Change-le avant de pousser. Il n'y a que toi qui le connais ;
-       et même si quelqu'un le trouvait, l'app réclame quand même ta connexion (compte) pour servir à quoi que ce soit. */
+     • Lot S (10/12/2026) : l'« Accès développeur » par code (lisible dans le source) est retiré,
+       comme sur main. Le teaser reste désactivé en local et prévisualisable via ?teaser=1. */
   var COMING_SOON = false;  /* BRANCHE DE TEST : app ouverte directement (accès direct). Prod = teaser verrouillé (sur main). Teaser revisible via ?teaser=1 */
-  var DEV_KEY = 'teamd';
   try{
     var p = new URLSearchParams(location.search);
-    if (p.get('dev') === DEV_KEY) { try{ localStorage.setItem('finea_full_access','1'); }catch(e){} }
-    var full=false; try{ full = localStorage.getItem('finea_full_access')==='1'; }catch(e){}
+    try{ localStorage.removeItem('finea_full_access'); }catch(e){}   /* purge l'ancien déverrouillage */
     var h = (location.hostname||'').toLowerCase();
     var isLocal = !h || h==='localhost' || h==='127.0.0.1' || h==='[::1]' || h.endsWith('.local') || h.endsWith('.localhost');
-    var comingSoon = COMING_SOON && !full && !isLocal;   /* ON sur le domaine public, OFF en local / avec accès dev */
+    var comingSoon = COMING_SOON && !isLocal;   /* ON sur le domaine public, OFF en local */
     if (p.get('teaser') === '1') comingSoon = true;       /* aperçu forcé du teaser (même en local) */
     if (comingSoon) { document.body.classList.add('finea-locked'); }
   }catch(e){}
-  /* Bouton discret « Accès développeur » : demande le code, puis révèle l'app (mémorisé sur cet appareil). */
-  window.fineaDevUnlock = function(){
-    try{
-      var code = prompt('Code d’accès développeur');
-      if (code && code === DEV_KEY){ try{ localStorage.setItem('finea_full_access','1'); }catch(e){} location.replace(location.pathname + location.hash); }
-      else if (code != null) { alert('Code incorrect.'); }
-    }catch(e){}
-  };
 })();
 </script>
 
@@ -18990,8 +19010,14 @@ const FineaSubmit = (function () {
        Renvoie { paid, offer, period, is_founder, is_admin, paid_at } ou { paid:false, offline:true }. */
     async checkPayment(email) {
       if (!email) return { paid: false };
-      const r = await _post('check-payment', { email });
-      return (r && r.ok && r.data) ? r.data : { paid: false, offline: !!r?.offline };
+      // Lot S : le serveur répond pour le compte du JETON DE SESSION (l'email n'est plus lu).
+      // 401 = pas de session Supabase valide (expirée, ou en cours de réhydratation) : on le
+      // traite comme une coupure — on ne dégrade pas un abonné à tort ; la prochaine
+      // vérification, une fois la session revenue, tranchera.
+      const r = (typeof _postAuthed === 'function') ? await _postAuthed('check-payment', {}) : { ok: false, error: 'no_backend' };
+      if (r && r.ok && r.data) return r.data;
+      const offline = !r || r.status === undefined || r.status === 401 || r.status >= 500;
+      return { paid: false, offline, unauthenticated: !!(r && r.status === 401) };
     },
   };
 })();
@@ -19347,22 +19373,18 @@ async function openBillingPortal(btn) {
   // (le portal utilisera son URL de retour par défaut).
   const ret = /^https?:\/\//.test(location.href) ? location.href : undefined;
   try {
-    const res = await fetch(`${FINEA_CONFIG.FUNCTIONS_BASE}/create-portal-session`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${FINEA_CONFIG.SUPABASE_ANON_KEY}`,
-        'apikey': FINEA_CONFIG.SUPABASE_ANON_KEY,
-      },
-      body: JSON.stringify(ret ? { email: currentUser.email, return_url: ret } : { email: currentUser.email }),
-    });
-    const data = await res.json().catch(() => null);
-    if (res.ok && data && data.url) {
+    // Lot S : appel AUTHENTIFIÉ (jeton de session) — le serveur retrouve l'abonnement du
+    // compte connecté ; il n'accepte plus un email fourni par le navigateur.
+    const r = await _postAuthed('create-portal-session', ret ? { return_url: ret } : {});
+    const data = r && r.data;
+    if (r && r.ok && data && data.url) {
       window.location.href = data.url;
       return;
     }
     if (typeof showNotification === 'function') {
-      showNotification(data?.message || 'Aucun abonnement à gérer pour cet email.', 'info', 4000);
+      const msg = (r && r.status === 401) ? 'Ta session a expiré : reconnecte-toi pour gérer ton abonnement.'
+        : (data?.message || 'Aucun abonnement à gérer pour ce compte.');
+      showNotification(msg, 'info', 4000);
     }
   } catch (err) {
     if (typeof showNotification === 'function') showNotification('Impossible d\'ouvrir la gestion d\'abonnement. Réessaie.', 'info');
@@ -19378,19 +19400,15 @@ async function openBillingPortal(btn) {
    Pas de redirection vers Stripe : tout se passe dans FINEA. */
 async function _offerChangePlanFlow(offer, scope, period) {
   if (!currentUser || !currentUser.email) return;
-  const base = `${FINEA_CONFIG.FUNCTIONS_BASE}/change-plan`;
-  const headers = {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${FINEA_CONFIG.SUPABASE_ANON_KEY}`,
-    'apikey': FINEA_CONFIG.SUPABASE_ANON_KEY,
-  };
-  const payload = { email: currentUser.email, offer, scope, period };
+  // Lot S : appels AUTHENTIFIÉS — le serveur agit sur l'abonnement du compte connecté
+  // (jeton de session), jamais sur un email fourni par le navigateur.
+  const payload = { offer, scope, period };
   // 1. Preview — détermine s'il y a un abonnement à MODIFIER, ou s'il faut un NOUVEL achat.
   let prev = null;
   try {
-    const res = await fetch(base, { method: 'POST', headers, body: JSON.stringify({ ...payload, preview: true }) });
-    prev = await res.json();
-    if (!res.ok || !prev.ok) {
+    const r = await _postAuthed('change-plan', { ...payload, preview: true });
+    prev = (r && r.data) || {};
+    if (!(r && r.ok) || !prev.ok) {
       // Pas d'abonnement actif à modifier → c'est un premier achat → checkout Stripe.
       if (prev && (prev.error === 'no_active_subscription' || prev.error === 'no_customer')) {
         if (typeof beginCheckout === 'function') beginCheckout(offer, { scope, period });
@@ -19420,9 +19438,9 @@ async function _offerChangePlanFlow(offer, scope, period) {
     onConfirm: async (btn) => {
       if (btn) { btn.textContent = 'Application…'; btn.disabled = true; }
       try {
-        const res = await fetch(base, { method: 'POST', headers, body: JSON.stringify({ ...payload, preview: false }) });
-        const data = await res.json();
-        if (res.ok && data.applied) {
+        const r = await _postAuthed('change-plan', { ...payload, preview: false });
+        const data = (r && r.data) || {};
+        if (r && r.ok && data.applied) {
           _closeChangePlanModal();
           try { FineaAccess.clearCache(); } catch (_) {}
           // Petit délai pour laisser le webhook enregistrer le nouveau plan
@@ -19642,22 +19660,16 @@ async function _proceedToStripeCheckout(offerKey, opts) {
   //    → redirection MÊME ONGLET : après paiement, l'utilisateur revient sur son espace.
   const returnUrl = /^https?:\/\//.test(location.href) ? location.href : 'https://hellofinea.com';
   try {
-    const res = await fetch(`${FINEA_CONFIG.FUNCTIONS_BASE}/create-checkout-session`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${FINEA_CONFIG.SUPABASE_ANON_KEY}`,
-        'apikey': FINEA_CONFIG.SUPABASE_ANON_KEY,
-      },
-      body: JSON.stringify({ offer: offerKey, scope, period, email: payEmail, return_url: returnUrl, client_reference_id: refId, retractation_consent: retractationConsentTs ? { accepted: true, ts: retractationConsentTs } : undefined }),
-    });
-    const data = await res.json().catch(() => null);
-    if (res.ok && data && data.url) {
+    // Lot S : appel AUTHENTIFIÉ — le serveur rattache le paiement au compte connecté
+    // (metadata.user_id) et déduit l'offre du prix payé, pas de cette requête.
+    const r = await _postAuthed('create-checkout-session', { offer: offerKey, scope, period, return_url: returnUrl, client_reference_id: refId, retractation_consent: retractationConsentTs ? { accepted: true, ts: retractationConsentTs } : undefined });
+    const data = r && r.data;
+    if (r && r.ok && data && data.url) {
       window.location.href = data.url; // même onglet
       return true;
     }
     // L'utilisateur a déjà un abonnement actif → changement de plan (pas de 2e abo).
-    if (res.ok && data && data.has_active_subscription && typeof _offerChangePlanFlow === 'function') {
+    if (r && r.ok && data && data.has_active_subscription && typeof _offerChangePlanFlow === 'function') {
       _offerChangePlanFlow(offerKey, scope, period);
       return true;
     }
@@ -23168,6 +23180,12 @@ async function _fineaPwnedPassword(pw) {
    signup_failed « Password should be at least 10 characters… ») → inscription / reset /
    changement de mot de passe qui « ne faisaient rien ». Retourne un message si non
    conforme, sinon null. Un seul endroit à mettre à jour si la politique serveur change. */
+/* Lot S : mot de passe conservé en mémoire UNIQUEMENT en mode local sans backend (dev).
+   Avec Supabase, l'identité est la session : garder le mot de passe en clair ne sert à rien
+   et l'expose (extensions, dumps mémoire). */
+function _fineaLocalPw(pw) {
+  return (FINEA_CONFIG.BACKEND_ENABLED && FINEA_CONFIG.FUNCTIONS_BASE) ? '' : pw;
+}
 function _fineaPasswordPolicyError(pw) {
   pw = String(pw || '');
   if (pw.length < 10 || !/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) {
@@ -23288,7 +23306,16 @@ async function _fineaSubmitNewPassword() {
   if (_pwErr) { const _rm=document.getElementById('resetPassErr'); if(_rm) _rm.textContent=_pwErr; showError('resetPassword','resetPassErr'); return; }
   if (p1 !== p2)     { showError('resetPasswordConfirm','resetConfirmErr'); return; }
   const btn = document.getElementById('resetSubmit');
-  if (btn) { btn.disabled = true; btn.textContent = 'Enregistrement…'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Vérification…'; }
+  // Lot S : mots de passe fuités refusés ici aussi (l'option HIBP de Supabase est payante).
+  if (await _fineaPwnedPassword(p1)) {
+    const _rm = document.getElementById('resetPassErr');
+    if (_rm) _rm.textContent = 'Ce mot de passe figure dans une fuite de données connue. Choisis-en un plus sûr.';
+    showError('resetPassword','resetPassErr');
+    if (btn) { btn.disabled = false; btn.textContent = 'Définir mon mot de passe →'; }
+    return;
+  }
+  if (btn) btn.textContent = 'Enregistrement…';
   try {
     const sb = await _getSupabaseAuth();
     // Sans session de récupération, updateUser échoue avec un message technique.
@@ -23400,12 +23427,14 @@ document.getElementById('loginSubmit').addEventListener('click', async () => {
   _logBtn.disabled = false; _logBtn.textContent = _logLbl;
   let user = sessionUsers.find(u => u.email.toLowerCase() === email);
   if (!user) {
-    if (authUid) { user = { id: authUid, email, password: pass, prenom: 'Utilisateur', nom: '', niveauId: 0 }; sessionUsers.push(user); }
+    if (authUid) { user = { id: authUid, email, password: _fineaLocalPw(pass), prenom: 'Utilisateur', nom: '', niveauId: 0 }; sessionUsers.push(user); }
     else { showError('loginEmail', 'loginEmailErr'); return; }
   } else if (user.password !== pass && !authUid) {
     showError('loginPassword', 'loginPassErr'); return;
   }
-  if (authUid && user.password !== pass) user.password = pass; // garde le profil local en phase
+  // Lot S : on ne garde plus le mot de passe en mémoire quand le serveur fait foi (l'identité
+  // est la session Supabase). Il ne reste qu'en mode local sans backend (développement).
+  if (authUid) user.password = _fineaLocalPw(pass);
   // Comptes démo : reset au niveau canonique à chaque login (LOT1-A).
   // Force aussi l'offre du scope à correspondre au niveau démo d'origine,
   // pour que demo.declic redémarre toujours en Déclic même après changement d'offre passé.
@@ -23511,7 +23540,7 @@ document.getElementById('registerSubmit').addEventListener('click', async () => 
     return;
   }
   if (_idres) authUid = _idres;
-  const newUser = { id: authUid || null, email, password: pass, prenom: prenom||'Utilisateur', nom: nom||'', niveauId: 0 };
+  const newUser = { id: authUid || null, email, password: _fineaLocalPw(pass), prenom: prenom||'Utilisateur', nom: nom||'', niveauId: 0 };
   sessionUsers.push(newUser);
   currentUser = newUser;
   // Nouveau compte : on repart d'un score vierge en mémoire (évite d'hériter
@@ -26668,7 +26697,7 @@ document.getElementById('dashSaveProfile').addEventListener('click', () => {
   setTimeout(() => { btn.textContent = 'Enregistrer les informations'; }, 1800);
 });
 
-document.getElementById('dashSavePassword').addEventListener('click', () => {
+document.getElementById('dashSavePassword').addEventListener('click', async () => {
   if (!currentUser) return;
   const currentPassEl  = document.getElementById('dashPassCurrent');
   const newPassEl      = document.getElementById('dashPassNew');
@@ -26681,8 +26710,9 @@ document.getElementById('dashSavePassword').addEventListener('click', () => {
   [errCurrent, errNew, errConfirm].forEach(e => { e.style.display = 'none'; });
   [currentPassEl, newPassEl, confirmPassEl].forEach(i => { i.style.borderColor = ''; });
 
+  errCurrent.textContent = 'Mot de passe actuel incorrect.';
   let valid = true;
-  if (currentPassEl.value !== currentUser.password) {
+  if (!currentPassEl.value) {
     errCurrent.style.display = 'block';
     currentPassEl.style.borderColor = '#c44';
     valid = false;
@@ -26701,9 +26731,43 @@ document.getElementById('dashSavePassword').addEventListener('click', () => {
   }
   if (!valid) return;
 
-  currentUser.password = newPassEl.value;
-  currentPassEl.value = ''; newPassEl.value = ''; confirmPassEl.value = '';
+  // Lot S : le changement passe VRAIMENT par Supabase Auth. Avant, seule une copie gardée
+  // dans le navigateur changeait (« ✓ » affiché, ancien mot de passe toujours valable).
+  // 1) on prouve le mot de passe actuel en rouvrant la session, 2) on met à jour le compte.
   const btn = document.getElementById('dashSavePassword');
+  const _btnLbl = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Vérification…';
+  let _pwFail = null;   // { field: 'current'|'new', msg }
+  // Mots de passe fuités refusés (k-anonymat ; l'option HIBP de Supabase est payante).
+  if (await _fineaPwnedPassword(newPassEl.value)) {
+    _pwFail = { field: 'new', msg: 'Ce mot de passe figure dans une fuite de données connue. Choisis-en un plus sûr.' };
+  } else try {
+    const sb = await _getSupabaseAuth();
+    const { error: _siErr } = await sb.auth.signInWithPassword({ email: currentUser.email, password: currentPassEl.value });
+    if (_siErr) {
+      _pwFail = { field: 'current', msg: currentUser.oauth === 'google'
+        ? 'Ce compte se connecte avec Google : son mot de passe se gère chez Google.'
+        : 'Mot de passe actuel incorrect.' };
+    } else {
+      const { error: _upErr } = await sb.auth.updateUser({ password: newPassEl.value });
+      const _um = (_upErr && _upErr.message) || '';
+      if (_upErr) _pwFail = /different/i.test(_um)
+        ? { field: 'new', msg: 'Le nouveau mot de passe doit être différent de l’actuel.' }
+        : /password/i.test(_um)
+          ? { field: 'new', msg: 'Ce mot de passe est refusé (trop courant ou déjà exposé dans une fuite). Choisis-en un autre.' }
+          : { field: 'current', msg: 'Changement impossible pour l’instant. Réessaie dans un instant.' };
+    }
+  } catch (_) {
+    _pwFail = { field: 'current', msg: 'Connexion au serveur impossible. Vérifie ta connexion et réessaie.' };
+  }
+  btn.disabled = false; btn.textContent = _btnLbl;
+  if (_pwFail) {
+    const _el = _pwFail.field === 'new' ? errNew : errCurrent;
+    const _in = _pwFail.field === 'new' ? newPassEl : currentPassEl;
+    _el.textContent = _pwFail.msg; _el.style.display = 'block'; _in.style.borderColor = '#c44';
+    return;
+  }
+  currentPassEl.value = ''; newPassEl.value = ''; confirmPassEl.value = '';
   btn.textContent = 'Mot de passe changé ✓';
   btn.style.background = '#4CAF82';
   setTimeout(() => {
