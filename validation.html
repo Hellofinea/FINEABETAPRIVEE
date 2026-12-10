@@ -57,6 +57,7 @@
   .synctag[data-s="online"]{color:var(--ok);border-color:rgba(46,125,85,.4)} .synctag[data-s="online"] .dot{background:var(--ok);animation:pulse 2s infinite}
   .synctag[data-s="readonly"]{color:var(--gold-ink);border-color:rgba(201,169,97,.5)} .synctag[data-s="readonly"] .dot{background:var(--gold)}
   .synctag[data-s="local"]{color:var(--ink-soft)}
+  .synctag[data-s="offline"]{color:var(--ko);border-color:rgba(180,69,75,.45)} .synctag[data-s="offline"] .dot{background:var(--ko)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
   .tabs{display:flex;gap:6px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:5px}
@@ -360,7 +361,7 @@ function onClick(e){
   state.items[id]=state.items[id]||{note:''};state.items[id].status=next;
   item.dataset.st=next;
   const ta=item.querySelector('textarea');ta.hidden=!(next==='ko'||next==='fixed');if(next==='ko')ta.focus();
-  if(next==='ko'||next==='fixed') sendItem(id,next);
+  sendItem(id,next);   /* tous les verdicts remontent (Validé compris) ; « todo » = décoché → ligne retirée */
   commit();
 }
 function onInput(e){
@@ -402,7 +403,8 @@ function buildReport(){
 }
 
 /* ---------- Identité testeur + envoi des retours vers FINEA (Supabase) ----------
-   Chaque Problème / Corrigé part dans submit-feedback (clé anon = JWT valide).
+   Chaque verdict (Validé / Problème / Corrigé / décoché) part dans submit-feedback
+   (clé anon = JWT valide). Le serveur tient UNE ligne par testeur et par point.
    La lecture est réservée au fondateur (get-feedback) : un testeur ne voit JAMAIS
    les retours des autres. Plus de tableau de bord public, plus de login Claude. */
 const SB_URL = 'https://mkmuhsormotlovpwiqzj.supabase.co';
@@ -419,9 +421,12 @@ function sendItem(id, verdict){
       ecran:sec.t, message:it.d+(note?(' — '+note):''),
       testerPrenom:(state.tester||'').slice(0,60), testerDevice:(state.device||'').slice(0,60),
       testerId:testerId(), environment:'test' };
+    setSync('online','Envoi…');
     fetch(SB_URL+'/functions/v1/submit-feedback',{ method:'POST', keepalive:true,
       headers:{ 'Content-Type':'application/json','Authorization':'Bearer '+SB_ANON,'apikey':SB_ANON },
-      body:JSON.stringify(payload) }).catch(function(){});
+      body:JSON.stringify(payload) })
+      .then(function(r){ setSync(r.ok?'online':'offline', r.ok?'Envoyé à l\'équipe FINEA':'Envoi refusé ('+r.status+') — ta remontée reste copiable'); })
+      .catch(function(){ setSync('offline','Hors ligne — ta remontée reste copiable'); });
   }catch(e){}
 }
 
@@ -433,11 +438,22 @@ async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(
 document.getElementById('copyUrl').onclick=()=>copy(document.getElementById('url').textContent,'Lien copié');
 document.getElementById('copyReport').onclick=()=>copy(document.getElementById('reportTxt').value,'Remontée copiée — colle-la dans le groupe');
 document.getElementById('reset').onclick=function(){const t=document.getElementById('toast');
-  if(t.dataset.arm==='1'){t.dataset.arm='0';state={tester:state.tester,device:state.device,items:{}};save();build();toast('Réinitialisé');}
+  if(t.dataset.arm==='1'){t.dataset.arm='0';
+    Object.keys(state.items).forEach(function(id){ if(state.items[id]&&state.items[id].status&&state.items[id].status!=='todo') sendItem(id,'todo'); });
+    state={tester:state.tester,device:state.device,items:{}};save();build();toast('Réinitialisé');}
   else{t.dataset.arm='1';toast('Reclique « Tout réinitialiser » pour confirmer');setTimeout(()=>{t.dataset.arm='0';},3000);}};
 
 build();
 setSync('online','Tes retours partent directement à l\'équipe FINEA');
+/* Rattrapage (12/12/2026) : avant cette version, « Validé » restait sur l'appareil. On renvoie
+   UNE fois tout ce qui est déjà coché ici, pour que l'équipe voie l'avancement réel. */
+(function(){
+  let done=null; try{done=localStorage.getItem('finea_valid_sync_v2');}catch(e){}
+  if(done) return;
+  const ids=Object.keys(state.items).filter(function(id){ const st=state.items[id]&&state.items[id].status; return st&&st!=='todo'; });
+  ids.forEach(function(id,i){ setTimeout(function(){ sendItem(id,state.items[id].status); }, i*120); });
+  try{localStorage.setItem('finea_valid_sync_v2','1');}catch(e){}
+})();
 </script>
 
 </body></html>

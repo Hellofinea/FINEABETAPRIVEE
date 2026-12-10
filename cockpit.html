@@ -117,6 +117,26 @@
   .empty{text-align:center;color:var(--ink-faint);padding:40px 0;font-size:14px}
   .hidden{display:none!important}
   .bar{display:flex;gap:9px;align-items:center;margin-bottom:16px}
+  /* ---------- Avancement de la check-list (par testeur) ---------- */
+  .prog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:20px}
+  .prog-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .prog-h .name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600}
+  .prog-h .c{font-size:12px;color:var(--ink-faint)}
+  .tester{padding:10px 0;border-top:1px solid var(--line-soft)}
+  .tester:first-of-type{border-top:none}
+  .tester-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px}
+  .tester-top strong{font-weight:600}
+  .tester-top .meta{font-size:12px;color:var(--ink-faint)}
+  .tester-counts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .cnt{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+  .cnt.ok{background:var(--green-soft);color:var(--green)} .cnt.ko{background:var(--red-soft);color:var(--red)}
+  .cnt.fixed{background:var(--blue-soft);color:var(--blue)} .cnt.todo{background:var(--line-soft);color:var(--ink-soft)}
+  .track{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--line-soft);margin-top:8px}
+  .track span{display:block;height:100%}
+  .track .ok{background:var(--green)} .track .fixed{background:var(--blue)} .track .ko{background:var(--red)}
+  .tester details{margin-top:7px;font-size:12.5px;color:var(--ink-soft)}
+  .tester summary{cursor:pointer;color:var(--ink-faint)}
+  .tester ul{margin:6px 0 0 18px}
   @media(max-width:560px){ .top h1{font-size:25px} .tiles{width:100%} .tile{flex:1;min-width:0} }
 </style>
 </head>
@@ -174,6 +194,7 @@
       <button class="btn btn-ghost" id="logout" type="button">Quitter</button>
     </div>
 
+    <div id="prog" class="prog hidden"></div>
     <div id="list"></div>
   </section>
 
@@ -233,9 +254,41 @@ function timeAgo(iso){ if(!iso) return ''; const s=Math.floor((Date.now()-new Da
   const h=Math.floor(m/60); if(h<24)return 'il y a '+h+' h'; const j=Math.floor(h/24);
   if(j<7)return 'il y a '+j+' j'; return new Date(iso).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); }
 
+/* Un point de check-list VALIDÉ n'est pas un retour à traiter : il nourrit l'avancement
+   par testeur (panneau du haut), pas la liste ni les compteurs. */
+const CHECKLIST_TOTAL=58;   // nombre de points de validation.html
+function pl(n,w){ return n+' '+w+(n>1?'s':''); }
+function isValidated(r){ return r.source==='checklist' && r.verdict==='ok'; }
+
+function renderProgress(){
+  const box=document.getElementById('prog');
+  const ck=rows.filter(r=>r.source==='checklist' && r.tester_id);
+  if(!ck.length){ box.classList.add('hidden'); box.innerHTML=''; return; }
+  const by={};
+  ck.forEach(r=>{ const t=by[r.tester_id]=by[r.tester_id]||{prenom:'',device:'',ok:[],ko:[],fixed:[],last:''};
+    if(r.tester_prenom) t.prenom=r.tester_prenom; if(r.tester_device) t.device=r.tester_device;
+    const when=(r.meta&&r.meta.updated_at)||r.created_at; if(when>t.last) t.last=when;
+    (t[r.verdict]||t.ko).push(r); });
+  const list=Object.values(by).sort((a,b)=>a.last<b.last?1:-1);
+  let html='<div class="prog-h"><span class="name">Avancement de la check-list</span><span class="c">'+list.length+' testeur'+(list.length>1?'s':'')+' · '+CHECKLIST_TOTAL+' points</span></div>';
+  list.forEach(t=>{
+    const n=t.ok.length+t.ko.length+t.fixed.length, rest=Math.max(0,CHECKLIST_TOTAL-n);
+    const pc=x=>(100*x/CHECKLIST_TOTAL).toFixed(2)+'%';
+    html+='<div class="tester"><div class="tester-top"><strong>'+esc(t.prenom||'Testeur sans prénom')+'</strong>'
+      +(t.device?'<span class="meta">'+esc(t.device)+'</span>':'')+'<span class="meta">· '+esc(timeAgo(t.last))+'</span>'
+      +'<span class="tester-counts"><span class="cnt ok">'+pl(t.ok.length,'validé')+'</span><span class="cnt ko">'+pl(t.ko.length,'problème')+'</span>'
+      +'<span class="cnt fixed">'+pl(t.fixed.length,'corrigé')+'</span><span class="cnt todo">'+pl(rest,'restant')+'</span></span></div>'
+      +'<div class="track"><span class="ok" style="width:'+pc(t.ok.length)+'"></span><span class="fixed" style="width:'+pc(t.fixed.length)+'"></span><span class="ko" style="width:'+pc(t.ko.length)+'"></span></div>'
+      +(t.ok.length?'<details><summary>Voir les '+t.ok.length+' points validés</summary><ul>'
+        +t.ok.map(r=>'<li>'+esc((r.ecran?r.ecran+' — ':'')+(r.message||r.item_id))+'</li>').join('')+'</ul></details>':'')
+      +'</div>';
+  });
+  box.innerHTML=html; box.classList.remove('hidden');
+}
+
 function counts(){
   let c=0,e=0,f=0,t=0;
-  rows.forEach(r=>{ if(r.kind==='event')return; t++;
+  rows.forEach(r=>{ if(r.kind==='event'||isValidated(r))return; t++;
     if(r.statut==='a_corriger')c++; else if(r.statut==='en_cours')e++;
     else if(r.statut==='corrige'||r.statut==='reverifie')f++; });
   document.getElementById('tCorriger').textContent=c;
@@ -247,6 +300,7 @@ function counts(){
 function passesFilters(r){
   const showEvents=document.getElementById('fEvents').checked;
   if(r.kind==='event' && !showEvents) return false;
+  if(isValidated(r)) return false;
   const fs=document.getElementById('fStatut').value;
   if(fs==='open'){ if(r.statut==='corrige'||r.statut==='reverifie') return false; }
   else if(fs!=='all'){ if((r.statut||'a_corriger')!==fs) return false; }
@@ -259,7 +313,7 @@ function passesFilters(r){
 }
 
 function render(){
-  counts();
+  counts(); renderProgress();
   const list=document.getElementById('list');
   const shown=rows.filter(passesFilters);
   if(!shown.length){ list.innerHTML='<div class="empty">Rien ici pour ces filtres. ✦</div>'; return; }

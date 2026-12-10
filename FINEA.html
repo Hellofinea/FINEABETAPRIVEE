@@ -2222,8 +2222,8 @@
     filter: blur(4px); user-select: none; pointer-events: none;
   }
   .diag-prio-card.locked::after {
-    content: "🔒"; position: absolute; top: 12px; right: 14px;
-    font-size: 16px; opacity: 0.6;
+    content: ""; position: absolute; top: 12px; right: 14px;
+    width: 16px; height: 16px; background: var(--navy); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11 V8 A4 4 0 0 1 16 8 V11'/%3E%3Cpath d='M12 15 V17'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11 V8 A4 4 0 0 1 16 8 V11'/%3E%3Cpath d='M12 15 V17'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.6;
   }
 
   .diag-result-cta { text-align: center; }
@@ -2414,7 +2414,7 @@
   display: flex; flex-direction: column; gap: 10px;
   position: relative;
 }
-.welcome-card-emoji { font-size: 26px; }
+.welcome-card-emoji { font-size: 26px; color: var(--gold); }
 .welcome-card-name {
   font-family: 'Cormorant Garamond', serif; font-size: 22px;
   color: var(--navy); font-weight: 500;
@@ -2689,6 +2689,15 @@
   font-size: 12.5px; color: var(--navy); line-height: 1.55;
 }
 .m1-guide-tip em { color: var(--gold); font-style: normal; font-weight: 600; }
+.m1-guide-tip .fico-inline { color: var(--gold); margin-right: 6px; }
+/* Refonte Apple — icônes issues de la conversion des emojis (1em, trait fin) */
+.fico-emo { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.14em; flex: 0 0 auto; }
+[class*="emoji"] > .fico-emo, [class*="-icon"] > .fico-emo, [class*="-ico"] > .fico-emo, [class*="avatar"] > .fico-emo, .lesson-visual > .fico-emo { color: var(--gold); }
+.app-callout-head .fico-emo { margin-right: 2px; }
+.d3-emoji-btn.selected > .fico-emo { color: var(--navy); }
+.fdot-lvl { display: inline-block; width: .6em; height: .6em; border-radius: 50%; vertical-align: .04em; background: #c8ccd4; }
+.fdot-lvl--ok { background: #2EC4B6; } .fdot-lvl--mid { background: #C9A961; } .fdot-lvl--warn { background: #C2724A; }
+.fdot-lvl--high { background: #b04a4a; } .fdot-lvl--info { background: #0A1F44; } .fdot-lvl--na { background: #c8ccd4; }
 .m1-guide-actions { display: flex; }
 .m1-guide-cta {
   flex: 1; padding: 13px 18px; border-radius: 100px;
@@ -5705,6 +5714,7 @@
   background-image: radial-gradient(ellipse at top, rgba(201,169,97,0.06), transparent 60%);
 }
 .t2-empty-emoji { font-size: 56px; margin-bottom: 18px; display: block; }
+.t2-empty-emoji .ficon, .t6-empty-emoji .ficon { width: 44px; height: 44px; }
 .t2-empty-title {
   font-family: 'Cormorant Garamond', serif; font-size: 28px;
   color: var(--navy); margin: 0 0 10px; font-weight: 500;
@@ -6174,6 +6184,11 @@
   box-shadow: 0 6px 20px rgba(201,169,97,0.12);
 }
 .t5-card-emoji { font-size: 22px; margin-bottom: 4px; }
+.t5-card-emoji .ficon, .t7-type-emoji .ficon { width: 24px; height: 24px; }
+.t5-cost-icon .ficon { width: 18px; height: 18px; }
+.t6-proj-emoji .ficon { width: 22px; height: 22px; }
+.t6-emoji-btn .ficon { width: 18px; height: 18px; color: var(--navy); }
+.t6-emoji-btn.selected .ficon { color: #fff; }
 .t5-card-label { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
 .t5-card-sub { font-size: 11px; color: var(--ink-soft); }
 
@@ -7063,6 +7078,9 @@
   background: var(--cream); display: flex; align-items: center; justify-content: center;
   font-size: 20px;
 }
+.db-tool-emoji .ficon { width: 20px; height: 20px; }
+.dbf-tool-mini-emoji .ficon { width: 17px; height: 17px; }
+.dbf-empty-emoji .ficon { width: 32px; height: 32px; }
 .db-tool-status {
   font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 100px;
   letter-spacing: 0.05em; text-transform: uppercase;
@@ -7567,7 +7585,22 @@ body.modnav-locked .a4-content {
   display: flex; align-items: center; justify-content: center;
   background: var(--cream);
 }
+.dbf-alert-icon .ficon { width: 18px; height: 18px; color: var(--navy); }
+.dbf-alert--watch .dbf-alert-icon .ficon { color: #b9791a; }
+.dbf-alert--positive .dbf-alert-icon .ficon { color: #2E6B57; }
 .dbf-alert-body { flex: 1; }
+.db-todo { margin: 12px 0 4px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 8px; }
+.db-todo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.db-todo-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--gold-ink, #9a7b3c); }
+.db-todo-all { background: none; border: none; color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 0; min-height: 44px; }
+.db-todo-row { width: 100%; display: flex; align-items: center; gap: 12px; background: none; border: none; border-top: 1px solid var(--line); padding: 12px 2px; min-height: 44px; text-align: left; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.db-todo-row:first-of-type { border-top: none; }
+.db-todo-ic { width: 32px; height: 32px; border-radius: 10px; background: var(--cream); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--navy); }
+.db-todo-ic .ficon { width: 17px; height: 17px; }
+.db-todo-txt { flex: 1; font-size: 14px; color: var(--navy); font-weight: 600; line-height: 1.35; }
+.db-todo-urg { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+.db-todo-go { color: var(--gold); font-size: 17px; }
+.db-todo-empty { font-size: 13px; color: var(--ink-soft); padding: 6px 0 10px; }
 .dbf-alert-title { font-size: 14px; color: var(--navy); font-weight: 600; margin-bottom: 2px; }
 .dbf-alert-sub { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
 .dbf-alert--info { border-left: 3px solid var(--turquoise); padding-left: 14px; }
@@ -8492,6 +8525,7 @@ body.modnav-locked .a4-content {
 }
 .lesson-fiche-card:hover { transform: translateX(2px); box-shadow: var(--shadow-sm); }
 .lesson-fiche-card-icon { font-size: 22px; }
+.lesson-fiche-card-icon .ficon { width: 22px; height: 22px; }
 .lesson-fiche-card-body { flex: 1; }
 .lesson-fiche-card-eyebrow { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
 .lesson-fiche-card-title { font-weight: 600; color: var(--navy); font-size: 14px; margin-top: 3px; }
@@ -8990,7 +9024,7 @@ body.modnav-locked .a4-content {
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; margin-bottom: 16px;
 }
-.a-badge-arch::before { content: '🏛️'; font-size: 14px; }
+.a-badge-arch::before { content: ''; display: inline-block; width: 14px; height: 14px; flex: 0 0 auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; }
 .a-section {
   background: white; border: 1px solid var(--line); border-radius: 18px;
   padding: 24px 28px; margin-bottom: 18px;
@@ -9645,7 +9679,7 @@ body.modnav-locked .a4-content {
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; margin-bottom: 16px;
 }
-.d2-badge-arch::before { content: '🏛️'; font-size: 14px; }
+.d2-badge-arch::before { content: ''; display: inline-block; width: 14px; height: 14px; flex: 0 0 auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* Compteur global */
 .d2-meta {
@@ -9867,7 +9901,7 @@ body.modnav-locked .a4-content {
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; margin-bottom: 16px;
 }
-.d1-badge-arch::before { content: '🏛️'; font-size: 14px; }
+.d1-badge-arch::before { content: ''; display: inline-block; width: 14px; height: 14px; flex: 0 0 auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* Hero patrimoine net */
 .d1-hero {
@@ -10018,6 +10052,7 @@ body.modnav-locked .a4-content {
   margin-bottom: 18px;
 }
 .d1-empty-emoji { font-size: 56px; margin-bottom: 18px; display: block; }
+.d1-empty-emoji .ficon { width: 44px; height: 44px; }
 .d1-empty-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--navy); margin: 0 0 10px; font-weight: 500; }
 .d1-empty-sub { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 460px; margin: 0 auto 24px; }
 
@@ -10212,7 +10247,7 @@ body.modnav-locked .a4-content {
   text-transform: uppercase;
   margin-bottom: 16px;
 }
-.s6-badge-arch::before { content: '🏛️'; font-size: 14px; }
+.s6-badge-arch::before { content: ''; display: inline-block; width: 14px; height: 14px; flex: 0 0 auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20 H21'/%3E%3Cpath d='M3 5 H21'/%3E%3Cpath d='M3 7 H21'/%3E%3Cpath d='M5 7 V18'/%3E%3Cpath d='M9 7 V18'/%3E%3Cpath d='M15 7 V18'/%3E%3Cpath d='M19 7 V18'/%3E%3Cpath d='M3 18 H21'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 .s6-pedago {
   background: white; border: 1px solid var(--line); border-radius: 18px;
@@ -10913,7 +10948,11 @@ body.modnav-locked .a4-content {
   .dash-first-visit-close { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; }
   .dash-first-visit-icon { width: 48px; height: 48px; font-size: 24px; }
   .dash-first-visit-title { font-size: 19px; }
+  /* La croix est en absolu sur mobile (cible 44 px) : sans cette marge,
+     elle recouvrait la fin du titre (« Démo ! » coupé sous le ✕). */
+  .dash-first-visit-title { padding-right: 40px; }
 }
+.dash-first-visit-icon .ficon { width: 26px; height: 26px; color: var(--gold); }
 
 /* Overlay de changement d'offre */
 .offer-overlay {
@@ -15313,6 +15352,7 @@ body.finea-in-app #pricingStickyBar, body.finea-in-app #scoreStickyBar{ display:
 /* Carte « Reprendre » (Studio + Académie) */
 .studio-m-resume, .app-m-resume{ align-items:center; gap:12px; background:linear-gradient(150deg,var(--navy),#12294F); color:#fff; border-radius:18px; padding:15px; margin-bottom:18px; }
 .studio-m-resume .em, .app-m-resume .em{ flex:0 0 auto; width:40px; height:40px; border-radius:12px; background:rgba(201,169,97,.16); display:flex; align-items:center; justify-content:center; font-size:20px; }
+.studio-m-resume .em .ficon, .app-m-resume .em .ficon{ width:20px; height:20px; }
 .studio-m-resume .tx, .app-m-resume .tx{ flex:1 1 auto; min-width:0; }
 .studio-m-resume .k, .app-m-resume .k{ display:block; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; }
 .studio-m-resume b, .app-m-resume b{ display:block; font-size:14px; margin:2px 0 1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -15387,7 +15427,7 @@ body.finea-in-app #pricingStickyBar, body.finea-in-app #scoreStickyBar{ display:
   .dash-bottom-row{ grid-template-columns:1fr; gap:0; }
   .dash-bottom-row > .dash-panel:first-child{ display:none; }
   #dashReferralWrap .dash-panel{ display:flex; align-items:center; gap:12px; padding:14px; border-radius:16px; }
-  #dashReferralWrap .dash-panel::before{ content:'🎁'; flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:rgba(46,196,182,.14); display:flex; align-items:center; justify-content:center; font-size:18px; }
+  #dashReferralWrap .dash-panel::before{ content:''; flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:rgba(46,196,182,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a8a80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='9.5' rx='1.5'/%3E%3Cpath d='M3.5 7.5 H20.5 V10.5 H3.5 Z'/%3E%3Cpath d='M12 7.5 V20'/%3E%3Cpath d='M12 7.5 C10.3 4.2 6.8 4.6 7.6 7.5'/%3E%3Cpath d='M12 7.5 C13.7 4.2 17.2 4.6 16.4 7.5'/%3E%3C/svg%3E") center / 18px 18px no-repeat; }
   #dashReferralWrap .dash-panel-lab{ display:none; }
   #dashReferralWrap .dash-referral-teaser{ flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:10px; }
   #dashReferralWrap .dash-referral-teaser p{ flex:1 1 auto; min-width:0; margin:0; font-size:11.5px; color:var(--ink-soft); line-height:1.35; }
@@ -15642,6 +15682,23 @@ body.is-switching .auth-modal { animation: none !important; }
   @media (max-width: 768px) {
     .auth-modal { min-height: 100dvh; max-height: 100dvh; }
     #architectePage .arch-s1 { min-height: 100dvh; }
+  }
+  /* Lot D — app INSTALLÉE sur iPhone (écran d'accueil) : la vue web commence
+     SOUS la barre d'état, mais `vh` garde la hauteur de l'écran entier.
+     Mesuré sur iPhone 17 Pro : innerHeight 812 px, 100vh = 874 px, 100dvh = 812 px.
+     Chaque fenêtre dimensionnée en vh dépassait donc de 62 px : en-tête et
+     bouton ✕ des guides rapides cachés en haut, pied collé au bord en bas,
+     fin du contenu inatteignable au défilement. Mêmes valeurs, en dvh. */
+  @media (max-width: 768px) {
+    .m1-guide-modal, .fb-modal { max-height: 92dvh; }
+    .diag-modal, .a4-modal { max-height: 90dvh; }
+    .legal-modal { max-height: 88dvh; }
+    .auth-form-panel { max-height: 95dvh; }
+    .modnav.open .modnav-panel { max-height: 80dvh; }
+    .cl-modal { max-height: calc(100dvh - 48px); }
+  }
+  @media (max-width: 640px) {
+    .cl-modal { max-height: 100dvh; height: 100dvh; }
   }
 }
 
@@ -16058,6 +16115,19 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <path d="M4 5 A2 2 0 0 1 6 3 H20 V18 H6 A2 2 0 0 0 4 20 Z"/>
       <path d="M4 20 A2 2 0 0 1 6 18 H20"/>
     </symbol>
+    <!-- Studio (refonte Apple) : pictos des simulateurs, à la place des emojis -->
+    <symbol id="ficon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 L5 9 A2 2 0 0 1 7 8 H17 A2 2 0 0 1 19 9 L21 15 V18 H3 Z"/><path d="M5 13 H19"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></symbol>
+    <symbol id="ficon-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 L3 10.5 L10 13 L13 20 Z"/><path d="M21 3 L10 13"/></symbol>
+    <symbol id="ficon-child" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="2.5"/><path d="M7 11 H17"/><path d="M12 9 V16"/><path d="M9 21 L12 16 L15 21"/></symbol>
+    <symbol id="ficon-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L12 4 L22 9 L12 14 Z"/><path d="M6 11 V16 C6 17.5 9 19 12 19 C15 19 18 17.5 18 16 V11"/><path d="M22 9 V14"/></symbol>
+    <symbol id="ficon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 4 V6 M4 13 H6 M18 13 H20 M6.3 7.3 L7.7 8.7 M17.7 7.3 L16.3 8.7"/><path d="M3 20 H21"/></symbol>
+    <symbol id="ficon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12 H21"/><path d="M12 3 C15 6 15 18 12 21 C9 18 9 6 12 3"/></symbol>
+    <symbol id="ficon-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 A9 9 0 1 0 12 21 C13.5 21 14 20 14 19 C14 17.5 13 17 13 16 C13 15 14 14 15.5 14 H17 A4 4 0 0 0 21 10 C21 6 17 3 12 3 Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></symbol>
+    <symbol id="ficon-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16 L10 9 H15 L18 16"/><path d="M10 9 L13 16 H6"/><path d="M13.5 6 H16"/></symbol>
+    <symbol id="ficon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19 M5 12 H19"/></symbol>
+    <symbol id="ficon-transit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10 H19"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/><path d="M8 17 L6 21 M16 17 L18 21"/></symbol>
+    <symbol id="ficon-meal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 V21"/><path d="M4.5 3 V8 A2.5 2.5 0 0 0 9.5 8 V3"/><path d="M17 21 V3 C14.5 4 14 8 14 11 H17"/></symbol>
+    <symbol id="ficon-hanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 A2 2 0 1 1 12 7 V9 L3 15.5 A1 1 0 0 0 3.6 17.3 H20.4 A1 1 0 0 0 21 15.5 L12 9"/></symbol>
     <symbol id="ficon-document" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 3 H14 L19 8 V21 H6 Z"/>
       <path d="M14 3 V8 H19"/>
@@ -16104,6 +16174,29 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <circle cx="12" cy="12" r="8"/>
       <path d="M12 8 V12 L15 14"/>
     </symbol>
+    <!-- Refonte Apple — icônes qui remplacent les derniers emojis (alerte, info, pause…) -->
+    <symbol id="ficon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L21 19.5 H3 Z"/><path d="M12 10 V14"/><path d="M12 16.8 V16.9"/></symbol>
+    <symbol id="ficon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16"/><path d="M12 7.9 V8"/></symbol>
+    <symbol id="ficon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7 V17"/><path d="M14.5 7 V17"/></symbol>
+    <symbol id="ficon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C12 21 6 14.6 6 10 A6 6 0 0 1 18 10 C18 14.6 12 21 12 21 Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="ficon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 L12.5 10.5 L18 12 L12.5 13.5 L11 19 L9.5 13.5 L4 12 L9.5 10.5 Z"/><path d="M18 3.5 V7.5 M16 5.5 H20"/></symbol>
+    <symbol id="ficon-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 V11.5"/><path d="M12 13.5 C12 9.8 9.4 7.5 5 7.5 C5 11.2 7.6 13.5 12 13.5 Z"/><path d="M12 11.5 C12 7.6 14.6 5 19 5 C19 8.9 16.4 11.5 12 11.5 Z"/></symbol>
+    <symbol id="ficon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16 V11 A5.5 5.5 0 0 1 17.5 11 V16 L19 18 H5 Z"/><path d="M10 20.5 A2 2 0 0 0 14 20.5"/></symbol>
+    <symbol id="ficon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="1.5"/><path d="M3.5 7.5 H20.5 V10.5 H3.5 Z"/><path d="M12 7.5 V20"/><path d="M12 7.5 C10.3 4.2 6.8 4.6 7.6 7.5"/><path d="M12 7.5 C13.7 4.2 17.2 4.6 16.4 7.5"/></symbol>
+    <symbol id="ficon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="3.8"/><path d="M10.8 12.8 L19 4.6"/><path d="M16 7.6 L18.4 10"/><path d="M13.8 9.8 L15.8 11.8"/></symbol>
+    <symbol id="ficon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20 20"/></symbol>
+    <symbol id="ficon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 V14.5"/><path d="M8 7.5 L12 3.5 L16 7.5"/><path d="M7 11 H6 V19.5 A1 1 0 0 0 7 20.5 H17 A1 1 0 0 0 18 19.5 V11 H17"/></symbol>
+    <symbol id="ficon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8 A4 4 0 0 0 15.8 13.8 L18.4 11.2 A4 4 0 0 0 12.8 5.6 L11.6 6.8"/><path d="M13.8 10.2 A4 4 0 0 0 8.2 10.2 L5.6 12.8 A4 4 0 0 0 11.2 18.4 L12.4 17.2"/></symbol>
+    <symbol id="ficon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4 H9.4 L10.9 8 L9 9.4 A10 10 0 0 0 14.6 15 L16 13.1 L20 14.6 V17.4 A2 2 0 0 1 18 19.4 A15 15 0 0 1 4.6 6 A2 2 0 0 1 6.6 4 Z"/></symbol>
+    <symbol id="ficon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5 C12 19.5 4 14.6 4 9.3 A4 4 0 0 1 12 7.6 A4 4 0 0 1 20 9.3 C20 14.6 12 19.5 12 19.5 Z"/></symbol>
+    <symbol id="ficon-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 9.2 L14.8 14.8 M14.8 9.2 L9.2 14.8"/></symbol>
+    <symbol id="ficon-trend-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 L9 13 L13 10 L20 17"/><path d="M20 12 V17 H15"/></symbol>
+    <symbol id="ficon-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 L20 19 H4 Z"/></symbol>
+    <symbol id="ficon-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5 L19 8.5 L9 18.5 L5 19 L5.5 15 Z"/><path d="M13.5 7 L17 10.5"/></symbol>
+    <symbol id="ficon-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="4.8"/><path d="M8.6 3.5 L10.6 10.6 M15.4 3.5 L13.4 10.6"/><path d="M7.5 3.5 H16.5"/></symbol>
+    <symbol id="ficon-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.2"/><path d="M12 3.5 V5.8 M12 18.2 V20.5 M3.5 12 H5.8 M18.2 12 H20.5 M6 6 L7.6 7.6 M16.4 16.4 L18 18 M6 18 L7.6 16.4 M16.4 7.6 L18 6"/></symbol>
+    <symbol id="ficon-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8.5" width="8" height="11" rx="4"/><path d="M12 11 V19.5"/><path d="M9.6 8.6 A2.4 2.4 0 0 1 14.4 8.6"/><path d="M4.5 13 H8 M16 13 H19.5 M5.5 8.5 L8.4 10.3 M18.5 8.5 L15.6 10.3 M5.5 18 L8.4 16.4 M18.5 18 L15.6 16.4"/></symbol>
+    <symbol id="ficon-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6 A2.4 2.4 0 1 1 12.7 11.9 C12.2 12.2 12 12.6 12 13.4"/><path d="M12 16.4 V16.5"/></symbol>
   </defs>
 </svg>
 
@@ -17006,7 +17099,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
       <!-- Panel Connexion -->
       <div class="auth-panel active" id="panelLogin">
-        <h2 class="auth-form-title">Bon retour 👋</h2>
+        <h2 class="auth-form-title">Bon retour</h2>
         <p class="auth-form-sub">Connecte-toi pour accéder à ton espace FINEA.</p>
 
         <div class="auth-field">
@@ -17036,7 +17129,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
       <!-- Panel Inscription -->
       <div class="auth-panel" id="panelRegister">
-        <h2 class="auth-form-title">Rejoins FINEA ✨</h2>
+        <h2 class="auth-form-title">Rejoins FINEA</h2>
         <p class="auth-form-sub">Crée ton compte gratuit en 30 secondes.</p>
 
 
@@ -17097,7 +17190,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
       <!-- Panel Mot de passe oublié — demande de lien -->
       <div class="auth-panel" id="panelForgot">
-        <h2 class="auth-form-title">Mot de passe oublié 🔑</h2>
+        <h2 class="auth-form-title">Mot de passe oublié</h2>
         <p class="auth-form-sub">Entre ton e-mail : on t'envoie un lien sécurisé pour définir un nouveau mot de passe.</p>
         <div class="auth-field">
           <label>Adresse e-mail</label>
@@ -17113,7 +17206,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
       <!-- Panel Nouveau mot de passe — après clic sur le lien de récupération -->
       <div class="auth-panel" id="panelReset">
-        <h2 class="auth-form-title">Nouveau mot de passe 🔒</h2>
+        <h2 class="auth-form-title">Nouveau mot de passe</h2>
         <p class="auth-form-sub">Choisis un nouveau mot de passe pour ton compte FINEA.</p>
         <div class="auth-field">
           <label>Nouveau mot de passe</label>
@@ -17651,7 +17744,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       </div>
     </div>
     <div class="m1-guide-tip">
-      💡 <strong>Astuce.</strong> Fixe tes <em>Prévus</em> une fois. Ensuite, un import par mois suffit : l'écart entre prévu et réel est ton signal, pas un jugement.
+      <svg class="fico-inline"><use href="#ficon-lightning"/></svg><strong>Astuce.</strong> Fixe tes <em>Prévus</em> une fois. Ensuite, un import par mois suffit : l'écart entre prévu et réel est ton signal, pas un jugement.
     </div>
     <div class="m1-guide-actions">
       <button class="m1-guide-cta" onclick="closeM1Guide(true)">J'ai compris, commencer →</button>
@@ -18423,7 +18516,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <p class="app-intro">Fiches concepts, fiscalité, produits, méthodes et décryptages d'actualité. <strong>Lecture rapide</strong>, exemples concrets, sans jargon.</p>
         </div>
         <div class="fiches-toolbar">
-          <input type="text" class="fiches-search" id="fichesSearch" placeholder="🔎 Chercher une fiche, un concept, une enveloppe…" oninput="renderFichesList()">
+          <input type="text" class="fiches-search" id="fichesSearch" placeholder="Chercher une fiche, un concept, une enveloppe…" oninput="renderFichesList()">
           <div class="fiches-filters" id="fichesFilters"><!-- injecté --></div>
         </div>
         <div class="fiches-grid" id="fichesGrid"><!-- injecté par renderFichesList() --></div>
@@ -18759,7 +18852,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 
 <div class="db-overlay" id="dbOverlay">
   <nav class="db-nav">
-    <div class="db-nav-logo">FINEA<span class="db-nav-dot">.</span><span class="db-nav-tag">Tableau de bord</span></div>
+    <div class="db-nav-logo">FINEA<span class="db-nav-dot">.</span><span class="db-nav-tag">Pilotage</span></div>
     <div class="nav-actions">
       <div class="modnav">
         <button class="modnav-trigger" onclick="modnavToggle(event,'dashbase')">
@@ -19297,7 +19390,7 @@ function openResiliation() {
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(10,31,68,0.5);display:flex;align-items:center;justify-content:center;padding:18px;';
   ov.innerHTML =
-    '<div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px 24px 20px;box-shadow:0 24px 64px rgba(10,31,68,0.32);font-family:Arial,Helvetica,sans-serif;max-height:92vh;overflow:auto;">'
+    '<div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px 24px 20px;box-shadow:0 24px 64px rgba(10,31,68,0.32);font-family:DM Sans,sans-serif;max-height:92vh;max-height:92dvh;overflow:auto;">'
     + '<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#C9A961;margin-bottom:10px;">Résilier mon abonnement</div>'
     + '<div id="resiStep1">'
     +   '<p style="font-size:14px;color:#33404F;line-height:1.55;margin:0 0 14px;">Compte : <strong>' + esc(email) + '</strong></p>'
@@ -19398,8 +19491,18 @@ async function openBillingPortal(btn) {
    2. modale de confirmation (montant aujourd'hui + récurrent)
    3. apply → synchronise le niveau → dashboard.
    Pas de redirection vers Stripe : tout se passe dans FINEA. */
+/* LOT C — Portée valide pour une offre. La portée choisie (Solo/Duo/Foyer) est mémorisée
+   globalement (finea_pricing_scope) par la page tarifs et l'accueil, puis relue par TOUS les
+   CTA d'achat : un Duo cliqué une fois partait ensuite au paiement avec Déclic/Fondation,
+   qui n'existent qu'en Solo. Duo/Foyer = Maîtrise et au-delà ; tout le reste retombe en Solo. */
+function _fineaScopeForOffer(offerKey, scope) {
+  if (offerKey === 'declic' || offerKey === 'fondation') return 'solo';
+  return (scope === 'duo' || scope === 'foyer') ? scope : 'solo';
+}
+
 async function _offerChangePlanFlow(offer, scope, period) {
   if (!currentUser || !currentUser.email) return;
+  scope = _fineaScopeForOffer(offer, scope);
   // Lot S : appels AUTHENTIFIÉS — le serveur agit sur l'abonnement du compte connecté
   // (jeton de session), jamais sur un email fourni par le navigateur.
   const payload = { offer, scope, period };
@@ -19470,7 +19573,7 @@ function _showChangePlanModal(o) {
     document.body.appendChild(overlay);
   }
   overlay.innerHTML = `
-    <div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:32px;box-shadow:0 24px 60px rgba(10,31,68,0.3);font-family:Arial,Helvetica,sans-serif;color:#0A1F44;">
+    <div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:32px;box-shadow:0 24px 60px rgba(10,31,68,0.3);font-family:DM Sans,sans-serif;color:#0A1F44;">
       <div style="font-family:Georgia,serif;font-size:24px;margin-bottom:4px;">FINEA<span style="color:#C9A961;">.</span></div>
       <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C9A961;margin-bottom:20px;">${o.isUpgrade ? 'Upgrade' : 'Changement'} d'offre</div>
       <h2 style="font-family:Georgia,serif;font-size:21px;margin:0 0 16px 0;font-weight:normal;line-height:1.3;">Passer à ${o.offerLabel}</h2>
@@ -19548,7 +19651,9 @@ function startPurchase(offerKey, opts) {
    Génère un client_reference_id unifié (réconciliable par le webhook),
    le persiste, puis ouvre le bon Payment Link. ── */
 async function beginCheckout(offerKey, opts) {
-  opts = opts || {};
+  opts = Object.assign({}, opts || {});
+  // LOT C : portée ramenée à une valeur valide pour l'offre (point de passage unique des achats).
+  opts.scope = _fineaScopeForOffer(offerKey, opts.scope || (typeof getPricingScope === 'function' ? getPricingScope() : 'solo'));
   // ── BÊTA PUBLIQUE : aucun paiement. beginCheckout est le point de passage UNIQUE de
   //    tous les CTA d'achat (pricing, « Activer mon plan », offre en attente appliquée
   //    après inscription). Tant que BETA_FREE_ACCESS est true, on court-circuite Stripe
@@ -19592,7 +19697,7 @@ function _openCheckoutConsent(offerKey, opts) {
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(10,31,68,0.5);display:flex;align-items:center;justify-content:center;padding:18px;';
   ov.innerHTML =
-    '<div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px 24px 20px;box-shadow:0 24px 64px rgba(10,31,68,0.32);font-family:Arial,Helvetica,sans-serif;max-height:92vh;overflow:auto;">'
+    '<div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px 24px 20px;box-shadow:0 24px 64px rgba(10,31,68,0.32);font-family:DM Sans,sans-serif;max-height:92vh;max-height:92dvh;overflow:auto;">'
     + '<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#C9A961;margin-bottom:8px;">Confirmer ta souscription</div>'
     + '<div style="font-size:20px;font-weight:700;color:#0A1F44;margin-bottom:3px;">' + offerLabel + '</div>'
     + '<div style="font-size:13.5px;color:#4a4a4a;margin-bottom:18px;">' + scopeLabel + periodLabel + ' · le prix TTC exact s\'affiche à l\'étape de paiement sécurisé.</div>'
@@ -20852,7 +20957,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ov.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(4,10,26,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto;');
     ov.innerHTML=
       '<button id="pilClose" aria-label="Fermer" style="position:absolute;top:18px;right:20px;background:transparent;border:0;color:#FAF7F2;font-size:30px;cursor:pointer;line-height:1;">✕</button>'+
-      '<canvas id="pilCanvas" style="max-height:62vh;max-width:92vw;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);"></canvas>'+
+      '<canvas id="pilCanvas" style="max-height:62vh;max-height:62dvh;max-width:92vw;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);"></canvas>'+
       '<div style="display:flex;gap:10px;margin-top:18px;background:#0c1a38;border:1px solid rgba(201,169,97,.3);border-radius:9px;overflow:hidden;">'+
         '<button id="pilStory" style="background:#C9A961;color:#0A1F44;border:0;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:\'DM Sans\',sans-serif;">Story 9:16</button>'+
         '<button id="pilPost" style="background:transparent;color:rgba(250,247,242,.6);border:0;padding:11px 22px;font-size:14px;cursor:pointer;font-family:\'DM Sans\',sans-serif;">Post 1:1</button>'+
@@ -23135,6 +23240,8 @@ async function _fineaEmailSignup(email, password, prenom, opts) {
     email, password, prenom: prenom || '',
     nom: o.nom || '',
     consent_marketing: o.consentMarketing === true,
+    // Lot S4 : le lien « Confirmer mon adresse » de l'email ramène sur CETTE version de l'app.
+    return_url: location.origin + location.pathname,
   });
   if (r && r.ok && r.data && r.data.ok) return { ok: true, uid: r.data.user_id };
   const _err = (r && r.data && r.data.error) || 'signup_failed';
@@ -23581,14 +23688,14 @@ document.getElementById('successGoBtn').addEventListener('click', () => {
    les 4 offres et le score s'il est calculé. Skip → flag finea_welcomeSeen_<email>.
 */
 const WELCOME_LEVELS = [
-  { id: 'declic',     emoji: '⚡',  name: 'Déclic',
+  { id: 'declic',     emoji: '◐',  name: 'Déclic',
     tagline: 'Premier rapport complet + plan 90 jours actionnable.', cta: 'Choisir Déclic' },
-  { id: 'fondation',  emoji: '📚',  name: 'Fondation',
+  { id: 'fondation',  emoji: '▲',  name: 'Fondation',
     tagline: 'Studio, Comparateur d\'Enveloppes, Bibliothèque, Dashboard + Plan 90 jours.', cta: 'Choisir Fondation',
     badge: '' },
-  { id: 'maitrise',   emoji: '🧱',  name: 'Maîtrise',
+  { id: 'maitrise',   emoji: '◆',  name: 'Maîtrise',
     tagline: 'Bilan Patrimonial, Stress Test, Achat vs Location, Dashboard complet, Foyer Étendu.', cta: 'Choisir Maîtrise' },
-  { id: 'architecte', emoji: '🏛️', name: 'Architecte',
+  { id: 'architecte', emoji: '✦', name: 'Architecte',
     tagline: 'Patrimoine 360°, Cockpit Décision, Fiscalité Pluriannuelle, Architecture de Transmission, Cercle Architecte.', cta: 'Candidater' },
 ];
 let welcomeSelectedScope = localStorage.getItem('finea_pricing_scope') || 'solo';
@@ -23680,7 +23787,7 @@ function renderWelcome() {
       <div class="welcome-scope-switch">
         ${Object.entries(PRICING_SCOPE_DEF).map(([key, cfg]) => `
           <button type="button" class="welcome-scope-btn ${key === scope ? 'active' : ''}" onclick="welcomeSetScope('${key}')">
-            <span class="welcome-scope-main">${cfg.icon} ${cfg.label}</span>
+            <span class="welcome-scope-main">${cfg.fi ? fIcon(cfg.fi, 'fico-inline') : cfg.icon + ' '}${cfg.label}</span>
             <span class="welcome-scope-sub">${cfg.spaces}</span>
           </button>
         `).join('')}
@@ -23689,8 +23796,11 @@ function renderWelcome() {
     </div>
   ` : '';
   const cardsHTML = WELCOME_LEVELS.map(o => {
-    const price = scopeCfg?.prices?.[o.id] || '';
-    const sub = scopeCfg?.periods?.[o.id] || '';
+    // LOT C : Déclic/Fondation n'existent qu'en Solo → on affiche toujours leur prix Solo.
+    const _soloOnly = _fineaScopeForOffer(o.id, scope) !== scope;
+    const _cfgFor = _soloOnly ? PRICING_SCOPE_DEF.solo : scopeCfg;
+    const price = _cfgFor?.prices?.[o.id] || '';
+    const sub = (_cfgFor?.periods?.[o.id] || '') + (_soloOnly ? ' · Solo' : '');
     const badge = o.id === 'fondation' && scope === 'solo' ? o.badge : '';
     return `
     <div class="welcome-card ${o.id === 'fondation' ? 'welcome-card--featured' : ''}" data-offer-key="${o.id}">
@@ -23867,6 +23977,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // Retour de paiement Stripe (success_url dynamique) → synchronise + ouvre l'espace.
     _fineaHandlePaymentReturn();
+    _fineaHandleEmailVerifiedReturn();
     if (currentUser && !_fineaPaymentReturnPending && typeof openDashboard === 'function') openDashboard();
   }, 0);
 });
@@ -24152,8 +24263,8 @@ function renderDashChecklist() {
   if (niveau >= 1) {
     items.push({ id: 'budget', label: 'Remplir ton premier mois de Budget', done: hasBudget,
       cta: 'Ouvrir',    onClick: "closeDashboard(); openM1();" });
-    items.push({ id: 'pdf',    label: 'Télécharger ton Relevé de situation', done: hasPdf,
-      cta: 'Générer',   onClick: "closeDashboard(); generateFineaPdf();" });
+    items.push({ id: 'pdf',    label: 'Télécharger ton bilan', done: hasPdf,
+      cta: 'Générer',   onClick: "closeDashboard(); openMonBilan();" });
   }
 
   const total = items.length;
@@ -24561,6 +24672,10 @@ async function foyerSubmitInvite() {
       invalid_email: 'Adresse e-mail invalide.',
       unauthorized: 'Reconnecte-toi pour inviter.',
     }[err] || 'Impossible d\'envoyer l\'invitation. Réessaie.';
+    if (errBox && err === 'email_unverified') {
+      errBox.innerHTML = _fineaVerifyPromptHtml('Confirme d\'abord ton adresse e-mail avec le lien reçu à l\'inscription : c\'est ce qui permet d\'inviter tes proches.');
+      return;
+    }
     if (errBox) errBox.textContent = msg;
     return;
   }
@@ -24878,7 +24993,7 @@ function _renderSharingDetachSection() {
 async function memberDetachConfirm(panic) {
   if (!currentUser) return;
   const msg = panic
-    ? "🚨 Mode panique : ton espace sera détaché et ta trace masquée pour l'Owner du foyer. Cette action est irréversible (mais aucune donnée n'est perdue). Continuer ?"
+    ? "Mode panique : ton espace sera détaché et ta trace masquée pour l'Owner du foyer. Cette action est irréversible (mais aucune donnée n'est perdue). Continuer ?"
     : "Détacher ton espace en Solo ? Tu gardes toutes tes données et tu reçois 30 jours d'essai Fondation offerts.";
   if (!confirm(msg)) return;
   if (typeof _postAuthed !== 'function') {
@@ -25754,7 +25869,7 @@ function rdvRender() {
     <h2>${_escapeHtml(c.titre)}</h2>
     <p class="m1-guide-intro">${_escapeHtml(c.intro)}</p>
     <div class="rdv-questions">${qs}</div>
-    <div class="m1-guide-tip">💡 ${_escapeHtml(c.astuce)}</div>
+    <div class="m1-guide-tip">${fIcon('lightning','fico-inline')}${_escapeHtml(c.astuce)}</div>
     <div class="rdv-nav">
       ${_rdvStep > 0 ? `<button class="rdv-back" onclick="rdvPrev()" aria-label="Retour">←</button>` : ''}
       <button class="rdv-next" onclick="rdvNext()">${_rdvStep === n - 1 ? 'Conclure →' : 'Suivant →'}</button>
@@ -26018,6 +26133,48 @@ function _finea_handlePendingReferralAfterAuth(user) {
   }
 }
 
+// ═══ CONFIRMATION D'ADRESSE E-MAIL (Lot S4, 11/12/2026) ═══
+// Le compte est utilisable dès l'inscription ; inviter dans le foyer et obtenir son lien de
+// parrainage exigent une adresse PROUVÉE (lien de l'email de bienvenue, ou compte Google).
+// Le serveur répond alors 403 « email_unverified » : on explique et on propose un nouveau lien.
+let _fineaReferralUnverified = false;
+function _fineaVerifyPromptHtml(intro) {
+  return '<span>' + intro + '</span> '
+    + '<button type="button" onclick="_fineaResendVerification(this)" style="background:none;border:none;padding:0;font:inherit;font-weight:600;color:var(--gold-ink,#8a6d2c);text-decoration:underline;cursor:pointer;">Renvoyer le lien</button>';
+}
+async function _fineaResendVerification(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = 'Envoi…'; }
+  let r = null;
+  try { r = await _postAuthed('resend-verification', { return_url: location.origin + location.pathname }); } catch (_) {}
+  const d = (r && r.data) || {};
+  let msg = 'Impossible d\'envoyer le lien pour l\'instant. Réessaie dans un moment.', type = 'info';
+  if (d.already) { msg = 'Ton adresse est déjà confirmée. Tu peux réessayer.'; type = 'success'; _fineaReferralUnverified = false; }
+  else if (r && r.ok && d.sent) { msg = 'Lien envoyé. Ouvre l\'e-mail « Confirme ton adresse FINEA » et clique sur le bouton.'; type = 'success'; }
+  else if (d.error === 'rate_limited') msg = 'Tu as déjà demandé 3 liens aujourd\'hui. Regarde dans tes e-mails, y compris les indésirables.';
+  else if (d.error === 'unauthorized') msg = 'Reconnecte-toi pour recevoir un nouveau lien.';
+  if (typeof showNotification === 'function') showNotification(msg, type, 6000);
+  if (btn) { btn.disabled = false; btn.textContent = 'Renvoyer le lien'; }
+}
+/* Retour du lien de confirmation : ?email_verified=1 | expired | invalid | error */
+function _fineaHandleEmailVerifiedReturn() {
+  let v = null;
+  try { v = new URLSearchParams(location.search).get('email_verified'); } catch (_) {}
+  if (!v) return;
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('email_verified');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (_) {}
+  const msg = {
+    '1': '✓ Adresse confirmée. Tu peux inviter tes proches et partager ton lien de parrainage.',
+    expired: 'Ce lien a expiré. Connecte-toi, puis demande un nouveau lien depuis ton Foyer ou ton Parrainage.',
+    invalid: 'Ce lien n\'est pas valide. Utilise le dernier e-mail reçu, ou demande un nouveau lien.',
+    error: 'La confirmation n\'a pas abouti. Réessaie dans un moment.',
+  }[v];
+  if (v === '1') { _fineaReferralUnverified = false; _fineaReferralCache = null; }
+  if (msg && typeof showNotification === 'function') showNotification(msg, v === '1' ? 'success' : 'info', 7000);
+}
+
 // ═══ PARRAINAGE — serveur-first, visible partout ═══
 // Source de vérité = Edge `my-referral` (code + lien + stats). Jamais gaté sur un état
 // local : connecté → on interroge le serveur ; cache mémoire pour un affichage instantané
@@ -26031,7 +26188,8 @@ async function _fineaFetchReferral() {
   _fineaReferralInFlight = (async () => {
     try {
       const r = await _postAuthed('my-referral', { share_base_url: location.origin + '/' });
-      if (r && r.ok && r.data && r.data.ok) { _fineaReferralCache = r.data; return r.data; }
+      if (r && r.ok && r.data && r.data.ok) { _fineaReferralCache = r.data; _fineaReferralUnverified = false; return r.data; }
+      _fineaReferralUnverified = !!(r && r.data && r.data.error === 'email_unverified');
     } catch (_) {}
     return null;
   })();
@@ -26063,6 +26221,11 @@ async function renderDashReferral() {
   if (_fineaReferralCache) paint(_fineaReferralCache);          // instantané
   const data = await _fineaFetchReferral();
   if (data) paint(data);
+  else if (_fineaReferralUnverified) {                          // adresse pas encore confirmée
+    body.innerHTML = '<div class="dash-referral-teaser"><p>Invite un proche : quand il s\'abonne, vous recevez <strong>chacun 1 mois offert</strong>.<br>'
+      + '<span style="font-size:12px;">' + _fineaVerifyPromptHtml('Confirme ton adresse e-mail pour obtenir ton lien.') + '</span></p></div>';
+    wrap.style.display = '';
+  }
   else if (!_fineaReferralCache) wrap.style.display = 'none';   // pas de session serveur (compte purement local)
 }
 
@@ -26112,6 +26275,11 @@ async function renderParrainage() {
   else body.innerHTML = '<div class="parrain-skel"></div><div class="parrain-skel" style="width:60%;margin:0 auto 12px;"></div>';
   const data = await _fineaFetchReferral();
   if (data) paint(data);
+  else if (_fineaReferralUnverified) {
+    body.innerHTML = '<p class="parrain-note" style="padding:8px 0 4px;">'
+      + _fineaVerifyPromptHtml('Confirme d\'abord ton adresse e-mail avec le lien reçu à l\'inscription : c\'est ce qui active ton lien de parrainage.')
+      + '</p>';
+  }
   else if (!_fineaReferralCache) {
     body.innerHTML = '<p class="parrain-note" style="padding:8px 0 4px;">Impossible de charger ton lien pour l\'instant. Vérifie ta connexion puis réessaie.</p>'
       + '<div class="parrain-actions" style="margin-top:12px;"><button class="parrain-btn-main" onclick="renderParrainage()">Réessayer</button></div>';
@@ -26815,6 +26983,85 @@ renderResults = function() {
 /* Helper SVG propriétaire global (émojis → ficon). cls par défaut : ficon--lg gold. */
 function fIcon(id, cls) {
   return `<svg class="${cls || 'ficon ficon--lg ficon--gold'}"><use href="#ficon-${id}"/></svg>`;
+}
+/* Refonte Apple — emoji → icône. Accepte un nom ficon OU un ancien emoji déjà stocké
+   (projets T6 enregistrés avant la refonte) : on le traduit, sinon on le rend tel quel. */
+const FICON_FROM_EMOJI = { '🏡':'roof','🏠':'roof','🚗':'car','✈️':'plane','👶':'child','🎓':'cap','💍':'diamond-bilan','🏝️':'sun','💼':'briefcase','🌍':'globe','💰':'coins','🎨':'palette','🚲':'bike','📚':'book','➕':'plus','🌟':'flag-goal' };
+/* Refonte Apple — conversion GLOBALE des derniers emojis en icônes fines.
+   Une seule table pour toute l'app : données des outils (cadres, scénarios, objectifs…),
+   contenus de l'Académie, libellés, et emojis DÉJÀ enregistrés par les utilisateurs
+   (Foyer, Cap commun…). Un MutationObserver convertit chaque nœud texte ajouté AVANT
+   la peinture (micro-tâche) → aucun flash d'emoji. Emojis inconnus = laissés tels quels.
+   <option> ne peut pas contenir de SVG → l'emoji y est simplement retiré.
+   Pages PDF (html2canvas) : SVG en ligne, car <use> n'y est pas rendu. */
+const FICON_EMOJI_MAP = { '⚠':'alert', '🚨':'alert', '⚰':'alert', '❌':'cross', '🚫':'cross', 'ℹ':'info', '💡':'lightning', '⚡':'lightning', '🎯':'target', '🏠':'roof', '🏡':'home-foyer', '🏚':'roof', '🏢':'columns', '🏛':'columns', '🏦':'columns', '🏗':'structure', '🧱':'structure', '📐':'structure', '🛡':'shield-confidential', '🛟':'shield-confidential', '🔒':'lock', '🔐':'lock', '🔑':'key', '🌱':'sprout', '🪴':'sprout', '📖':'book', '📚':'book', '📘':'book', '📓':'pen', '📝':'pen', '✍':'pen', '📈':'growth', '📉':'trend-down', '🔻':'trend-down', '🔺':'triangle', '📊':'chart-consolidated', '💧':'droplet', '⚖':'scale', '👨‍👩‍👧':'home-foyer', '👥':'people-duo', '🤝':'people-duo', '👤':'person-solo', '🧑':'person-solo', '👨':'person-solo', '👩':'person-solo', '👴':'person-solo', '👵':'person-solo', '🧓':'person-solo', '👶':'child', '👦':'child', '👧':'child', '🧒':'child', '✨':'sparkle', '🎉':'sparkle', '🌟':'flag-goal', '🎓':'cap', '🏅':'medal', '📜':'document', '📄':'document', '🧾':'document', '📋':'document', '🗂':'grid-dashboard', '🖥':'grid-dashboard', '📡':'grid-dashboard', '💬':'chat', '📅':'calendar-fiscal', '🎂':'calendar-fiscal', '⏳':'clock', '⏰':'clock', '⏱':'clock', '🔜':'clock', '⏸':'pause', '🌍':'globe', '🌐':'globe', '✈':'plane', '🚗':'car', '🚲':'bike', '🎨':'palette', '🌅':'sun', '🏝':'sun', '💼':'briefcase', '👔':'briefcase', '💍':'diamond-bilan', '💎':'diamond-bilan', '⚜':'diamond-bilan', '💰':'coins', '💶':'coins', '💳':'card', '🎁':'gift', '📌':'pin', '📍':'pin', '🔔':'bell', '🔎':'search', '🔍':'search', '👀':'search', '🪞':'search', '🧊':'search', '📲':'share', '📸':'share', '🔗':'link', '📞':'phone', '📨':'mail', '📩':'mail', '📬':'mail', '📭':'mail', '✉':'mail', '❤':'heart', '💔':'heart', '🕊':'heart', '🙏':'heart', '💪':'check', '✅':'check', '🧭':'compass', '🗺':'compass', '🔄':'refresh', '🔁':'refresh', '🔀':'refresh', '❄':'debt-down', '🧮':'calculator', '🔢':'calculator', '⚙':'gear', '🛠':'toolbox', '🧰':'toolbox', '🎛':'instrument', '🧠':'crystal', '🔮':'crystal', '🌳':'tree-line', '🐛':'bug', '😕':'question', '➕':'plus','↩':'refresh' };
+const FICON_EMOJI_DOTS = { '🟢':'ok', '🟡':'mid', '🟠':'warn', '🔴':'high', '🔵':'info', '⚪':'na' };
+const FICON_EMOJI_STRIP = ['👋','🍪'];
+const _FEMO_KEYS = Object.keys(FICON_EMOJI_MAP).concat(Object.keys(FICON_EMOJI_DOTS), FICON_EMOJI_STRIP)
+  .sort((a, b) => b.length - a.length)
+  .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const _FEMO_SRC = '(?:' + _FEMO_KEYS.join('|') + ')\uFE0F?';
+const _FEMO_TEST = new RegExp(_FEMO_SRC, 'u');
+function _femoKey(m) { return m.replace(/\uFE0F/g, ''); }
+function _femoSvg(id, inPdfColor, px) {
+  if (!inPdfColor) return '<svg class="fico-emo" aria-hidden="true"><use href="#ficon-' + id + '"/></svg>';
+  const sym = document.getElementById('ficon-' + id);
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="fico-emo" aria-hidden="true" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="none" stroke="' + inPdfColor
+    + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (sym ? sym.innerHTML : '') + '</svg>';
+}
+function _femoEsc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _fineaEmojiNode(tn) {
+  const s = tn.nodeValue;
+  if (!s || !_FEMO_TEST.test(s)) return;
+  const p = tn.parentNode;
+  if (!p || p.nodeType !== 1) return;
+  const tag = p.nodeName;
+  if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'TITLE' || p.isContentEditable) return;
+  const re = new RegExp(_FEMO_SRC + ' ?', 'gu');
+  if (tag === 'OPTION') { tn.nodeValue = s.replace(re, '').trim(); return; }
+  let pdfColor = null, pdfPx = 14;
+  if (p.closest && p.closest('.pdf-page, .pdf-page-5p')) {
+    try { const cs = getComputedStyle(p); pdfColor = cs.color; pdfPx = Math.round(parseFloat(cs.fontSize)) || 14; } catch (e) { pdfColor = '#0A1F44'; }
+  }
+  let html = '', last = 0, m;
+  while ((m = re.exec(s))) {
+    html += _femoEsc(s.slice(last, m.index));
+    const raw = m[0], hasSp = raw.endsWith(' '), k = _femoKey(hasSp ? raw.slice(0, -1) : raw);
+    if (FICON_EMOJI_DOTS[k]) html += '<span class="fdot-lvl fdot-lvl--' + FICON_EMOJI_DOTS[k] + '"></span>' + (hasSp ? ' ' : '');
+    else if (FICON_EMOJI_MAP[k]) html += _femoSvg(FICON_EMOJI_MAP[k], pdfColor, pdfPx) + (hasSp ? ' ' : '');
+    /* STRIP : on retire l'emoji et son espace */
+    last = m.index + raw.length;
+  }
+  html += _femoEsc(s.slice(last));
+  if (FICON_EMOJI_STRIP.length && !/\S/.test(html.replace(/<[^>]+>/g, '')) && !/<svg|<span/.test(html)) { tn.nodeValue = ''; return; }
+  const t = document.createElement('template');
+  t.innerHTML = html.replace(/\s+$/, s.match(/\s*$/)[0]);
+  p.replaceChild(t.content, tn);
+}
+function _fineaEmojiScan(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { _fineaEmojiNode(root); return; }
+  if (root.nodeType !== 1 && root.nodeType !== 11) return;
+  if (!_FEMO_TEST.test(root.textContent || '')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const list = []; let n;
+  while ((n = w.nextNode())) if (_FEMO_TEST.test(n.nodeValue)) list.push(n);
+  list.forEach(_fineaEmojiNode);
+}
+try {
+  new MutationObserver(muts => {
+    for (const mu of muts) {
+      if (mu.type === 'characterData') _fineaEmojiNode(mu.target);
+      else for (const nd of mu.addedNodes) _fineaEmojiScan(nd);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  if (document.body) _fineaEmojiScan(document.body);
+  document.addEventListener('DOMContentLoaded', () => _fineaEmojiScan(document.body));
+} catch (e) { /* navigateur sans MutationObserver : les emojis restent visibles, rien ne casse */ }
+function fIconOr(v, cls) {
+  const id = (typeof v === 'string' && /^[a-z][a-z-]+$/.test(v)) ? v
+    : (FICON_FROM_EMOJI[v] || (typeof v === 'string' ? FICON_EMOJI_MAP[_femoKey(v)] : null));
+  return id ? fIcon(id, cls) : (v || '');
 }
 
 /* Helper axe → SVG. Mappe id ('liq') ou key ('liquidite') vers une icône ficon.
@@ -28277,7 +28524,7 @@ function _m1ImportEnsure(){
    '.m1m-ins{margin-top:12px;font-size:13px;line-height:1.5;color:var(--navy);background:var(--cream-warm);border-radius:12px;padding:12px 14px;border-left:3px solid var(--gold)}'+
    '.m1m-det{margin-top:12px}.m1m-det>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--navy);padding:6px 0}.m1m-det .m1rec{margin:8px 0 2px}'+
    '.m1tx--info{background:#fbf8f2}.m1tx--info .pill{flex:0 0 auto;font-size:10.5px;font-weight:700;background:rgba(10,31,68,.07);color:var(--navy);border-radius:99px;padding:4px 9px}'+
-   '.m1rev{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.5)}'+
+   '.m1rev{width:100%;max-width:520px;max-height:88vh;max-height:88dvh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 50px -24px rgba(10,31,68,.5)}'+
    '.m1rev-h{background:var(--cream-warm);padding:15px 18px;border-bottom:1px solid var(--line);position:sticky;top:0}'+
    '.m1rev-h .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}'+
    '.m1rev-h h3{font-family:var(--display,"Cormorant Garamond",serif);font-size:21px;font-weight:700;color:var(--navy);margin-top:3px}'+
@@ -28541,8 +28788,8 @@ function renderS30() {
 
     <!-- Footer actions -->
 <div class="s30-actions">
-  <button class="pdf-download-btn" onclick="generateFineaPdf()"><svg class="ficon ficon--sm"><use href="#ficon-document"/></svg> Télécharger mon Relevé de situation</button>
-  <button class="pdf-download-btn" onclick="generateFineaPdf5p()">📄 Accéder au plan 90j (Rapport Maîtrise)</button>
+  <!-- Fusion « Mon bilan » : un seul export, qui s'enrichit selon le palier (3 p. → 5 p. + plan 90 j). -->
+  <button class="pdf-download-btn" onclick="openMonBilan()"><svg class="ficon ficon--sm"><use href="#ficon-document"/></svg> Télécharger mon bilan</button>
   <button class="s30-btn-redo diag-trigger">↻ Refaire le diagnostic</button>
   <button class="s30-btn-back2" id="s30BackBtn">← Retour à mon espace</button>
 </div>
@@ -28980,6 +29227,11 @@ function renderS60() {
     </div>
 
     </div><!-- /vue plan -->
+
+    <!-- Fusion « Mon bilan » : l'export unique est aussi au bout de Mon score (5 p. + plan 90 j dès Fondation). -->
+    <div class="s30-actions" style="margin:28px 0 8px;">
+      <button class="pdf-download-btn" onclick="openMonBilan()"><svg class="ficon ficon--sm"><use href="#ficon-document"/></svg> Télécharger mon bilan</button>
+    </div>
 
     <!-- PAYWALL / Accès → Score 360° — offre-aware -->
     <div class="s60-paywall">
@@ -30098,7 +30350,7 @@ async function generateFineaPdf5p() {
     if (!scoreData.global || !scoreData.axes) {
       if (typeof showNotification === 'function')
         showNotification('Aucune donnée de diagnostic trouvée.', 'error');
-      else alert('❌ Aucune donnée de diagnostic trouvée.');
+      else alert('Aucune donnée de diagnostic trouvée.');
       return;
     }
     // D3 — flag pour checklist Premiers pas
@@ -30334,7 +30586,7 @@ await new Promise(r => setTimeout(r, 300));
     console.error('❌ Erreur PDF 5p:', error);
     if (typeof showNotification === 'function')
       showNotification('Erreur lors de la génération du PDF. Réessaie.', 'error');
-    else alert('❌ Erreur : ' + error.message);
+    else alert('Erreur : ' + error.message);
   } finally {
     _hidePdfLoader();
     _pdfGenerating = false;
@@ -30839,7 +31091,7 @@ function renderT2Empty() {
       ${renderT2Header()}
       ${renderT2Pedago()}
       <div class="t2-empty">
-        <span class="t2-empty-emoji">❄️</span>
+        <span class="t2-empty-emoji">${fIcon('debt-down', 'ficon ficon--gold')}</span>
         <h2 class="t2-empty-title">Commence par lister tes dettes</h2>
         <p class="t2-empty-sub">Ajoute chaque dette en cours : crédit conso, carte revolving, prêt étudiant, prêt auto, découvert. Le module calcule ton plan de remboursement optimal.</p>
         <button class="t2-btn t2-btn--gold" onclick="t2OpenAddForm()">+ Ajouter une première dette</button>
@@ -30903,8 +31155,8 @@ function renderT2Full(s, sim) {
         <div class="t2-strat-group">
           <span class="t2-strat-label">Stratégie</span>
           <div class="t2-strat-pills">
-            <button class="t2-strat-pill ${s.strategy === 'snowball' ? 'active' : ''}" onclick="t2SetStrategy('snowball')">❄️ Snowball</button>
-            <button class="t2-strat-pill ${s.strategy === 'avalanche' ? 'active' : ''}" onclick="t2SetStrategy('avalanche')">⚡ Avalanche</button>
+            <button class="t2-strat-pill ${s.strategy === 'snowball' ? 'active' : ''}" onclick="t2SetStrategy('snowball')">Snowball</button>
+            <button class="t2-strat-pill ${s.strategy === 'avalanche' ? 'active' : ''}" onclick="t2SetStrategy('avalanche')">Avalanche</button>
           </div>
         </div>
         <div class="t2-strat-group t2-strat-extra">
@@ -31276,18 +31528,18 @@ function t3MarkComplete() { patchT3State({ _completed: true }); }
 let _t5Editing = false;
 
 const T5_STATUTS = [
-  { key: 'salarie',    emoji: '👔', label: 'Salarié',    sub: 'Net affiché sur la fiche de paie' },
-  { key: 'alternance', emoji: '🎓', label: 'Alternance', sub: 'Apprenti ou contrat pro' },
-  { key: 'indep',      emoji: '🧰', label: 'Indépendant', sub: 'CA encaissé hors charges' },
+  { key: 'salarie',    emoji: 'briefcase', label: 'Salarié',    sub: 'Net affiché sur la fiche de paie' },
+  { key: 'alternance', emoji: 'cap', label: 'Alternance', sub: 'Apprenti ou contrat pro' },
+  { key: 'indep',      emoji: 'toolbox', label: 'Indépendant', sub: 'CA encaissé hors charges' },
 ];
 
 const T5_COSTS_DEF = [
-  { key: 'transport', icon: '🚇', label: 'Transport (essence, parking, abonnement)' },
-  { key: 'repas',     icon: '🥪', label: 'Repas du midi (vs maison)' },
-  { key: 'garde',     icon: '👶', label: 'Garde d&apos;enfants liée au travail' },
-  { key: 'vetements', icon: '🧥', label: 'Vêtements pro & accessoires' },
-  { key: 'formation', icon: '📚', label: 'Formation continue' },
-  { key: 'autres',    icon: '➕', label: 'Autres frais professionnels' },
+  { key: 'transport', icon: 'transit', label: 'Transport (essence, parking, abonnement)' },
+  { key: 'repas',     icon: 'meal', label: 'Repas du midi (vs maison)' },
+  { key: 'garde',     icon: 'child', label: 'Garde d&apos;enfants liée au travail' },
+  { key: 'vetements', icon: 'hanger', label: 'Vêtements pro & accessoires' },
+  { key: 'formation', icon: 'book', label: 'Formation continue' },
+  { key: 'autres',    icon: 'plus', label: 'Autres frais professionnels' },
 ];
 
 function getT5State() {
@@ -31398,7 +31650,7 @@ function renderT5Setup(s) {
           <div class="t5-cards">
             ${T5_STATUTS.map(o => `
               <button type="button" class="t5-card ${s.statut === o.key ? 'selected' : ''}" data-val="${o.key}">
-                <div class="t5-card-emoji">${o.emoji}</div>
+                <div class="t5-card-emoji">${fIconOr(o.emoji, 'ficon ficon--gold')}</div>
                 <div class="t5-card-label">${o.label}</div>
                 <div class="t5-card-sub">${o.sub}</div>
               </button>`).join('')}
@@ -31430,7 +31682,7 @@ function renderT5Setup(s) {
           <p class="t5-section-sub">Les dépenses qui n&apos;existent que parce que tu travailles${isAlt ? ' ou que tu suis une formation' : ''}. Estime au mieux.</p>
           ${isAlt ? `<div class="t5-hint" style="margin-bottom:14px;">Pour un alternant, pense aux frais scolaires non pris en charge, manuels et matériel (à mettre dans « Autres »), et au double trajet école / entreprise.</div>` : ''}
           <div class="t5-num-grid">
-            ${T5_COSTS_DEF.map(c => renderInput('t5' + _t5Cap(c.key), c.icon + ' ' + c.label, s[c.key], '€ /mois')).join('')}
+            ${T5_COSTS_DEF.map(c => renderInput('t5' + _t5Cap(c.key), fIconOr(c.icon, 'fico-inline') + c.label, s[c.key], '€ /mois')).join('')}
           </div>
         </div>
 
@@ -31742,7 +31994,8 @@ function t4MarkComplete() { patchT4State({ _completed: true }); }
 
 let _t6EditingId = null;
 
-const T6_EMOJIS = ['🏡','🚗','✈️','👶','🎓','💍','🏝️','💼','🌍','💰','🎨','🚲','📚','➕'];
+// Refonte Apple : pictos ficon (les anciens emojis stockés restent lisibles via fIconOr).
+const T6_EMOJIS = ['roof','car','plane','child','cap','diamond-bilan','sun','briefcase','globe','coins','palette','bike','book','plus'];
 
 function _t6Esc(s) {
   return String(s == null ? '' : s)
@@ -31852,7 +32105,7 @@ function renderT6Empty() {
       ${renderT6Header()}
       ${renderT6Pedago()}
       <div class="t6-empty">
-        <span class="t6-empty-emoji">🌟</span>
+        <span class="t6-empty-emoji">${fIcon('flag-goal', 'ficon ficon--gold')}</span>
         <h2 class="t6-empty-title">Quel est ton premier projet ?</h2>
         <p class="t6-empty-sub">Donne-lui un nom, un montant, une date. Il deviendra une trajectoire concrète au lieu d&apos;une intention floue.</p>
         <button class="t2-btn t2-btn--gold" onclick="t6OpenAddForm()">+ Définir mon premier projet</button>
@@ -31948,7 +32201,7 @@ function renderT6ProjectCard(p, c) {
   return `
     <div class="t6-project t6-project--${c.status}">
       <div class="t6-proj-head">
-        <div class="t6-proj-emoji">${p.emoji || '🌟'}</div>
+        <div class="t6-proj-emoji">${fIconOr(p.emoji || 'flag-goal', 'ficon ficon--gold')}</div>
         <div class="t6-proj-info">
           <div class="t6-proj-name">${_t6Esc(p.name)}</div>
           <div class="t6-proj-meta">${formatCurrency(p.targetAmount)} · ${t6FormatDeadline(c.monthsLeft, p.deadlineDate)}</div>
@@ -31983,9 +32236,9 @@ function renderT6Form() {
       <div class="t6-form-row full">
         <label>Icône</label>
         <div class="t6-emoji-grid" id="t6EmojiGrid">
-          ${T6_EMOJIS.map(e => `<button type="button" class="t6-emoji-btn" data-emoji="${e}">${e}</button>`).join('')}
+          ${T6_EMOJIS.map(e => `<button type="button" class="t6-emoji-btn" data-emoji="${e}">${fIcon(e, 'ficon')}</button>`).join('')}
         </div>
-        <input type="hidden" id="t6FormEmoji" value="🌟">
+        <input type="hidden" id="t6FormEmoji" value="flag-goal">
       </div>
       <div class="t6-form-row">
         <label>Montant cible (€)</label>
@@ -32017,9 +32270,10 @@ function _t6PrefillForm(p) {
   set('t6FormDate', p.deadlineDate);
   set('t6FormSaved', p.currentSaved);
   set('t6FormEffort', p.monthlyEffort);
-  set('t6FormEmoji', p.emoji || '🌟');
+  const _t6Ico = (p.emoji && FICON_FROM_EMOJI[p.emoji]) || p.emoji || 'flag-goal';
+  set('t6FormEmoji', _t6Ico);
   document.querySelectorAll('.t6-emoji-btn').forEach(b => {
-    b.classList.toggle('selected', b.dataset.emoji === (p.emoji || '🌟'));
+    b.classList.toggle('selected', b.dataset.emoji === _t6Ico);
   });
 }
 
@@ -32063,7 +32317,7 @@ function t6SubmitForm() {
   const deadlineDate = get('t6FormDate').value;
   const currentSaved = Math.max(0, Number(get('t6FormSaved').value) || 0);
   const monthlyEffort = Math.max(0, Number(get('t6FormEffort').value) || 0);
-  const emoji = get('t6FormEmoji').value || '🌟';
+  const emoji = get('t6FormEmoji').value || 'flag-goal';
   if (!name || !(targetAmount > 0) || !deadlineDate) {
     if (typeof showNotification === 'function') showNotification('Renseigne au moins un nom, un montant et une date.', 'error');
     return;
@@ -34357,7 +34611,7 @@ function d3SetContribField(idx, field, value) {
 function d3CycleContribEmoji(idx) {
   const s = getD3State();
   if (!s.contributions[idx]) return;
-  const emojis = ['👤','👥','👨','👩','🧑','👶','👦','👧','👴','👵','🤝'];
+  const emojis = ['👤','👥','👶'];  /* refonte Apple : 3 icônes distinctes (personne, duo, enfant) */
   const cur = s.contributions[idx].emoji || '👤';
   const i = emojis.indexOf(cur);
   s.contributions[idx].emoji = emojis[(i + 1) % emojis.length];
@@ -34403,7 +34657,7 @@ function d3SetMemberField(idx, field, value) {
 function d3CycleMemberEmoji(idx) {
   const s = getD3State();
   if (!s.members || !s.members[idx]) return;
-  const emojis = ['🧑','👤','👨','👩','👶','👦','👧','👴','👵','🧒','🧓'];
+  const emojis = ['🧑','👶'];  /* refonte Apple : 2 icônes distinctes (adulte, enfant) */
   const cur = s.members[idx].emoji || '🧑';
   const i = emojis.indexOf(cur);
   s.members[idx].emoji = emojis[(i + 1) % emojis.length];
@@ -34942,7 +35196,7 @@ function showQuickGuide(key, markSeen) {
           </div>
         </div>`).join('')}
     </div>
-    <div class="m1-guide-tip">💡 <strong>Astuce.</strong> ${def.tip}</div>
+    <div class="m1-guide-tip">${fIcon('lightning','fico-inline')}<strong>Astuce.</strong> ${def.tip}</div>
     <div class="m1-guide-actions">
       <button class="m1-guide-cta" onclick="closeQuickGuide(true)">J'ai compris, commencer →</button>
     </div>
@@ -35070,10 +35324,10 @@ function renderDashFirstVisit() {
   if (seen) { wrap.innerHTML = ''; return; }
   wrap.innerHTML = `
     <div class="dash-first-visit">
-      <div class="dash-first-visit-icon">👋</div>
+      <div class="dash-first-visit-icon">${fIcon('compass','ficon')}</div>
       <div class="dash-first-visit-body">
         <h3 class="dash-first-visit-title">Bienvenue dans ton espace, ${currentUser.prenom || ''} !</h3>
-        <p class="dash-first-visit-sub">FINEA est <strong>sans conflit d'intérêt</strong> : aucune commission, tes données jamais revendues. Commence par ton <strong>diagnostic</strong>, puis explore les modules qui t'intéressent — chaque outil a un guide « ❓ » pour t'accompagner.</p>
+        <p class="dash-first-visit-sub">FINEA est <strong>sans conflit d'intérêt</strong> : aucune commission, tes données jamais revendues. Commence par ton <strong>diagnostic</strong>, puis explore les modules qui t'intéressent — chaque outil a son « Guide rapide » pour t'accompagner.</p>
       </div>
       <button class="dash-first-visit-close" onclick="dismissDashFirstVisit()" aria-label="Fermer le message de bienvenue">✕</button>
     </div>`;
@@ -35143,8 +35397,8 @@ function renderDashOfferCard() {
       billingWrap = document.createElement('div');
       billingWrap.id = 'dashBillingPortalWrap';
       billingWrap.style.cssText = 'margin-top:12px;';
-      billingWrap.innerHTML = `<button onclick="openBillingPortal(this)" style="width:100%;background:transparent;color:#0A1F44;border:1px solid rgba(10,31,68,0.2);border-radius:100px;padding:10px 16px;font-size:13px;font-weight:600;font-family:Arial,sans-serif;cursor:pointer;">⚙ Gérer mon abonnement (carte, factures)</button>`
-        + `<button onclick="if(typeof openResiliation==='function')openResiliation()" style="width:100%;margin-top:8px;background:transparent;color:#4a4a4a;border:1px solid rgba(10,31,68,0.14);border-radius:100px;padding:10px 16px;font-size:13px;font-weight:600;font-family:Arial,sans-serif;cursor:pointer;">Résilier mon abonnement</button>`;
+      billingWrap.innerHTML = `<button onclick="openBillingPortal(this)" style="width:100%;background:transparent;color:#0A1F44;border:1px solid rgba(10,31,68,0.2);border-radius:100px;padding:10px 16px;font-size:13px;font-weight:600;font-family:DM Sans,sans-serif;cursor:pointer;">⚙ Gérer mon abonnement (carte, factures)</button>`
+        + `<button onclick="if(typeof openResiliation==='function')openResiliation()" style="width:100%;margin-top:8px;background:transparent;color:#4a4a4a;border:1px solid rgba(10,31,68,0.14);border-radius:100px;padding:10px 16px;font-size:13px;font-weight:600;font-family:DM Sans,sans-serif;cursor:pointer;">Résilier mon abonnement</button>`;
       curEl.parentElement && curEl.parentElement.appendChild(billingWrap);
     }
   } else if (billingWrap) {
@@ -36311,7 +36565,7 @@ function renderD1(targetId, hideModules) {
   // Garde-fou : si vraiment aucune donnée, écran vide
   const hasAnyData = (agg.s3 && agg.s3.available) || (agg.m1 && agg.m1.available) || agg.currentScore != null;
   if (!hasAnyData) {
-    container.innerHTML = renderD1Empty();
+    container.innerHTML = renderD1Empty(hideModules);
     return;
   }
   container.innerHTML = renderD1Full(agg, hideModules);
@@ -37021,24 +37275,25 @@ function renderD1BlindSpots(agg) {
     </div>`;
 }
 
-function renderD1Empty() {
+function renderD1Empty(embedded) {
   return `
     <div class="d1-wrap">
-      ${renderD1Header()}
+      ${embedded ? '' : renderD1Header()}
       <div class="d1-empty">
-        <span class="d1-empty-emoji">🌐</span>
+        <span class="d1-empty-emoji">${fIcon('globe', 'ficon ficon--gold')}</span>
         <h2 class="d1-empty-title">Première lecture — rien à consolider</h2>
         <p class="d1-empty-sub">Patrimoine 360° agrège les données saisies dans les autres modules. Commence par lancer ton diagnostic FINEA et remplir ton Bilan Patrimonial — la photo consolidée se construira automatiquement.</p>
         <button class="t2-btn t2-btn--gold" onclick="closeD1(); openDiag();">Lancer mon diagnostic →</button>
       </div>
-      ${renderD1Disclaimer()}
+      ${embedded ? '' : renderD1Disclaimer()}
     </div>`;
 }
 
 function renderD1Full(agg, hideModules) {
+  // hideModules = monté dans Pilotage (fusion) : l'écran parent porte déjà titre et mention légale.
   return `
     <div class="d1-wrap">
-      ${renderD1Header()}
+      ${hideModules ? '' : renderD1Header()}
       ${renderD1Hero(agg)}
       ${renderD1Indices(agg)}
       ${renderD1Allocation(agg)}
@@ -37048,7 +37303,7 @@ function renderD1Full(agg, hideModules) {
       ${renderD1BlindSpots(agg)}
       ${renderD1Axes(agg)}
       ${hideModules ? '' : renderD1Completion(agg)}
-      ${renderD1Disclaimer()}
+      ${hideModules ? '' : renderD1Disclaimer()}
     </div>`;
 }
 
@@ -39973,10 +40228,10 @@ function s3GetSummary() {
 let _t7Editing = false;
 
 const T7_TYPES = [
-  { key: 'job',    emoji: '💼', label: "Changement d'emploi", sub: 'Période entre deux postes', defaults: { duree: 3,  marge: 3 } },
-  { key: 'indep',  emoji: '🧰', label: 'Indépendance',         sub: 'Devenir freelance / créer son activité', defaults: { duree: 6, marge: 6 } },
-  { key: 'sabba',  emoji: '🏝️', label: 'Sabbatique',           sub: 'Année blanche, voyage, projet perso', defaults: { duree: 12, marge: 3 } },
-  { key: 'reconv', emoji: '🎓', label: 'Reconversion',         sub: 'Formation longue, changement de métier', defaults: { duree: 12, marge: 3 } },
+  { key: 'job',    emoji: 'briefcase', label: "Changement d'emploi", sub: 'Période entre deux postes', defaults: { duree: 3,  marge: 3 } },
+  { key: 'indep',  emoji: 'toolbox', label: 'Indépendance',         sub: 'Devenir freelance / créer son activité', defaults: { duree: 6, marge: 6 } },
+  { key: 'sabba',  emoji: 'sun', label: 'Sabbatique',           sub: 'Année blanche, voyage, projet perso', defaults: { duree: 12, marge: 3 } },
+  { key: 'reconv', emoji: 'cap', label: 'Reconversion',         sub: 'Formation longue, changement de métier', defaults: { duree: 12, marge: 3 } },
 ];
 
 function getT7State() {
@@ -40066,7 +40321,7 @@ function renderT7Setup(s) {
           <div class="t7-types">
             ${T7_TYPES.map(t => `
               <button type="button" class="t7-type ${s.type === t.key ? 'selected' : ''}" data-val="${t.key}">
-                <div class="t7-type-emoji">${t.emoji}</div>
+                <div class="t7-type-emoji">${fIconOr(t.emoji, 'ficon ficon--gold')}</div>
                 <div class="t7-type-label">${t.label}</div>
                 <div class="t7-type-sub">${t.sub}</div>
               </button>`).join('')}
@@ -40259,6 +40514,32 @@ function dbHandleFocus(toolId) {
   else openStudio('T2');
 }
 
+/* Pilotage — bandeau « À faire » (plan de fusion canonique : le Cockpit Décision remonte EN HAUT
+   du tableau de bord). Reprend les 3 décisions prioritaires du moteur D2 ; le détail, « Je l'ai
+   fait » et « Plus tard » restent dans le Cockpit. Architecte uniquement (le Cockpit l'est). */
+function _dbTodoBand() {
+  let decisions = [];
+  try { decisions = (typeof _d2GenerateDecisions === 'function' && typeof getD2State === 'function') ? _d2GenerateDecisions(getD2State()) : []; } catch (e) { decisions = []; }
+  const URG = { red: ['Urgent', '#b34141'], yellow: ['Important', '#b9791a'], green: ['Opportunité', '#2E6B57'] };
+  const rows = decisions.slice(0, 3).map(d => {
+    const u = URG[d.urgency] || URG.green;
+    const ic = (typeof D2_FICON !== 'undefined' && D2_FICON[d.id]) ? D2_FICON[d.id] : 'target';
+    return `<button type="button" class="db-todo-row" onclick="openD2()">
+        <span class="db-todo-ic">${fIcon(ic, 'ficon')}</span>
+        <span class="db-todo-txt"><span class="db-todo-urg" style="color:${u[1]}">${u[0]}</span>${d.title}</span>
+        <span class="db-todo-go">→</span>
+      </button>`;
+  }).join('');
+  return `
+      <div class="db-todo">
+        <div class="db-todo-head">
+          <span class="db-todo-eyebrow">À faire · Décisions</span>
+          <button type="button" class="db-todo-all" onclick="openD2()">Ouvrir le Cockpit →</button>
+        </div>
+        ${rows || '<div class="db-todo-empty">Rien d&apos;urgent ce mois-ci. Tes décisions apparaîtront ici dès qu&apos;un signal le justifie.</div>'}
+      </div>`;
+}
+
 function renderDashBase() {
   const u = currentUser;
   const niveau = currentUser ? getEffectiveNiveauId(currentUser) : 0; // fusion : couches profondes montées par palier
@@ -40311,6 +40592,8 @@ function renderDashBase() {
           <span style="color:var(--gold);font-size:18px">→</span>
         </button>
       </div>
+
+      ${niveau >= 4 ? _dbTodoBand() : ''}
 
       <div class="db-synth">
         ${renderDBScoreCard(score)}
@@ -40533,7 +40816,7 @@ function dbComputeFocus(d) {
   // Défaut : invitation
   return {
     tool: 'T2',
-    eyebrow: '✨ Le bon départ',
+    eyebrow: '<svg class="ficon ficon--gold" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px;"><use href="#ficon-compass"></use></svg>Le bon départ',
     title: 'Démarre par le Désendettement',
     detail: 'Liste tes dettes pour libérer du flux. Le reste suit.',
   };
@@ -40868,8 +41151,8 @@ const NAV_REGISTRY = {
   s360Overlay:       { label: 'Score 360° holistique',      emoji: '🔮', open: () => (typeof openS360 === 'function') && openS360() },
   studioOverlay:     { label: 'Studio',          emoji: '🗂️', open: () => (typeof openStudio === 'function') && openStudio('T2') },
   appOverlay:        { label: 'Académie', emoji: '📚', open: () => (typeof openApprendre === 'function') && openApprendre((typeof _appLastRoute === 'string' ? _appLastRoute : 'parcours')) },
-  dbOverlay:         { label: 'Dashboard de base',          emoji: '🖥️', open: () => (typeof openDashBase === 'function') && openDashBase() },
-  dbfOverlay:        { label: 'Dashboard complet',          emoji: '📡', open: () => (typeof openDashFull === 'function') && openDashFull() },
+  dbOverlay:         { label: 'Pilotage',                   emoji: '🖥️', open: () => (typeof openDashBase === 'function') && openDashBase() },
+  dbfOverlay:        { label: 'Pilotage',                   emoji: '📡', open: () => (typeof openDashFull === 'function') && openDashFull() },
   rituelOverlay:     { label: 'Le Rituel',                  emoji: '📬', open: () => (typeof openRituel === 'function') && openRituel() },
   perOverlay:        { label: 'Simulateur PER',             emoji: '🔢', open: () => (typeof openPer === 'function') && openPer() },
   s1Overlay:         { label: 'Comparateur d\'Enveloppes',  emoji: '💰', open: () => (typeof openS1 === 'function') && openS1() },
@@ -43080,7 +43363,7 @@ function _appRenderMarkdown(md) {
     const fiche = _appFindFiche(slug);
     if (!fiche) return '';
     const html = `<div class="lesson-fiche-card" onclick="appGoto('bibliotheque/${fiche.slug}')">`
-      + `<div class="lesson-fiche-card-icon">📖</div>`
+      + `<div class="lesson-fiche-card-icon">${fIcon('book', 'ficon ficon--gold')}</div>`
       + `<div class="lesson-fiche-card-body">`
       +   `<div class="lesson-fiche-card-eyebrow">Fiche liée · ${fiche.duree_lecture_min} min</div>`
       +   `<div class="lesson-fiche-card-title">${fiche.titre}</div>`
@@ -43297,7 +43580,7 @@ function _appRenderParcoursMobile(grid) {
     else {
       const prog = getParcoursProgress(pc.id);
       rs.hidden = false;
-      rs.innerHTML = '<span class="em">📖</span><span class="tx"><span class="k">Reprendre · leçon ' + next.ordre + '</span><b>' + _escapeHtml(pc.titre) + '</b>'
+      rs.innerHTML = '<span class="em">' + fIcon('book', 'ficon ficon--gold') + '</span><span class="tx"><span class="k">Reprendre · leçon ' + next.ordre + '</span><b>' + _escapeHtml(pc.titre) + '</b>'
         + '<small>' + prog.lessons_completed.length + ' leçons validées sur ' + pc.lessons.length + '</small></span>'
         + '<button type="button" onclick="appGoto(\'parcours/' + pc.slug + '/' + next.ordre + '\')">Continuer</button>';
     }
@@ -43357,7 +43640,7 @@ function renderParcoursDetail(slug) {
       <h1 class="app-title" style="text-align:left;font-size:38px;">${p.titre}</h1>
       <p class="app-intro" style="text-align:left;margin:0 0 8px;">${p.description}</p>
       <div class="parcours-detail-meta">
-        <span>⏱ ${p.duree_totale_label || (p.duree_totale_min + ' min')} · à étaler sur la semaine</span>
+        <span>${fIcon('clock','fico-inline')}${p.duree_totale_label || (p.duree_totale_min + ' min')} · à étaler sur la semaine</span>
         <span>📚 ${p.lessons.length} leçons écrites</span>
         <span><strong>${prog.lessons_completed.length}</strong> / ${p.lessons.length} complétées (${pct}%)</span>
       </div>
@@ -43388,7 +43671,7 @@ function renderParcoursDetail(slug) {
             <div class="lesson-body">
               <div class="lesson-title">Leçon ${l.ordre} · ${l.titre}</div>
               <div class="lesson-meta">
-                <span>⏱ ~${l.duree_min} min de lecture</span>
+                <span>${fIcon('clock','fico-inline')}~${l.duree_min} min de lecture</span>
                 <span>📝 + 3 min de quiz</span>
               </div>
             </div>
@@ -43431,7 +43714,7 @@ function renderLesson(slug, ordre, opts) {
   wrap.innerHTML = `
     <div class="lesson-back-link" onclick="appGoto('parcours/${p.slug}')">← Retour au parcours · ${p.titre}</div>
     <div class="lesson-head">
-      <div class="lesson-eyebrow">Leçon ${ordre} / ${p.lessons.length}  ·  ⏱ ~${lesson.duree_min} min de lecture + 3 min de quiz</div>
+      <div class="lesson-eyebrow">Leçon ${ordre} / ${p.lessons.length}  ·  ${fIcon('clock','fico-inline')}~${lesson.duree_min} min de lecture + 3 min de quiz</div>
       <h1>${lesson.titre}</h1>
       ${lesson.sous_titre ? `<p class="lesson-sous-titre" style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink-soft);font-style:italic;margin:6px 0 0;">${lesson.sous_titre}</p>` : ''}
     </div>
@@ -43839,7 +44122,7 @@ function renderFichesList() {
       <span class="fiche-cat ${f.categorie}">${f.categorie}</span>
       <h3 class="fiche-title">${f.titre}</h3>
       <div class="fiche-foot">
-        <span>⏱ ${f.duree_lecture_min} min</span>
+        <span>${fIcon('clock','fico-inline')}${f.duree_lecture_min} min</span>
         <span style="color:${locked ? 'var(--gold)' : 'inherit'};">${locked ? _FICHE_LOCK_SVG : '→'}</span>
       </div>
     </div>`;
@@ -43860,7 +44143,7 @@ function _renderFicheLocked(f) {
     <div class="fiche-detail-head">
       <span class="fiche-cat ${f.categorie}">${f.categorie}</span>
       <h1>${f.titre}</h1>
-      <div class="lesson-meta"><span>⏱ ${f.duree_lecture_min} min de lecture</span></div>
+      <div class="lesson-meta"><span>${fIcon('clock','fico-inline')}${f.duree_lecture_min} min de lecture</span></div>
     </div>
     <div style="margin-top:22px;padding:28px 24px;border:1px solid var(--line);border-radius:16px;background:var(--cream);text-align:center;">
       <div style="color:var(--gold);margin-bottom:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:34px;height:34px;"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -43887,7 +44170,7 @@ function renderFicheDetail(slug) {
     <div class="fiche-detail-head">
       <span class="fiche-cat ${f.categorie}">${f.categorie}</span>
       <h1>${f.titre}</h1>
-      <div class="lesson-meta"><span>⏱ ${f.duree_lecture_min} min de lecture</span>${f.tags && f.tags.length ? ' · <span>' + f.tags.map(t => '#' + t).join(' ') + '</span>' : ''}</div>
+      <div class="lesson-meta"><span>${fIcon('clock','fico-inline')}${f.duree_lecture_min} min de lecture</span>${f.tags && f.tags.length ? ' · <span>' + f.tags.map(t => '#' + t).join(' ') + '</span>' : ''}</div>
     </div>
     <div class="lesson-content">${_appRenderMarkdown(f.contenu_md)}</div>
 
@@ -44543,7 +44826,7 @@ function renderNotesList() {
       </div>
       <h3 class="note-card-title">${n.titre}</h3>
       <p class="note-card-teaser">${_noteTeaser(n)}</p>
-      <div class="note-card-foot"><span>⏱ ${n.duree_lecture_min} min · lecture libre</span><span class="note-card-go">Lire →</span></div>
+      <div class="note-card-foot"><span>${fIcon('clock','fico-inline')}${n.duree_lecture_min} min · lecture libre</span><span class="note-card-go">Lire →</span></div>
     </div>`).join('');
 
   const soonList = byOrder.filter(n => !_noteIsRevealed(n)).map(n =>
@@ -44597,7 +44880,7 @@ function renderNoteDetail(slug) {
     <div class="note-detail-head">
       <span class="note-detail-eyebrow">La Note de l'Architecte · N<span class="note-card-num-o">o</span>&nbsp;${n.n} — ${n.acte_label}</span>
       <h1>${n.titre}</h1>
-      <div class="lesson-meta"><span>⏱ ${n.duree_lecture_min} min de lecture · lecture libre</span><button type="button" class="note-share" onclick="_noteShare('${n.slug}', this)">Partager le lien ⟳</button></div>
+      <div class="lesson-meta"><span>${fIcon('clock','fico-inline')}${n.duree_lecture_min} min de lecture · lecture libre</span><button type="button" class="note-share" onclick="_noteShare('${n.slug}', this)">Partager le lien ⟳</button></div>
     </div>
     <div class="lesson-content note-content">${_appRenderMarkdown(n.contenu_md)}</div>`;
 }
@@ -44770,7 +45053,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const PRICING_SCOPE_DEF = {
   solo:  {
-    icon: '👤', label: 'Solo', spaces: '1 espace inclus', feature: '1 espace personnel',
+    icon: '👤', fi: 'person-solo', label: 'Solo', spaces: '1 espace inclus', feature: '1 espace personnel',
     copy: 'Ton parcours, ton rythme, ton espace.',
     prices:        { declic: '9€',  fondation: '19€',  maitrise: '29€',  architecte: '49€'  },
     periods:       { declic: 'paiement unique', fondation: '/mois sans engagement', maitrise: '/mois sans engagement', architecte: '/mois · sur candidature' },
@@ -44778,7 +45061,7 @@ const PRICING_SCOPE_DEF = {
     periodsAnnual: { declic: 'paiement unique', fondation: '/an · économie 46€', maitrise: '/an · économie 70€', architecte: '/an · économie 118€' },
   },
   duo:   {
-    icon: '👥', label: 'Duo', spaces: '2 espaces (Maîtrise+)', feature: '2 espaces personnels liés',
+    icon: '👥', fi: 'people-duo', label: 'Duo', spaces: '2 espaces (Maîtrise+)', feature: '2 espaces personnels liés',
     copy: 'Deux espaces liés. Réservé aux plans Maîtrise et Architecte.',
     prices:        { declic: '—',   fondation: '—',   maitrise: '49€',  architecte: '69€'  },
     periods:       { declic: 'Solo uniquement', fondation: 'Solo uniquement', maitrise: '/mois sans engagement', architecte: '/mois · sur candidature' },
@@ -44786,7 +45069,7 @@ const PRICING_SCOPE_DEF = {
     periodsAnnual: { declic: 'Solo uniquement', fondation: 'Solo uniquement', maitrise: '/an · économie 118€', architecte: '/an · économie 166€' },
   },
   foyer: {
-    icon: '🏠', label: 'Foyer', spaces: "jusqu'à 5 espaces (Maîtrise+)", feature: "jusqu'à 5 espaces personnels liés",
+    icon: '🏠', fi: 'home-foyer', label: 'Foyer', spaces: "jusqu'à 5 espaces (Maîtrise+)", feature: "jusqu'à 5 espaces personnels liés",
     copy: "Jusqu'à 5 espaces. Réservé aux plans Maîtrise et Architecte.",
     prices:        { declic: '—',   fondation: '—',   maitrise: '69€',  architecte: '89€'  },
     periods:       { declic: 'Solo uniquement', fondation: 'Solo uniquement', maitrise: '/mois sans engagement', architecte: '/mois · sur candidature' },
@@ -44837,9 +45120,9 @@ function renderPricingScope() {
   document.querySelectorAll('[data-pricing-scope-label]').forEach(el => {
     // Déclic et Fondation : restent en "👤 Solo · 1 espace inclus" (Duo/Foyer non applicables)
     if (el.hasAttribute('data-solo-only')) {
-      el.textContent = '👤 Solo · 1 espace inclus';
+      el.innerHTML = fIcon('person-solo', 'fico-inline') + 'Solo · 1 espace inclus';
     } else {
-      el.textContent = `${cfg.icon} ${cfg.label} · ${cfg.spaces}`;
+      el.innerHTML = (cfg.fi ? fIcon(cfg.fi, 'fico-inline') : cfg.icon + ' ') + `${cfg.label} · ${cfg.spaces}`;
     }
   });
   document.querySelectorAll('[data-pricing-feature-scope]').forEach(el => {
@@ -46833,11 +47116,11 @@ function renderDashFull(targetId, opts) {
   _dbfEl.innerHTML = `
     <div class="dbf-wrap">
       <div class="dbf-header">
-        <div class="dbf-header-left">
+        ${_noHero ? '<div class="dbf-header-left"></div>' : `<div class="dbf-header-left">
           <span class="dbf-eyebrow">Dashboard complet · Vue 360°</span>
           <h1 class="dbf-title">${_dbEsc(u.prenom || '')}, voici ta photographie</h1>
           <p class="dbf-sub">${monthLabel} · tendances, ratios et zones d&apos;attention.</p>
-        </div>
+        </div>`}
         <div class="dbf-period">
           <button class="dbf-period-btn ${_dbfPeriod==='3M'?'active':''}" onclick="dbfSetPeriod('3M')">3M</button>
           <button class="dbf-period-btn ${_dbfPeriod==='6M'?'active':''}" onclick="dbfSetPeriod('6M')">6M</button>
@@ -46904,10 +47187,10 @@ function renderDashFull(targetId, opts) {
               <div class="dbf-bars-leg-item"><span class="dbf-bars-leg-dot" style="background:var(--gold);"></span> Épargne versée</div>
             </div>
           </div>
-        ` : `<div class="dbf-empty"><div class="dbf-empty-emoji">📋</div><div class="dbf-empty-title">Pas encore de mois Budget renseigné</div><div class="dbf-empty-sub">Complète au moins un mois pour voir tes flux apparaître ici.</div><button class="t2-btn t2-btn--gold" onclick="closeDashFull(); openM1();">Ouvrir le Budget →</button></div>`}
+        ` : `<div class="dbf-empty"><div class="dbf-empty-emoji">${fIcon('document', 'ficon ficon--gold')}</div><div class="dbf-empty-title">Pas encore de mois Budget renseigné</div><div class="dbf-empty-sub">Complète au moins un mois pour voir tes flux apparaître ici.</div><button class="t2-btn t2-btn--gold" onclick="closeDashFull(); openM1();">Ouvrir le Budget →</button></div>`}
       </div>
 
-      ${renderDBFActivityRow(studioData)}
+      ${_noHero ? '' : renderDBFActivityRow(studioData)}
 
       ${renderDBFAlerts(kpis, studioData)}
 
@@ -46985,7 +47268,7 @@ function renderDBFActivityRow(studioData) {
     let statusClass, statusText;
     if (data._completed) { statusClass = 'done'; statusText = '✓ Complété'; }
     else if (data._started) { statusClass = 'active'; statusText = '● En cours'; }
-    else { statusClass = 'idle'; statusText = '○ Idle'; }
+    else { statusClass = 'idle'; statusText = '○ À démarrer'; }
     let metric = 'Démarrer →';
     if (id === 'T2') metric = dbT2Metric(data).line;
     if (id === 'T3') metric = dbT3Metric(data).line;
@@ -46996,7 +47279,7 @@ function renderDBFActivityRow(studioData) {
     return `
       <div class="dbf-tool-mini" onclick="closeDashFull(); openStudio('${id}')">
         <div class="dbf-tool-mini-head">
-          <div class="dbf-tool-mini-emoji">${tool.emoji}</div>
+          <div class="dbf-tool-mini-emoji">${fIconOr(tool.fi || tool.emoji, 'ficon ficon--gold')}</div>
           <span class="dbf-tool-mini-status dbf-tool-mini-status--${statusClass}">${statusText}</span>
         </div>
         <div class="dbf-tool-mini-name">${tool.name}</div>
@@ -47017,19 +47300,19 @@ function renderDBFAlerts(kpis, studioData) {
   const alerts = [];
   // Capacité d'épargne très faible
   if (kpis.tauxEpargne != null && kpis.tauxEpargne < 5) {
-    alerts.push({ icon: '⚠️', cls: 'watch', title: 'Capacité d\'épargne très faible', sub: `Tu épargnes ${kpis.tauxEpargne}% de tes revenus. Vérifie tes dépenses dans le Budget mensuel pour identifier des marges.` });
+    alerts.push({ icon: 'shield-stress', cls: 'watch', title: 'Capacité d\'épargne très faible', sub: `Tu épargnes ${kpis.tauxEpargne}% de tes revenus. Vérifie tes dépenses dans le Budget mensuel pour identifier des marges.` });
   }
   // Ratio mensualités élevé
   if (kpis.ratioDette != null && kpis.ratioDette > 35) {
-    alerts.push({ icon: '⚠️', cls: 'watch', title: 'Ratio mensualités élevé', sub: `Tes mensualités de dettes représentent ${kpis.ratioDette}% de tes revenus. Au-delà de 35%, le risque devient significatif.` });
+    alerts.push({ icon: 'shield-stress', cls: 'watch', title: 'Ratio mensualités élevé', sub: `Tes mensualités de dettes représentent ${kpis.ratioDette}% de tes revenus. Au-delà de 35%, le risque devient significatif.` });
   }
   // Épargne de sécurité atteint
   if (kpis.couvCoussin != null && kpis.couvCoussin >= 100) {
-    alerts.push({ icon: '🎯', cls: 'positive', title: 'Épargne de sécurité constituée', sub: `Tu as atteint 100% de la cible. Tu peux désormais arbitrer sereinement.` });
+    alerts.push({ icon: 'target', cls: 'positive', title: 'Épargne de sécurité constituée', sub: `Tu as atteint 100% de la cible. Tu peux désormais arbitrer sereinement.` });
   }
   // Charge projets
   if (kpis.chargeProjets != null && kpis.chargeProjets > 100) {
-    alerts.push({ icon: '⚠️', cls: 'watch', title: 'Charge projets supérieure à ta capacité', sub: `Tu as alloué ${kpis.chargeProjets}% de ta capacité d'épargne sur tes projets. Réduis l'effort ou décale une échéance.` });
+    alerts.push({ icon: 'shield-stress', cls: 'watch', title: 'Charge projets supérieure à ta capacité', sub: `Tu as alloué ${kpis.chargeProjets}% de ta capacité d'épargne sur tes projets. Réduis l'effort ou décale une échéance.` });
   }
   // Diag pas refait depuis 3 mois
   const h = getScoreHistory();
@@ -47037,11 +47320,11 @@ function renderDBFAlerts(kpis, studioData) {
     const last = new Date(h[h.length - 1].month + '-01');
     const monthsSince = Math.round((Date.now() - last.getTime()) / (1000 * 60 * 60 * 24 * 30));
     if (monthsSince >= 3) {
-      alerts.push({ icon: '📅', cls: 'info', title: 'Refaire ton diagnostic', sub: `Ton dernier diagnostic date d'il y a ${monthsSince} mois. Refais-le pour mettre à jour ton Score et la cartographie.` });
+      alerts.push({ icon: 'calendar-fiscal', cls: 'info', title: 'Refaire ton diagnostic', sub: `Ton dernier diagnostic date d'il y a ${monthsSince} mois. Refais-le pour mettre à jour ton Score et la cartographie.` });
     }
   }
   if (alerts.length === 0) {
-    alerts.push({ icon: '✓', cls: 'positive', title: 'Aucune alerte', sub: 'Tes indicateurs sont dans les zones saines. Continue.' });
+    alerts.push({ icon: 'check', cls: 'positive', title: 'Aucune alerte', sub: 'Tes indicateurs sont dans les zones saines. Continue.' });
   }
   return `
     <div class="dbf-section">
@@ -47052,7 +47335,7 @@ function renderDBFAlerts(kpis, studioData) {
       <div class="dbf-alerts-card">
         ${alerts.map(a => `
           <div class="dbf-alert dbf-alert--${a.cls}">
-            <div class="dbf-alert-icon">${a.icon}</div>
+            <div class="dbf-alert-icon">${fIconOr(a.icon, 'ficon')}</div>
             <div class="dbf-alert-body">
               <div class="dbf-alert-title">${a.title}</div>
               <div class="dbf-alert-sub">${a.sub}</div>
@@ -48292,11 +48575,11 @@ function renderDBTool(t, m) {
   let statusClass, statusText;
   if (t.completed) { statusClass = 'done'; statusText = '✓ Complété'; }
   else if (t.started) { statusClass = 'active'; statusText = '● En cours'; }
-  else { statusClass = 'idle'; statusText = '○ Idle'; }
+  else { statusClass = 'idle'; statusText = '○ À démarrer'; }
   return `
     <div class="db-tool" onclick="closeDashBase(); openStudio('${t.id}')">
       <div class="db-tool-head">
-        <div class="db-tool-emoji">${t.emoji}</div>
+        <div class="db-tool-emoji">${fIconOr(t.fi || t.emoji, 'ficon ficon--gold')}</div>
         <span class="db-tool-status db-tool-status--${statusClass}">${statusText}</span>
       </div>
       <div class="db-tool-name">${t.name}</div>
@@ -48422,7 +48705,7 @@ function renderT7Dashboard(s) {
       <div class="t3-profile-bar">
         <div>
           <span class="t3-profile-label">Ta transition</span>
-          <div class="t3-profile-text">${typeInfo?.emoji} ${typeInfo?.label} · ${formatCurrency(s.revenuActuel)}/mois → ${formatCurrency(s.revenuPendant)}/mois pendant ${s.duree} mois → ${formatCurrency(s.revenuCible)}/mois cible</div>
+          <div class="t3-profile-text">${fIconOr(typeInfo?.emoji, 'fico-inline')}${typeInfo?.label} · ${formatCurrency(s.revenuActuel)}/mois → ${formatCurrency(s.revenuPendant)}/mois pendant ${s.duree} mois → ${formatCurrency(s.revenuCible)}/mois cible</div>
         </div>
         <button class="t2-btn t2-btn--ghost" onclick="t7EditProfile()">Modifier</button>
       </div>
@@ -48673,7 +48956,7 @@ function renderT5Dashboard(s) {
   const costList = T5_COSTS_DEF.filter(c => s[c.key] > 0).map(c => `
     <div class="t5-cost">
       <div class="t5-cost-info">
-        <span class="t5-cost-icon">${c.icon}</span>
+        <span class="t5-cost-icon">${fIconOr(c.icon, 'ficon ficon--gold')}</span>
         <span class="t5-cost-label">${c.label}</span>
       </div>
       <span class="t5-cost-amount">${formatCurrency(s[c.key])} /mois</span>
@@ -49805,7 +50088,8 @@ function renderPricingGreeting() {
     if (lead.prenom) prenom = lead.prenom;
   } catch (_) {}
   const _identity = profile.piloteName || profile.label;
-  document.getElementById('pricingGreetingEmoji').textContent = profile.piloteName ? '✦' : (profile.emoji || '✨');
+  // Refonte Apple : plus d'emoji de profil — le symbole ✦ de la gamme pour tous.
+  document.getElementById('pricingGreetingEmoji').textContent = '✦';
   const _identityLabel = profile.piloteName ? 'Ton pilote' : 'Ton point de départ';
   const line1 = prenom
     ? `${prenom} · ${_identityLabel} : <strong>${_identity}</strong>`
@@ -50464,7 +50748,7 @@ else _v3LandingInit();
     wrap.setAttribute('aria-label','Préférences cookies');
     wrap.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:560px;margin:0 auto;'
       + 'background:#fff;border:1px solid rgba(10,31,68,0.12);border-radius:18px;'
-      + 'box-shadow:0 18px 50px rgba(10,31,68,0.22);padding:20px 22px;font-family:Arial,Helvetica,sans-serif;color:#0A1F44;';
+      + 'box-shadow:0 18px 50px rgba(10,31,68,0.22);padding:20px 22px;font-family:DM Sans,sans-serif;color:#0A1F44;';
     wrap.innerHTML =
       '<div style="font-size:15px;font-weight:700;margin-bottom:8px;">🍪 Tes cookies, ton choix</div>'
       + '<p style="font-size:13px;line-height:1.55;color:#4a4a4a;margin:0 0 14px;">'
@@ -50552,7 +50836,7 @@ else _v3LandingInit();
   function shell(inner){
     var ov = document.createElement('div');
     ov.id = 'fineaNpsOverlay';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(10,31,68,0.45);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,Helvetica,sans-serif;';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(10,31,68,0.45);display:flex;align-items:center;justify-content:center;padding:18px;font-family:DM Sans,sans-serif;';
     ov.innerHTML = '<div style="background:#fff;border-radius:22px;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 24px 64px rgba(10,31,68,0.3);position:relative;">'
       + '<button type="button" id="fineaNpsClose" aria-label="Fermer" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;color:#9aa;cursor:pointer;">✕</button>'
       + inner + '</div>';
@@ -50672,7 +50956,7 @@ else _v3LandingInit();
     if (document.getElementById('fineaWaitlistOverlay')) return;
     var ov = document.createElement('div');
     ov.id = 'fineaWaitlistOverlay';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(10,31,68,0.45);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,Helvetica,sans-serif;';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(10,31,68,0.45);display:flex;align-items:center;justify-content:center;padding:18px;font-family:DM Sans,sans-serif;';
     ov.innerHTML = '<div style="background:#fff;border-radius:22px;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 24px 64px rgba(10,31,68,0.3);position:relative;">'
       + '<button type="button" id="fineaWlClose" aria-label="Fermer" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;color:#9aa;cursor:pointer;">✕</button>'
       + '<div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#876f2c;margin-bottom:8px;">Bêta publique</div>'
@@ -50895,7 +51179,7 @@ if ('serviceWorker' in navigator) {
         var b = document.createElement('div');
         b.id = 'finea-sw-update';
         b.setAttribute('role', 'button');
-        b.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:999999;background:#0A1F44;color:#FAF7F2;padding:12px 20px;border-radius:100px;font:600 14px -apple-system,Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(10,31,68,.35);cursor:pointer;';
+        b.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:999999;background:#0A1F44;color:#FAF7F2;padding:12px 20px;border-radius:100px;font:600 14px DM Sans,sans-serif;box-shadow:0 8px 24px rgba(10,31,68,.35);cursor:pointer;';
         b.textContent = '↻ Nouvelle version — recharger';
         b.onclick = function () { if (worker) worker.postMessage('SKIP_WAITING'); };
         document.body.appendChild(b);
@@ -50941,7 +51225,7 @@ if ('serviceWorker' in navigator) {
     if (document.getElementById('finea-install-banner') || standalone() || dismissed()) return;
     var w = document.createElement('div');
     w.id = 'finea-install-banner';
-    w.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:0 auto;z-index:99998;background:#0A1F44;color:#FAF7F2;border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px rgba(10,31,68,.42);font-family:-apple-system,"Segoe UI",Arial,sans-serif;display:flex;gap:13px;align-items:center;';
+    w.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:0 auto;z-index:99998;background:#0A1F44;color:#FAF7F2;border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px rgba(10,31,68,.42);font-family:DM Sans,sans-serif;display:flex;gap:13px;align-items:center;';
     var ic = document.createElement('img');
     ic.src = '/icons/finea-icon-192.png'; ic.alt = 'FINEA';
     ic.style.cssText = 'width:42px;height:42px;border-radius:11px;flex:0 0 auto;';
