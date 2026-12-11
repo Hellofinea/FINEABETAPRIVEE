@@ -1,0 +1,352 @@
+<title>Accueil FINEA réagencé</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Typographie de base FINEA : Cormorant Garamond (titres), DM Sans (texte). */
+:root{
+  --f-disp:'Cormorant Garamond',Georgia,serif;
+  --f-body:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --page-bg:#E7E3DB; --page-fg:#2A2A2A; --page-soft:#6A6A6A; --panel:#FFFFFF; --line-pg:#D4CFC4;
+  --navy:#0A1F44; --navy-2:#12294F; --cream:#FAF7F2; --paper:#FFFFFF;
+  --gold:#C9A961; --gold-soft:#D8BE80; --ink:#1A2233; --ink-soft:#6B7380;
+  --line:#E7E0D4; --turq:#2EC4B6; --good:#2E9E6B; --warn:#C08A2E; --crit:#C0493F;
+  --p-clarifier:#2E7D9E; --p-structurer:#6B4FA0; --p-optimiser:#C08A2E; --p-batir:#2E9E6B;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --page-bg:#15181C; --page-fg:#ECECEC; --page-soft:#9AA0A6; --panel:#20242A; --line-pg:#2E343B; color-scheme:dark; }}
+:root[data-theme="dark"]{ --page-bg:#15181C; --page-fg:#ECECEC; --page-soft:#9AA0A6; --panel:#20242A; --line-pg:#2E343B; color-scheme:dark; }
+*{box-sizing:border-box}
+body{ background:var(--page-bg); color:var(--page-fg); font-family:var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px; margin:0; display:flex; flex-direction:column; align-items:center; gap:18px; }
+.intro{max-width:390px; width:100%; text-align:center}
+.intro h1{font-family:var(--f-disp); font-weight:700; font-size:23px; margin:0 0 4px; letter-spacing:-.01em}
+.intro p{margin:0; font-size:13px; color:var(--page-soft); line-height:1.5}
+.phone{width:100%; max-width:390px; height:780px; max-height:86vh; background:var(--cream); color:var(--ink); border-radius:40px; overflow:hidden; position:relative; box-shadow:0 30px 70px rgba(10,31,68,.28), 0 0 0 10px #0c1322, 0 0 0 11px #243049; display:flex; flex-direction:column}
+.notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:150px; height:26px; background:#0c1322; border-radius:0 0 16px 16px; z-index:40}
+.hdr{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:30px 20px 12px; background:var(--cream); position:relative; z-index:20; border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--f-disp); font-weight:700; font-size:20px; letter-spacing:.14em; color:var(--navy)}
+.wordmark span{color:var(--gold)}
+.avatar{width:36px; height:36px; border-radius:50%; border:none; cursor:pointer; background:var(--navy); color:var(--gold); font-weight:700; font-size:15px; font-family:var(--f-body); display:flex; align-items:center; justify-content:center; transition:transform .12s}
+.avatar:active{transform:scale(.93)}
+.scroll{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+.screen{padding:16px 16px 92px}
+.screen[hidden]{display:none!important}
+.greet{margin:2px 2px 14px}
+.greet .ge{font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+.greet .gr{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:4px}
+.greet h1{font-family:var(--f-disp); font-weight:700; font-size:25px; color:var(--navy); margin:0; letter-spacing:-.01em}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); background:rgba(201,169,97,.16); border:1px solid rgba(201,169,97,.55); padding:4px 10px; border-radius:100px}
+.hero{background:linear-gradient(150deg,var(--navy),var(--navy-2)); color:#fff; border-radius:22px; padding:20px; margin-bottom:14px}
+.hero-top{display:flex; align-items:center; gap:16px}
+.ring{flex:0 0 auto; width:84px; height:84px; position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1}
+.ring .val b{font-family:var(--f-disp); font-size:26px; font-weight:700; letter-spacing:-.01em}
+.ring .val small{font-size:9px; letter-spacing:.04em; color:rgba(255,255,255,.6); margin-top:3px}
+.hero-id{min-width:0}
+.hero-id .k{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.hero-id h2{font-family:var(--f-disp); font-weight:700; font-size:20px; margin:3px 0 2px; line-height:1.15; letter-spacing:-.01em}
+.hero-id p{margin:0; font-size:12px; color:rgba(255,255,255,.72); line-height:1.4}
+.next{margin-top:16px; background:rgba(255,255,255,.06); border:1px solid rgba(201,169,97,.4); border-radius:16px; padding:14px}
+.next .lab{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; display:flex; align-items:center; gap:6px}
+.next h3{font-family:var(--f-disp); font-weight:700; font-size:17px; margin:6px 0 2px; letter-spacing:-.01em}
+.next p{margin:0 0 12px; font-size:12.5px; color:rgba(255,255,255,.72); line-height:1.45}
+.cta{display:block; width:100%; text-align:center; background:var(--gold); color:var(--navy); border:none; cursor:pointer; font-family:var(--f-body); font-weight:700; font-size:14px; padding:13px; border-radius:100px; transition:background .2s,transform .12s}
+.cta:active{transform:scale(.98)} .cta:hover{background:var(--gold-soft)}
+.upsell{display:flex; align-items:center; gap:11px; background:rgba(201,169,97,.1); border:1px solid rgba(201,169,97,.4); border-radius:14px; padding:11px 13px; margin-bottom:18px}
+.upsell .ic{flex:0 0 auto; width:28px; height:28px; border-radius:8px; background:var(--navy); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:14px}
+.upsell .tx{flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--ink); line-height:1.35}
+.upsell .tx b{color:var(--navy)}
+.upsell button{flex:0 0 auto; background:none; border:none; color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer; padding:6px 4px; text-decoration:underline; text-underline-offset:2px; font-family:var(--f-body)}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 11px}
+.sec-head h4{font-family:var(--f-disp); font-weight:700; font-size:17px; margin:0; color:var(--navy); letter-spacing:-.01em}
+.sec-head .ofr{font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); background:rgba(10,31,68,.05); padding:3px 9px; border-radius:100px}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:12px}
+.tile{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:15px 14px; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:9px; transition:transform .12s, box-shadow .2s; font-family:var(--f-body)}
+.tile:active{transform:scale(.97)} .tile:hover{box-shadow:0 8px 22px rgba(10,31,68,.08)}
+.tile .em{width:34px; height:34px; border-radius:10px; background:rgba(10,31,68,.06); display:flex; align-items:center; justify-content:center; font-size:17px}
+.tile b{font-size:13.5px; color:var(--navy); font-weight:600; line-height:1.2}
+.tile small{font-size:11px; color:var(--ink-soft)}
+.tile .tag{align-self:flex-start; font-size:9px; letter-spacing:.05em; text-transform:uppercase; font-weight:700; padding:2px 8px; border-radius:100px}
+.tile .tag.inc{color:var(--good); background:rgba(46,158,107,.12)}
+.tile .tag.lock{color:var(--gold); background:rgba(201,169,97,.14)}
+.tile.locked{background:rgba(10,31,68,.03); border-style:dashed}
+.tile.locked .em{opacity:.5} .tile.locked b{color:var(--ink-soft)}
+.see-all{display:block; width:100%; text-align:center; background:none; border:1px solid var(--line); border-radius:100px; padding:12px; font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--navy); cursor:pointer; margin-bottom:18px}
+.see-all:hover{border-color:var(--ink-soft)}
+.refrow{display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px}
+.refrow .ic{flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:rgba(46,196,182,.14); color:#1a8a80; display:flex; align-items:center; justify-content:center; font-size:18px}
+.refrow .tx{flex:1 1 auto; min-width:0}
+.refrow .tx b{display:block; font-size:13px; color:var(--navy)} .refrow .tx small{font-size:11.5px; color:var(--ink-soft)}
+.refrow button{flex:0 0 auto; background:var(--gold); color:var(--navy); border:none; border-radius:100px; font-weight:700; font-size:12px; padding:9px 14px; cursor:pointer; transition:transform .12s; font-family:var(--f-body)}
+.refrow button:active{transform:scale(.95)}
+.back{display:inline-flex; align-items:center; gap:6px; background:none; border:none; color:var(--ink-soft); font-size:13px; cursor:pointer; font-family:var(--f-body); padding:4px 2px; margin-bottom:6px}
+.offer-hint{font-size:11.5px; color:var(--ink-soft); margin:2px 2px 14px; line-height:1.45}
+.seg{display:flex; background:rgba(10,31,68,.05); border-radius:12px; padding:3px; margin-bottom:14px}
+.seg button{flex:1; background:none; border:none; cursor:pointer; font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--ink-soft); padding:9px; border-radius:9px; transition:background .2s,color .2s}
+.seg button.active{background:var(--navy); color:#fff}
+.cat-sec{display:flex; align-items:center; gap:8px; margin:16px 2px 10px; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+.cat-sec::after{content:""; flex:1; height:1px; background:var(--line)}
+.cat-row{display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px 13px; margin-bottom:9px}
+.cat-row .em{width:36px; height:36px; border-radius:10px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:17px; flex:0 0 auto}
+.cat-row .tx{flex:1; min-width:0} .cat-row .tx b{display:block; font-size:13.5px; color:var(--navy); font-weight:600}
+.cat-row .st{flex:0 0 auto; font-size:9.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 9px; border-radius:100px}
+.cat-row .st.ok{color:var(--good); background:rgba(46,158,107,.12)}
+.cat-row .st.lk{color:var(--gold); background:rgba(201,169,97,.14)}
+.cat-row.locked{opacity:.62; border-style:dashed} .cat-row.locked .em{opacity:.5}
+.screen-head{margin:2px 2px 16px}
+.screen-head h2{font-family:var(--f-disp); font-weight:700; font-size:24px; margin:0; color:var(--navy); letter-spacing:-.01em}
+.screen-head p{margin:4px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.45}
+.resume{display:flex; align-items:center; gap:12px; background:linear-gradient(150deg,var(--navy),var(--navy-2)); color:#fff; border-radius:18px; padding:15px; margin-bottom:20px}
+.resume .em{flex:0 0 auto; width:40px; height:40px; border-radius:12px; background:rgba(201,169,97,.16); display:flex; align-items:center; justify-content:center; font-size:20px}
+.resume .tx{flex:1 1 auto; min-width:0}
+.resume .tx .k{font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.resume .tx b{display:block; font-size:14px; margin:2px 0 1px} .resume .tx small{font-size:11.5px; color:rgba(255,255,255,.66)}
+.resume button{flex:0 0 auto; background:var(--gold); color:var(--navy); border:none; border-radius:100px; font-weight:700; font-size:12.5px; padding:10px 15px; cursor:pointer; transition:transform .12s; font-family:var(--f-body)}
+.resume button:active{transform:scale(.95)}
+.phase-lab{display:flex; align-items:center; gap:8px; margin:0 2px 10px; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+.phase-lab::after{content:""; flex:1; height:1px; background:var(--line)}
+.phase-lab .dot{width:7px; height:7px; border-radius:50%}
+.tool-list{display:flex; flex-direction:column; gap:10px; margin-bottom:22px}
+.tool-row{display:flex; align-items:center; gap:13px; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; text-align:left; font-family:var(--f-body); transition:transform .12s, box-shadow .2s}
+.tool-row:active{transform:scale(.98)} .tool-row:hover{box-shadow:0 8px 22px rgba(10,31,68,.07)}
+.tool-row .em{flex:0 0 auto; width:42px; height:42px; border-radius:12px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:21px}
+.tool-row .tx{flex:1 1 auto; min-width:0} .tool-row .tx b{display:block; font-size:14px; color:var(--navy); font-weight:600} .tool-row .tx small{font-size:11.5px; color:var(--ink-soft); line-height:1.35}
+.tool-row .chev{flex:0 0 auto; color:var(--ink-soft)}
+.pil-group{margin-bottom:16px}
+.pil-head{display:flex; align-items:center; gap:8px; margin:0 2px 10px}
+.pil-chip{font-size:10px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:#fff; padding:3px 9px; border-radius:100px}
+.pil-head small{font-size:11px; color:var(--ink-soft)}
+.parc-card{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:16px; border-left:4px solid var(--line)}
+.parc-card.c-clarifier{border-left-color:var(--p-clarifier)} .parc-card.c-structurer{border-left-color:var(--p-structurer)}
+.parc-card .top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.parc-card h3{font-family:var(--f-disp); font-weight:700; font-size:17px; color:var(--navy); margin:0 0 2px; line-height:1.15; letter-spacing:-.01em}
+.parc-card .meta{font-size:11.5px; color:var(--ink-soft)}
+.parc-card .pct{flex:0 0 auto; font-family:var(--f-disp); font-size:19px; font-weight:700; color:var(--navy)}
+.bar{height:7px; border-radius:7px; background:rgba(10,31,68,.08); overflow:hidden; margin:12px 0}
+.bar i{display:block; height:100%; border-radius:7px; background:var(--gold)}
+.bar.c-clarifier i{background:var(--p-clarifier)} .bar.c-structurer i{background:var(--p-structurer)}
+.parc-card .foot{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.status{font-size:11.5px; font-weight:600; color:var(--ink-soft)}
+.gobtn{background:var(--navy); color:#fff; border:none; border-radius:100px; font-weight:700; font-size:12.5px; padding:9px 16px; cursor:pointer; font-family:var(--f-body); transition:transform .12s}
+.gobtn:active{transform:scale(.95)} .gobtn.ghost{background:none; color:var(--navy); border:1px solid var(--line)}
+.parc-card.soon{opacity:.7; border-style:dashed; border-left-width:1px} .parc-card.soon h3{color:var(--ink-soft)}
+.seg2{display:flex; background:rgba(10,31,68,.05); border-radius:12px; padding:3px; margin-bottom:18px}
+.seg2 button{flex:1; background:none; border:none; cursor:pointer; font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--ink-soft); padding:9px; border-radius:9px}
+.seg2 button.active{background:var(--paper); color:var(--navy); box-shadow:0 1px 3px rgba(10,31,68,.1)}
+.chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; font-size:12px; font-weight:600; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); border-radius:100px; padding:7px 14px; cursor:pointer; white-space:nowrap; font-family:var(--f-body)}
+.chip.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+.fiche{display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:13px; cursor:pointer; margin-bottom:9px; text-align:left; font-family:var(--f-body); width:100%}
+.fiche .cat{flex:0 0 auto; font-size:9px; letter-spacing:.05em; text-transform:uppercase; font-weight:700; color:var(--gold); background:rgba(201,169,97,.12); padding:4px 8px; border-radius:7px}
+.fiche .tx{flex:1 1 auto; min-width:0} .fiche .tx b{display:block; font-size:13px; color:var(--navy); font-weight:600} .fiche .tx small{font-size:11px; color:var(--ink-soft)}
+.rg-head{margin:4px 2px 16px}
+.rg-head h2{font-family:var(--f-disp); font-weight:700; font-size:23px; margin:0; color:var(--navy); letter-spacing:-.01em}
+.rg-head p{margin:3px 0 0; font-size:12.5px; color:var(--ink-soft)}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px}
+.card .lab{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:9px}
+.kv{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.kv .big{font-family:var(--f-disp); font-size:18px; color:var(--navy); font-weight:700} .kv .sub{font-size:12px; color:var(--ink-soft); margin-top:1px}
+.lnk{background:none; border:none; color:var(--navy); font-weight:600; font-size:13px; cursor:pointer; padding:6px 2px; font-family:var(--f-body)}
+.row-act{display:flex; flex-direction:column; gap:9px; margin-top:4px}
+.btn-o{width:100%; background:none; border:1px solid var(--line); border-radius:100px; padding:12px; font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--navy); cursor:pointer}
+.btn-o:hover{border-color:var(--ink-soft)}
+.btn-g{width:100%; background:var(--gold); border:none; border-radius:100px; padding:13px; font-family:var(--f-body); font-size:13.5px; font-weight:700; color:var(--navy); cursor:pointer}
+.btn-danger{color:var(--crit); border-color:rgba(192,73,63,.3)}
+.danger-note{font-size:11px; color:var(--ink-soft); margin:8px 2px 0; line-height:1.4}
+.stub{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:100%; min-height:420px; padding:0 30px; color:var(--ink-soft)}
+.stub .ic{width:54px; height:54px; border-radius:16px; background:rgba(10,31,68,.06); color:var(--navy); display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:24px}
+.stub h3{font-family:var(--f-disp); font-size:20px; color:var(--navy); margin:0 0 6px; font-weight:700}
+.stub p{font-size:12.5px; line-height:1.5; margin:0}
+.tabs{flex:0 0 auto; position:absolute; bottom:0; left:0; right:0; z-index:30; display:flex; background:var(--cream); border-top:1px solid var(--line); padding:7px 4px 10px}
+.tab{flex:1; background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 2px; color:var(--ink-soft); font-family:var(--f-body); position:relative}
+.tab svg{width:21px; height:21px}
+.tab span{font-size:10px; font-weight:500}
+.tab.active{color:var(--navy)} .tab.active span{font-weight:700}
+.tab.active .dot{position:absolute; top:2px; width:16px; height:3px; border-radius:3px; background:var(--gold)}
+.toast{position:absolute; left:50%; bottom:78px; transform:translateX(-50%) translateY(10px); z-index:50; background:var(--navy); color:#fff; font-size:12.5px; font-weight:500; padding:10px 16px; border-radius:100px; box-shadow:0 10px 30px rgba(10,31,68,.35); opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; white-space:nowrap; max-width:88%}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.legend{max-width:390px; width:100%; background:var(--panel); border:1px solid var(--line-pg); border-radius:16px; padding:16px 18px}
+.legend h3{margin:0 0 10px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--page-soft); font-weight:700}
+.legend ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+.legend li{display:flex; gap:10px; font-size:13px; line-height:1.45} .legend li b{color:var(--page-fg)}
+.legend .n{flex:0 0 20px; height:20px; border-radius:50%; background:var(--navy); color:var(--gold); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center}
+.legend p{margin:0; color:var(--page-soft)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+</style>
+
+<div class="intro">
+  <h1>Accueil FINEA réagencé</h1>
+  <p>Maquette cliquable. Les outils s'affichent selon ton offre : ouvre « Voir tous mes outils » pour le catalogue complet, groupé par section.</p>
+</div>
+
+<div class="phone" role="application" aria-label="Maquette téléphone FINEA">
+  <div class="notch"></div>
+  <div class="hdr"><div class="wordmark">FINEA<span>.</span></div><button class="avatar" onclick="go('reglages')" aria-label="Mon compte et réglages">A</button></div>
+  <div class="scroll" id="scroll">
+
+    <!-- ACCUEIL -->
+    <section class="screen" id="s-accueil">
+      <div class="greet"><div class="ge">Mon espace</div><div class="gr"><h1>Bonjour, Alex</h1><span class="badge">✦ Fondateur</span></div></div>
+      <div class="hero">
+        <div class="hero-top">
+          <div class="ring" aria-label="Score 62 sur 100"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#C9A961" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="86"></circle></svg><div class="val"><b>62</b><small>/ 100</small></div></div>
+          <div class="hero-id"><div class="k">Ton pilote</div><h2>Le Bâtisseur</h2><p>Structure solide, projection à affermir.</p></div>
+        </div>
+        <div class="next"><div class="lab">● Ton prochain pas</div><h3>Reprends ta leçon : « Le PER en 5 minutes »</h3><p>2 leçons sur 6 — tu y es presque. 5 minutes aujourd'hui font bouger ton axe Projection.</p><button class="cta" onclick="toast('Ouverture de la leçon…')">Reprendre ma leçon →</button></div>
+      </div>
+      <div class="upsell"><div class="ic">✦</div><div class="tx"><b>Architecte</b> débloque 9 modules de transmission.</div><button onclick="toast('Aperçu de l’offre Architecte')">Voir</button></div>
+      <div class="sec-head"><h4>Tes outils</h4><span class="ofr" id="homeOfr">Offre Maîtrise</span></div>
+      <div class="grid" id="homeTools"></div>
+      <button class="see-all" id="seeAll" onclick="go('catalogue')">Voir tous mes outils →</button>
+      <div class="refrow"><div class="ic">🎁</div><div class="tx"><b>Mon parrainage</b><small>Un proche abonné = 1 mois offert pour chacun.</small></div><button onclick="copyRef(this)">Partager</button></div>
+    </section>
+
+    <!-- CATALOGUE complet, adaptatif -->
+    <section class="screen" id="s-catalogue" hidden>
+      <button class="back" onclick="go('accueil')">← Mon espace</button>
+      <div class="screen-head"><h2>Tous mes outils</h2><p>Ce que ton offre Maîtrise débloque, groupé par section. Les outils d'un palier supérieur restent visibles, marqués de l'offre qui les ouvre.</p></div>
+      <div id="catList"></div>
+    </section>
+
+    <!-- DIAGNOSTIC stub -->
+    <section class="screen" id="s-diagnostic" hidden><div class="stub"><div class="ic">🎯</div><h3>Diagnostic</h3><p>Écran existant, inchangé dans cette maquette.</p></div></section>
+
+    <!-- STUDIO -->
+    <section class="screen" id="s-studio" hidden>
+      <div class="screen-head"><h2>Studio</h2><p>Tes 6 outils, rangés par ce qu'ils t'aident à faire.</p></div>
+      <div class="resume"><div class="em">🎯</div><div class="tx"><div class="k">Reprendre</div><b>Trajectoire</b><small>Ta dernière simulation · il y a 2 jours</small></div><button onclick="toast('Ouverture de Trajectoire')">Ouvrir</button></div>
+      <div class="phase-lab"><span class="dot" style="background:var(--good)"></span>Sécuriser</div>
+      <div class="tool-list"><button class="tool-row" onclick="toast('Désendettement')"><span class="em">❄️</span><span class="tx"><b>Désendettement</b><small>Avalanche ou boule de neige : ton plan de sortie.</small></span><span class="chev">›</span></button><button class="tool-row" onclick="toast('Épargne de sécurité')"><span class="em">🛡️</span><span class="tx"><b>Épargne de sécurité</b><small>Combien mettre de côté avant d'investir.</small></span><span class="chev">›</span></button></div>
+      <div class="phase-lab"><span class="dot" style="background:var(--turq)"></span>Comprendre</div>
+      <div class="tool-list"><button class="tool-row" onclick="toast('Salaire Réel')"><span class="em">💶</span><span class="tx"><b>Salaire Réel</b><small>Ce qu'il te reste vraiment, net d'impôt et de charges.</small></span><span class="chev">›</span></button></div>
+      <div class="phase-lab"><span class="dot" style="background:var(--gold)"></span>Projeter</div>
+      <div class="tool-list"><button class="tool-row" onclick="toast('Trajectoire')"><span class="em">🎯</span><span class="tx"><b>Trajectoire</b><small>Où te mène ton rythme d'épargne actuel.</small></span><span class="chev">›</span></button><button class="tool-row" onclick="toast('Projet de Vie')"><span class="em">🌟</span><span class="tx"><b>Projet de Vie</b><small>Chiffrer un objectif et le rendre atteignable.</small></span><span class="chev">›</span></button><button class="tool-row" onclick="toast('Transition Pro')"><span class="em">🔄</span><span class="tx"><b>Transition Pro</b><small>Sécuriser un changement de métier ou de statut.</small></span><span class="chev">›</span></button></div>
+    </section>
+
+    <!-- ACADÉMIE -->
+    <section class="screen" id="s-academie" hidden>
+      <div class="screen-head"><h2>Académie</h2><p>Reprends où tu t'es arrêté. Tes parcours sont groupés par pilier.</p></div>
+      <div class="resume"><div class="em">📖</div><div class="tx"><div class="k">Reprendre · leçon 4</div><b>Clarifier ses flux</b><small>3 leçons validées sur 16 · 1er certificat à 9 leçons</small></div><button onclick="toast('Reprise de la leçon 4')">Continuer</button></div>
+      <div class="seg2"><button class="active" data-ac="parcours" onclick="acTab('parcours')">Parcours</button><button data-ac="biblio" onclick="acTab('biblio')">Bibliothèque</button></div>
+      <div id="ac-parcours">
+        <div class="pil-group"><div class="pil-head"><span class="pil-chip" style="background:var(--p-clarifier)">Clarifier</span><small>1 parcours · 12 leçons</small></div><div class="parc-card c-clarifier"><div class="top"><div><h3>Clarifier ses flux</h3><div class="meta">12 leçons · ~5 min chacune</div></div><div class="pct">25%</div></div><div class="bar c-clarifier"><i style="width:25%"></i></div><div class="foot"><span class="status">3 / 12 leçons</span><button class="gobtn" onclick="toast('Reprise · Clarifier ses flux')">Reprendre →</button></div></div></div>
+        <div class="pil-group"><div class="pil-head"><span class="pil-chip" style="background:var(--p-structurer)">Structurer</span><small>1 parcours · 4 leçons</small></div><div class="parc-card c-structurer"><div class="top"><div><h3>Structurer ton système</h3><div class="meta">4 leçons · automatiser ton argent</div></div><div class="pct">0%</div></div><div class="bar c-structurer"><i style="width:0%"></i></div><div class="foot"><span class="status">Pas encore commencé</span><button class="gobtn ghost" onclick="toast('Démarrage · Structurer ton système')">Commencer</button></div></div></div>
+        <div class="pil-group"><div class="pil-head"><span class="pil-chip" style="background:var(--p-optimiser)">Optimiser</span><small>bientôt</small></div><div class="parc-card soon"><div class="top"><div><h3>Optimiser ta fiscalité</h3><div class="meta">En préparation</div></div></div><div class="foot"><span class="status">🔒 Bientôt disponible</span></div></div></div>
+        <div class="pil-group"><div class="pil-head"><span class="pil-chip" style="background:var(--p-batir)">Bâtir</span><small>bientôt</small></div><div class="parc-card soon"><div class="top"><div><h3>Bâtir ton patrimoine</h3><div class="meta">En préparation</div></div></div><div class="foot"><span class="status">🔒 Bientôt disponible</span></div></div></div>
+      </div>
+      <div id="ac-biblio" hidden>
+        <div class="chips"><button class="chip active" onclick="acChip(this)">Toutes</button><button class="chip" onclick="acChip(this)">Concept</button><button class="chip" onclick="acChip(this)">Fiscalité</button><button class="chip" onclick="acChip(this)">Produit</button><button class="chip" onclick="acChip(this)">Méthode</button><button class="chip" onclick="acChip(this)">Décryptage</button></div>
+        <button class="fiche" onclick="toast('Fiche : La fiche de paie décryptée')"><span class="cat">Décryptage</span><span class="tx"><b>La fiche de paie décryptée</b><small>Lire chaque ligne de ton bulletin.</small></span></button>
+        <button class="fiche" onclick="toast('Fiche : Le PEA en 5 minutes')"><span class="cat">Produit</span><span class="tx"><b>Le PEA en 5 minutes</b><small>À quoi il sert, pour qui.</small></span></button>
+        <button class="fiche" onclick="toast('Fiche : PER ou assurance-vie ?')"><span class="cat">Fiscalité</span><span class="tx"><b>PER ou assurance-vie ?</b><small>Deux enveloppes, deux usages.</small></span></button>
+      </div>
+    </section>
+
+    <!-- RÉGLAGES -->
+    <section class="screen" id="s-reglages" hidden>
+      <div class="rg-head"><h2>Réglages</h2><p>Ton compte, ton offre, ta facturation — sortis de l'accueil.</p></div>
+      <div class="card"><div class="lab">Profil</div><div class="kv"><div><div class="big">Alex Martin</div><div class="sub">alex@exemple.fr</div></div><button class="lnk" onclick="toast('Modifier le profil')">Modifier</button></div></div>
+      <div class="card"><div class="lab">Mon offre</div><div class="kv" style="margin-bottom:14px"><div><div class="big" id="rgOffer">Maîtrise</div><div class="sub">Solo · sans engagement</div></div></div><div class="row-act"><button class="btn-g" onclick="toast('Changer mon offre')">⚡ Changer mon offre</button><button class="btn-o" onclick="toast('Inviter un membre')">Inviter un membre (Duo / Foyer)</button></div></div>
+      <div class="card"><div class="lab">Abonnement</div><div class="row-act"><button class="btn-o" onclick="toast('Portail Stripe : carte & factures')">Gérer mon abonnement (carte, factures)</button><button class="btn-o btn-danger" onclick="toast('Flux de résiliation')">Résilier mon abonnement</button></div><p class="danger-note">Accès conservé jusqu'à la fin de la période déjà payée.</p></div>
+      <div class="card"><div class="lab">Aide</div><div class="row-act"><button class="btn-o" onclick="toast('Aide & communauté')">Aide & communauté</button><button class="btn-o" onclick="toast('Déconnexion')">Se déconnecter</button></div></div>
+    </section>
+
+  </div>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab active" data-s="accueil" onclick="go('accueil')"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Accueil</span></button>
+    <button class="tab" data-s="diagnostic" onclick="go('diagnostic')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span>Diagnostic</span></button>
+    <button class="tab" data-s="studio" onclick="go('studio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Studio</span></button>
+    <button class="tab" data-s="academie" onclick="go('academie')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9-3 9 3-9 3-9-3z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/></svg><span>Académie</span></button>
+    <button class="tab" data-s="reglages" onclick="go('reglages')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7.5 7.5 0 0 0 .1-6l-2 .6a5.6 5.6 0 0 0-1-1l.3-2a7.5 7.5 0 0 0-5.6 0l.3 2a5.6 5.6 0 0 0-1 1l-2-.6a7.5 7.5 0 0 0 .1 6l2-.6a5.6 5.6 0 0 0 1 1l-.3 2a7.5 7.5 0 0 0 5.6 0l-.3-2a5.6 5.6 0 0 0 1-1z"/></svg><span>Réglages</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<script>
+var OFFER_LABEL={0:'Inclus',1:'Déclic',2:'Fondation',3:'Maîtrise',4:'Architecte'};
+var SECTIONS=['Score & Diagnostic','Modules','Simulateurs','Pilotage','Rapports'];
+var TOOLS=[
+ {n:'Diagnostic',sec:'Score & Diagnostic',min:0,em:'🎯',home:1,sub:'Recalcule ton Score'},
+ {n:'Score précision 50%',sec:'Score & Diagnostic',min:1,em:'📊'},
+ {n:'Score précision 100%',sec:'Score & Diagnostic',min:2,em:'📈'},
+ {n:'Score 360°',sec:'Score & Diagnostic',min:4,em:'🔮',home:1,sub:'Vue holistique'},
+ {n:'Budget mensuel',sec:'Modules',min:1,em:'🧾',home:1,sub:'Rempli à 80%'},
+ {n:'Studio · 6 outils',sec:'Modules',min:2,em:'🧰',home:1,sub:'6 outils',goto:'studio'},
+ {n:'Académie',sec:'Modules',min:2,em:'📚',home:1,sub:'En cours · 25%',goto:'academie'},
+ {n:'Bilan Patrimonial',sec:'Modules',min:3,em:'💎'},
+ {n:'PER & plafonds',sec:'Simulateurs',min:3,em:'🧮'},
+ {n:'Comparateur d’enveloppes',sec:'Simulateurs',min:2,em:'✉️'},
+ {n:'Achat vs Location',sec:'Simulateurs',min:3,em:'🏠'},
+ {n:'Stress Test',sec:'Simulateurs',min:3,em:'🛡️'},
+ {n:'Simulateur Fiscal',sec:'Simulateurs',min:3,em:'📋'},
+ {n:'Holding Pédagogique',sec:'Simulateurs',min:4,em:'🏛️'},
+ {n:'Le Rituel',sec:'Pilotage',min:3,em:'📅',home:1,sub:'Bilan mensuel'},
+ {n:'Dashboard complet',sec:'Pilotage',min:3,em:'📐'},
+ {n:'Cockpit Décision',sec:'Pilotage',min:4,em:'🧭'},
+ {n:'Mon Bilan (PDF)',sec:'Rapports',min:1,em:'📄',home:1,sub:'5 pages'}
+];
+var offerLevel=3;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderHomeTools(){
+  var el=document.getElementById('homeTools'); if(!el) return; var h='';
+  TOOLS.filter(function(t){return t.home;}).forEach(function(t){
+    var locked=t.min>offerLevel;
+    var tag= locked ? '<span class="tag lock">🔒 '+OFFER_LABEL[t.min]+'</span>' : (t.min===0?'<span class="tag inc">Inclus</span>':(t.sub?'<small>'+esc(t.sub)+'</small>':''));
+    var oc= locked ? "toast('"+esc(t.n)+" — débloqué avec "+OFFER_LABEL[t.min]+"')" : (t.goto?"go('"+t.goto+"')":"toast('"+esc(t.n)+"')");
+    h+='<button class="tile'+(locked?' locked':'')+'" onclick="'+oc+'"><span class="em">'+t.em+'</span><b>'+esc(t.n.replace(' · 6 outils',''))+'</b>'+tag+'</button>';
+  });
+  el.innerHTML=h;
+  document.getElementById('homeOfr').textContent='Offre '+OFFER_LABEL[offerLevel];
+}
+function renderCatalogue(){
+  var el=document.getElementById('catList'); if(!el) return; var h=''; var inc=0;
+  SECTIONS.forEach(function(sec){
+    var list=TOOLS.filter(function(t){return t.sec===sec;}); if(!list.length) return;
+    h+='<div class="cat-sec">'+sec+'</div>';
+    list.forEach(function(t){
+      var locked=t.min>offerLevel; if(!locked) inc++;
+      var st= locked ? '<span class="st lk">🔒 '+OFFER_LABEL[t.min]+'</span>' : '<span class="st ok">✓ Inclus</span>';
+      h+='<div class="cat-row'+(locked?' locked':'')+'"><span class="em">'+t.em+'</span><span class="tx"><b>'+esc(t.n)+'</b></span>'+st+'</div>';
+    });
+  });
+  el.innerHTML=h;
+  document.getElementById('catHint').textContent=inc+' outils inclus dans ton offre '+OFFER_LABEL[offerLevel]+' sur '+TOOLS.length+'. Bascule l’offre ci-dessus pour voir ce qui change.';
+}
+var LEGEND={
+  accueil:{t:"Accueil — ce qui change",b:[
+    ["Bonjour prénom + badge Fondateur, puis score et action du jour.","Comme la version de base, mais au-dessus de la ligne de flottaison."],
+    ["Outils affichés selon ton offre.","Les tuiles s'adaptent : incluses, ou verrouillées avec le palier requis."],
+    ["« Voir tous mes outils » → le catalogue complet.","Tu accèdes à l'intégralité de ton offre, groupée par section."],
+    ["Facturation et compte dans Réglages.","L'accueil n'est plus un écran d'abonnement."]]},
+  catalogue:{t:"Catalogue — comment ça marche",b:[
+    ["Tous les outils, groupés par section.","Tu vois l'ensemble, pas seulement les raccourcis de l'accueil."],
+    ["L'affichage suit ton offre.","Inclus, ou verrouillés avec le palier qui les ouvre."],
+    ["Tu sais quoi gagner en montant d'offre.","Les outils d'un palier supérieur restent visibles, marqués."]]},
+  studio:{t:"Studio — ce qui change",b:[["Outils groupés par intention.","Sécuriser, Comprendre, Projeter."],["« Reprendre » en haut.","Retour au dernier outil utilisé."],["Chaque outil dit à quoi il sert.","Une ligne de sens sous le nom."]]},
+  academie:{t:"Académie — ce qui change",b:[["Progression d'abord, % et couleurs de pilier.","Où tu en es, reprise en un bouton."],["Parcours groupés par pilier coloré.","La pente est lisible."],["Parcours et Bibliothèque séparés.","Deux intentions distinctes."],["États clairs : en cours, à commencer, bientôt.","Chacun sa barre."]]},
+  diagnostic:{t:"Diagnostic",b:[["Écran existant.","Inchangé dans cette maquette."]]},
+  reglages:{t:"Réglages — nouveau",b:[["Tout le compte au même endroit.","Profil, offre, facturation, aide."]]}
+};
+function renderLegend(id){ var d=LEGEND[id]||LEGEND.accueil, el=document.getElementById('legend'); var h='<h3>'+d.t+'</h3><ul>'; d.b.forEach(function(x,i){ h+='<li><span class="n">'+(i+1)+'</span><p><b>'+x[0]+'</b> '+x[1]+'</p></li>'; }); el.innerHTML=h+'</ul>'; }
+function go(id){
+  ['accueil','catalogue','diagnostic','studio','academie','reglages'].forEach(function(s){ var el=document.getElementById('s-'+s); if(el) el.hidden=(s!==id); });
+  var tabId=(id==='catalogue')?'accueil':id;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.s===tabId); });
+  var sc=document.getElementById('scroll'); if(sc) sc.scrollTop=0;
+  if(id==='catalogue') renderCatalogue();
+  renderLegend(id);
+}
+function acTab(which){ document.getElementById('ac-parcours').hidden=(which!=='parcours'); document.getElementById('ac-biblio').hidden=(which!=='biblio'); document.querySelectorAll('.seg2 button').forEach(function(b){ b.classList.toggle('active', b.dataset.ac===which); }); }
+function acChip(btn){ document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');}); btn.classList.add('active'); }
+var _tt;
+function toast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(function(){ t.classList.remove('show'); },1800); }
+function copyRef(btn){ var url='https://hellofinea.com/?ref=FIN-ALEX7'; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){toast('Lien de parrainage copié ✓');},function(){toast('Lien : '+url);}); } else { toast('Lien : '+url); } }catch(e){ toast('Lien : '+url); } }
+renderHomeTools(); renderLegend('accueil');
+</script>

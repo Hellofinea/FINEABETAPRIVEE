@@ -1,0 +1,459 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Validation FINEA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* Note de validation FINEA — checklist 3 états (validé/problème/corrigé) + tableau de bord live. Palier éditorial : navy/or FINEA, serif pour les titres. */
+  :root{
+    --navy:#0A1F44; --gold:#C9A961; --gold-ink:#8a6d2d;
+    --paper:#FFFFFF; --cream:#FAF7F2; --ink:#16233f; --ink-soft:#5a6376;
+    --line:rgba(10,31,68,.10); --ok:#2e7d55; --ok-bg:rgba(46,125,85,.10);
+    --ko:#b4454b; --ko-bg:rgba(180,69,75,.09); --fix:#2f6aa8; --fix-bg:rgba(47,106,168,.10);
+    --shadow:0 10px 30px rgba(10,31,68,.08);
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --navy:#dfe6f2; --gold:#d8b978; --gold-ink:#d8b978;
+    --paper:#141a26; --cream:#0e131d; --ink:#e8ecf4; --ink-soft:#9aa4b8;
+    --line:rgba(255,255,255,.12); --ok:#6cc79a; --ok-bg:rgba(108,199,154,.12);
+    --ko:#e78a8f; --ko-bg:rgba(231,138,143,.12); --fix:#8ab4e8; --fix-bg:rgba(138,180,232,.14);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --navy:#dfe6f2; --gold:#d8b978; --gold-ink:#d8b978;
+    --paper:#141a26; --cream:#0e131d; --ink:#e8ecf4; --ink-soft:#9aa4b8;
+    --line:rgba(255,255,255,.12); --ok:#6cc79a; --ok-bg:rgba(108,199,154,.12);
+    --ko:#e78a8f; --ko-bg:rgba(231,138,143,.12); --fix:#8ab4e8; --fix-bg:rgba(138,180,232,.14);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+  a{color:var(--gold-ink)}
+  h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0;text-wrap:balance;font-weight:700;line-height:1.1}
+
+  .hero{padding-block:28px 14px}
+  .eyebrow{font:700 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:10px}
+  .hero h1{font-size:clamp(30px,8vw,44px)}
+  .hero p{color:var(--ink-soft);font-size:15px;margin:10px 0 0;max-width:58ch}
+
+  .urlcard{margin-top:18px;background:var(--navy);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .urlcard .lbl{font:700 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+  .urlcard code{display:block;color:#fff;font-size:13px;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.07);padding:10px 12px;border-radius:10px}
+  .urlbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:600 13.5px var(--sans);border-radius:10px;padding:10px 16px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn-gold{background:var(--gold);color:#1a1205}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff}
+  .btn-ghost:hover,.btn-gold:hover{filter:brightness(1.05)}
+  .urlcard small{display:block;color:rgba(255,255,255,.62);font-size:11.5px;margin-top:10px}
+
+  .synctag{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 12.5px var(--sans);padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
+  .synctag .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-soft);flex:0 0 auto}
+  .synctag[data-s="online"]{color:var(--ok);border-color:rgba(46,125,85,.4)} .synctag[data-s="online"] .dot{background:var(--ok);animation:pulse 2s infinite}
+  .synctag[data-s="readonly"]{color:var(--gold-ink);border-color:rgba(201,169,97,.5)} .synctag[data-s="readonly"] .dot{background:var(--gold)}
+  .synctag[data-s="local"]{color:var(--ink-soft)}
+  .synctag[data-s="offline"]{color:var(--ko);border-color:rgba(180,69,75,.45)} .synctag[data-s="offline"] .dot{background:var(--ko)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .tabs{display:flex;gap:6px;margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:5px}
+  .tab{flex:1;font:600 13.5px var(--sans);border:none;background:none;color:var(--ink-soft);border-radius:9px;padding:10px 8px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff}
+  .tab .b{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--ko);color:#fff;font-size:11px;font-weight:700}
+
+  details.notes{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+  details.notes summary{cursor:pointer;font:600 14px var(--sans);color:var(--navy);padding:12px 0;list-style:none}
+  details.notes summary::-webkit-details-marker{display:none}
+  details.notes summary::before{content:"▸ ";color:var(--gold-ink)}
+  details.notes[open] summary::before{content:"▾ "}
+  details.notes ul{margin:0 0 14px;padding-left:18px;color:var(--ink-soft);font-size:13.5px;display:grid;gap:7px}
+  details.notes b{color:var(--ink)}
+
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .meta input{width:100%;font:500 14px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .meta input::placeholder{color:var(--ink-soft)}
+  .prog{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+  .prog-top strong{font-family:var(--serif);font-size:26px;color:var(--navy)}
+  .prog-top .mko{color:var(--ko);font-weight:600} .prog-top .mfix{color:var(--fix);font-weight:600}
+  .bar{height:8px;border-radius:99px;background:var(--line);margin-top:9px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e4cd93);transition:width .3s ease}
+
+  .sec{margin-top:24px}
+  .sec-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .sec-num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;font:700 13px var(--sans);display:grid;place-items:center}
+  .sec-head h2{font-size:22px}
+  .sec-done{margin-left:auto;font:600 11.5px var(--sans);color:var(--ink-soft);white-space:nowrap}
+  .item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:9px;transition:border-color .15s}
+  .item[data-st="ok"]{border-color:rgba(46,125,85,.4);background:var(--ok-bg)}
+  .item[data-st="ko"]{border-color:rgba(180,69,75,.45);background:var(--ko-bg)}
+  .item[data-st="fixed"]{border-color:rgba(47,106,168,.45);background:var(--fix-bg)}
+  .item-do{font-size:14.5px;color:var(--ink);font-weight:500}
+  .item-exp{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  .item-exp b{color:var(--gold-ink);font-weight:700}
+  .acts{display:flex;gap:7px;margin-top:11px}
+  .chip{flex:1;font:600 12.5px var(--sans);border:1px solid var(--line);background:var(--cream);color:var(--ink-soft);border-radius:9px;padding:8px 5px;cursor:pointer;transition:.12s;white-space:nowrap}
+  .chip:hover{border-color:var(--ink-soft)}
+  .item[data-st="ok"] .chip-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .item[data-st="ko"] .chip-ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+  .item[data-st="fixed"] .chip-fix{background:var(--fix);color:#fff;border-color:var(--fix)}
+  .item textarea{width:100%;margin-top:10px;font:500 13px var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:9px 10px;resize:vertical;min-height:52px}
+  .testlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .testlinks a{font:600 12.5px var(--sans);background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:6px 11px;text-decoration:none;color:var(--gold-ink)}
+
+  .report{margin:28px 0 16px;background:var(--navy);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .report h2{color:#fff;font-size:21px}
+  .report p{color:rgba(255,255,255,.72);font-size:13px;margin:7px 0 0}
+  .report .btn-gold{margin-top:14px;width:100%;justify-content:center;padding:13px}
+  .report textarea{width:100%;margin-top:12px;min-height:110px;font:500 12.5px ui-monospace,Menlo,monospace;color:#eef1f7;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px;resize:vertical}
+
+  /* Tableau de bord */
+  .dash-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 12px;text-align:center}
+  .tile .n{font-family:var(--serif);font-size:30px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+  .tile .n.ko{color:var(--ko)} .tile .n.ok{color:var(--ok)} .tile .n.fix{color:var(--fix)}
+  .tile .l{font-size:11px;color:var(--ink-soft);margin-top:6px}
+  .dash-sub{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+  .dash-sub .c{font-weight:700;color:var(--ink-soft)}
+  .trow{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:9px}
+  .trow-top{display:flex;align-items:baseline;gap:8px}
+  .trow-name{font-weight:700;color:var(--ink);font-size:14.5px}
+  .trow-you{font:700 10px var(--sans);color:#1a1205;background:var(--gold);border-radius:6px;padding:2px 6px;letter-spacing:.04em}
+  .trow-dev{color:var(--ink-soft);font-size:12px}
+  .trow-when{margin-left:auto;color:var(--ink-soft);font-size:11.5px;white-space:nowrap}
+  .trow-bar{height:7px;border-radius:99px;background:var(--line);margin-top:9px;overflow:hidden;display:flex}
+  .trow-bar > i{height:100%} .trow-bar > .bok{background:var(--ok)} .trow-bar > .bfix{background:var(--fix)}
+  .trow-meta{display:flex;gap:12px;margin-top:7px;font-size:12px;color:var(--ink-soft);flex-wrap:wrap}
+  .trow-meta .kob{color:var(--ko);font-weight:700} .trow-meta .fxb{color:var(--fix);font-weight:700}
+  .prob{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--ko);border-radius:11px;padding:12px 14px;margin-bottom:8px}
+  .prob.fixed{border-left-color:var(--fix)}
+  .prob-z{font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ko);margin-bottom:3px;display:flex;align-items:center;gap:8px}
+  .prob.fixed .prob-z{color:var(--fix)}
+  .prob-badge{font:700 9.5px var(--sans);letter-spacing:.04em;color:#fff;background:var(--fix);border-radius:5px;padding:2px 6px}
+  .prob-i{font-size:13.5px;color:var(--ink);font-weight:500}
+  .prob.fixed .prob-i{text-decoration:line-through;text-decoration-color:var(--fix);text-decoration-thickness:1px}
+  .prob-n{font-size:13px;color:var(--ink-soft);margin-top:4px;white-space:pre-wrap}
+  .prob-by{font-size:11.5px;color:var(--ink-soft);margin-top:6px}
+  .empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:26px 20px;text-align:center;color:var(--ink-soft);font-size:14px}
+  .empty b{display:block;font-family:var(--serif);font-size:20px;color:var(--navy);margin-bottom:6px}
+
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;font:600 13px var(--sans);padding:11px 18px;border-radius:99px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .foot{color:var(--ink-soft);font-size:12px;text-align:center;padding:10px 0 34px}
+  .foot button{background:none;border:none;color:var(--ko);font:600 12px var(--sans);cursor:pointer;text-decoration:underline}
+  @media (max-width:480px){ .meta{grid-template-columns:1fr} .hero h1{font-size:30px} .dash-tiles{grid-template-columns:repeat(2,1fr);gap:8px} .acts{flex-wrap:wrap} .chip{flex:1 0 30%} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">FINEA · Grande validation avant lancement</div>
+    <h1>Note de validation</h1>
+    <p>Le protocole à suivre pour tester l'app en conditions réelles. Pour chaque point : <b>Validé</b>, <b>Problème</b> (décris-le), ou <b>Corrigé</b>. Tes retours partent directement à l'équipe FINEA. Teste sur <b>téléphone</b> ET <b>ordinateur</b>.</p>
+
+    <div class="urlcard">
+      <div class="lbl">L'app à tester</div>
+      <code id="url">https://deploy-preview-1--fineabetaprivee.netlify.app</code>
+      <div class="urlbtns">
+        <a class="btn btn-gold" href="https://deploy-preview-1--fineabetaprivee.netlify.app" target="_blank" rel="noopener">Ouvrir l'app ↗</a>
+        <button class="btn btn-ghost" id="copyUrl" type="button">Copier le lien</button>
+      </div>
+      <small>Elle s'ouvre directement (plus d'écran teaser). Le public, lui, continue de voir le teaser sur hellofinea.com.</small>
+    </div>
+
+    <span class="synctag" id="synctag" data-s="local"><span class="dot"></span><span id="synctxt">Connexion…</span></span>
+
+  </header>
+
+  <!-- ONGLET CHECKLIST -->
+  <main id="view-check">
+    <div class="meta">
+      <input id="tester" type="text" placeholder="Ton prénom" autocomplete="off">
+      <input id="device" type="text" placeholder="Ton appareil (ex. iPhone 14, Chrome)" autocomplete="off">
+    </div>
+    <div class="prog">
+      <div class="prog-top"><span><strong id="pctN">0</strong> / <span id="totN">0</span> validés</span><span id="koN"></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <details class="notes">
+      <summary>À lire avant de commencer</summary>
+      <ul>
+        <li><b>Mets ton prénom + ton appareil</b> en haut : ils accompagnent chacun de tes retours vers l'équipe FINEA.</li>
+        <li><b>Les 3 états :</b> <b>✓ Validé</b> (ça marche) · <b>⚠ Problème</b> (décris le souci) · <b>✓ Corrigé</b> (le souci a été réglé, vérifié).</li>
+        <li><b>Bêta / paiement :</b> sur la branche de test, le paiement est en <b>mode TEST</b> — carte Stripe <b>4242 4242 4242 4242</b>, date future, CVC au hasard. Ne saisis jamais de vraie carte.</li>
+        <li><b>Contenu 2027 :</b> les fiches d'avril à décembre et les Notes nº 2 et suivantes sont <b>programmées</b> et n'apparaîtront qu'à leur date. Normal.</li>
+        <li><b>Un bandeau « DEV · NIVEAU » (L0–L4)</b> peut apparaître en bas : outil interne, ignore-le.</li>
+      </ul>
+    </details>
+
+    <div id="sections"></div>
+
+    <section class="report">
+      <h2>Exporter ma remontée (secours)</h2>
+      <p>Tes retours partent déjà automatiquement à l'équipe. Ce bouton reste utile pour coller un récap dans le groupe.</p>
+      <button class="btn btn-gold" id="copyReport" type="button">Copier ma remontée</button>
+      <textarea id="reportTxt" readonly aria-label="Résumé de la remontée"></textarea>
+    </section>
+
+    <div class="foot">
+      Réinitialiser efface tes réponses sur cet appareil.<br>
+      <button id="reset" type="button">Tout réinitialiser</button>
+    </div>
+  </main>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SECTIONS = [
+  { t:"Accès & accueil", items:[
+    {d:"Ouvre le lien de l'app (recharge 2× : Cmd/Ctrl+Shift+R).", e:"L'app s'ouvre directement — PAS l'écran teaser « Le Point ». Rien d'anormal dans la page."},
+    {d:"Regarde la page d'accueil sur mobile ET desktop.", e:"Titre « Comprends ton argent », textes nets, rien de cassé ni qui déborde."},
+    {d:"Gère la bannière cookies (« Continuer sans accepter »).", e:"La bannière se ferme, le choix est respecté."},
+    {d:"Repère la navigation 6 destinations + les boutons Diagnostic et Connexion.", e:"Nav visible, boutons cliquables."},
+  ]},
+  { t:"Diagnostic — le Score (90 s)", items:[
+    {d:"Lance le diagnostic depuis l'accueil.", e:"Il démarre sans blocage."},
+    {d:"Lis chaque question.", e:"Claires, compréhensibles par tous, sans jargon."},
+    {d:"Réponds aux 15 questions.", e:"La bonne réponse n'est PAS toujours la 2e (quiz randomisé) ; on avance sans bug."},
+    {d:"Laisse ton email puis arrive aux résultats.", e:"Un Score, 5 axes en atomes (plus d'emojis), symboles ◐▲◆✦ en or, prix en serif."},
+    {d:"Regarde le « pilote » proposé.", e:"Un archétype s'affiche — SANS étiquette de maturité à la révélation."},
+  ]},
+  { t:"Funnel → paywall → compte", items:[
+    {d:"Depuis les résultats, clique une offre.", e:"Le paywall s'ouvre : titre Cormorant, ▲ en or, prix en serif."},
+    {d:"Clique « Créer mon compte gratuit ».", e:"L'inscription s'enchaîne sans blocage."},
+  ]},
+  { t:"Compte & connexion", items:[
+    {d:"Crée un compte gratuit (email + mot de passe).", e:"Tu accèdes à ton espace ; une alerte apparaît si le mot de passe est trop commun."},
+    {d:"Déconnecte-toi puis reconnecte-toi.", e:"Tu retrouves ton espace et ta progression."},
+    {d:"Teste « Mot de passe oublié ».", e:"L'email arrive, le lien revient sur l'app (pas sur le teaser, pas de boucle), le reset aboutit."},
+    {d:"Si dispo : connexion avec Google.", e:"La connexion aboutit et revient sur l'app, sans collision avec le reset."},
+  ]},
+  { t:"Navigation & onglets", items:[
+    {d:"Parcours les 5 onglets : Accueil · Score · Studio · Pilotage · Académie.", e:"On passe de l'un à l'autre sans écran blanc."},
+    {d:"Ouvre puis ferme 3 outils, teste le bouton retour.", e:"Tout s'ouvre au premier plan et se ferme proprement."},
+    {d:"Vérifie les Réglages via l'avatar.", e:"Accessibles."},
+    {d:"Surveille les pop-ups « Tu hésites ? ».", e:"Aucun ne se superpose au contenu."},
+  ]},
+  { t:"Pilotage (tableau de bord)", items:[
+    {d:"Ouvre ton pilotage après connexion.", e:"Hero fusionné, Score, voyage (paliers) s'affichent ; pas de doublon."},
+    {d:"Navigue entre les grandes sections.", e:"Transitions propres, sans écran blanc."},
+  ]},
+  { t:"Studio & outils", items:[
+    {d:"Ouvre plusieurs outils (Budget mensuel, Salaire Réel, un simulateur).", e:"Ils s'ouvrent au premier plan et calculent juste (décimales respectées)."},
+    {d:"Regarde l'alignement des champs dans chaque outil.", e:"Champs bien alignés, lisibles ; sur mobile les sélecteurs sont en 2 colonnes."},
+    {d:"Regarde les badges d'offre sur les outils.", e:"« Inclus » (gris) ou « 🔒 Maîtrise/Architecte » (or) — cohérents avec le catalogue."},
+    {d:"Si un paywall Studio apparaît, regarde-le.", e:"Mise en page propre (Cormorant/DM Sans, ▲ or, prix serif)."},
+  ]},
+  { t:"Budget mensuel & import CSV", items:[
+    {d:"Ouvre Budget mensuel et importe un relevé CSV (banque ou néo-banque).", e:"La colonne « Réel » se remplit ; l'écran « Vérifier le classement » apparaît."},
+    {d:"Regarde le graphique de tendance 12 mois.", e:"Il s'affiche correctement, sans bug visuel."},
+  ]},
+  { t:"Académie — Parcours & Bibliothèque", items:[
+    {d:"Académie → Parcours : ouvre un pilier (Clarifier, Structurer) et une leçon.", e:"Un seul pilier à la fois ; la leçon et son quiz fonctionnent."},
+    {d:"Complète une leçon.", e:"La complétion est mémorisée (toujours là en revenant)."},
+    {d:"Bibliothèque : filtres (axes / type) et recherche.", e:"Les fiches s'affichent et se filtrent."},
+    {d:"Ouvre une fiche.", e:"Lecture propre, avec le bloc « ✓ Le geste »."},
+  ]},
+  { t:"La Note de l'Architecte", items:[
+    {d:"Académie → onglet « La Note ».", e:"La Note nº 1 « Optimiser n'est pas décider » est lisible."},
+    {d:"Regarde le bandeau « Prochaine Note ».", e:"Il annonce la nº 2 au 1er février 2027 ; la série à venir est listée."},
+    {d:"Clique « Partager le lien ⟳ ».", e:"Le bouton affiche « Lien copié ✓ »."},
+    {d:"En navigation privée, ouvre le lien PUBLIC de la Note nº 1.", e:"Lisible SANS compte ; 2 bandeaux « Crée ton compte gratuit » (haut + bas).", links:[
+      {label:"Note nº 1 (publique)", href:"https://deploy-preview-1--fineabetaprivee.netlify.app/#note/optimiser-nest-pas-decider"},
+    ]},
+    {d:"Ouvre le lien d'une Note FUTURE.", e:"Écran « paraît le 1er février 2027 » — le texte n'est PAS visible (aucune fuite).", links:[
+      {label:"Note future (verrouillée)", href:"https://deploy-preview-1--fineabetaprivee.netlify.app/#note/changer-de-tranche"},
+    ]},
+  ]},
+  { t:"Offres & tarifs", items:[
+    {d:"Ouvre la page Tarifs.", e:"Les 4 paliers (Déclic, Fondation, Maîtrise, Architecte) s'affichent."},
+    {d:"Bascule mensuel / annuel ET Solo / Duo / Foyer (surtout sur mobile).", e:"Les sélecteurs fonctionnent, les prix changent."},
+    {d:"Repère La Note dans le tableau.", e:"2 lignes : éditorial public pour tous / 48 h d'avance + archive pour le Cercle."},
+  ]},
+  { t:"Paiement (mode TEST — jamais de vraie carte)", items:[
+    {d:"Lance le checkout sur chaque offre : Déclic, Fondation, Maîtrise (Solo/Duo/Foyer, mensuel ET annuel).", e:"L'écran « Confirmer ta souscription » puis le tunnel Stripe TEST s'ouvrent."},
+    {d:"Paie avec la carte test 4242 4242 4242 4242 (date future, CVC au hasard).", e:"Le paiement test aboutit, le bon niveau se débloque, sans rien débiter de réel."},
+    {d:"Teste le code promo MA2LINE10 sur un essai.", e:"La réduction s'applique au total."},
+  ]},
+  { t:"Rapports PDF", items:[
+    {d:"« Mon Bilan » → génère le PDF (fais d'abord un diagnostic).", e:"PDF 3 pages (niveau 1) ou 5 pages (niveau 2+), sans icône cassée."},
+    {d:"Ouvre le PDF et relis-le.", e:"Tutoiement partout (« Ton Score », « Tes 5 axes »), pastilles de couleur (plus d'emojis d'axes), chiffres serif, pied de page légal."},
+    {d:"Refais-le depuis un VRAI téléphone.", e:"Le PDF sort propre et lisible sur mobile."},
+  ]},
+  { t:"Cross-device & sauvegarde", items:[
+    {d:"Sur mobile : fais un diagnostic + complète une leçon + pose un geste.", e:"Tout est pris en compte."},
+    {d:"Reconnecte-toi sur desktop (même compte).", e:"Score, historique, leçon et geste sont là (sync)."},
+    {d:"Prends Maîtrise Duo sur mobile, invite un 2e membre, reconnecte-toi sur desktop.", e:"L'accès ET le Duo sont présents sur les 2 appareils."},
+  ]},
+  { t:"Parrainage", items:[
+    {d:"Copie ton lien de parrainage, ouvre-le en navigation privée et inscris-toi.", e:"Le parrain est crédité."},
+  ]},
+  { t:"Emails & résiliation", items:[
+    {d:"Crée un compte puis attends l'email J1 (onboarding).", e:"L'email arrive dans ta boîte."},
+    {d:"Après un paiement test, vérifie l'email transactionnel.", e:"Reçu, propre."},
+    {d:"Depuis les réglages / le compte, lance « Résilier mon abonnement ».", e:"Le parcours complet s'ouvre et aboutit (en mode test)."},
+  ]},
+  { t:"Mobile & installation (PWA)", items:[
+    {d:"Refais le parcours clé sur un VRAI téléphone (iPhone Safari + Android Chrome).", e:"Rien ne déborde, boutons ≥ 44 px, aucun zoom involontaire au focus."},
+    {d:"« Ajouter à l'écran d'accueil » puis lance depuis l'icône.", e:"L'app s'installe et s'ouvre comme une appli."},
+    {d:"Coupe le réseau (mode avion) et rouvre l'app, puis rallume.", e:"Elle charge hors-ligne (pas d'écran blanc) et rebascule en ligne."},
+  ]},
+  { t:"Regard transversal", items:[
+    {d:"Relis au fil de l'eau.", e:"Aucun texte qui ressemble à un conseil d'investissement (« achète X », « tu feras X % »)."},
+    {d:"Surveille les anomalies.", e:"Pas d'écran blanc, pas de bouton mort, pas d'erreur visible."},
+    {d:"Juge la cohérence visuelle.", e:"Navy & or, serif pour les chiffres, tout se tient."},
+  ]},
+];
+const ITEM_INFO={}; let TOTAL=0;
+SECTIONS.forEach((s,si)=>s.items.forEach((it,ii)=>{ITEM_INFO['s'+si+'_'+ii]={zone:s.t,item:it.d};TOTAL++;}));
+
+const KEY='finea_valid_v2';
+let state={tester:'',device:'',items:{}};
+try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function pruneOrphans(){var ch=false;for(var k in state.items){if(!ITEM_INFO[k]){delete state.items[k];ch=true;}}return ch;}
+if(pruneOrphans())save();
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
+function counts(items){let ok=0,ko=0,fixed=0;for(const k in items){const s=items[k].status;if(s==='ok')ok++;else if(s==='ko')ko++;else if(s==='fixed')fixed++;}return{ok,ko,fixed};}
+
+/* ---------- Checklist ---------- */
+function build(){
+  const root=document.getElementById('sections');root.innerHTML='';
+  SECTIONS.forEach((sec,si)=>{
+    const el=document.createElement('section');el.className='sec';
+    el.innerHTML=`<div class="sec-head"><span class="sec-num">${si+1}</span><h2>${esc(sec.t)}</h2><span class="sec-done" id="done-${si}"></span></div>`;
+    sec.items.forEach((it,ii)=>{
+      const id='s'+si+'_'+ii;
+      const st=(state.items[id]&&state.items[id].status)||'todo';
+      const note=(state.items[id]&&state.items[id].note)||'';
+      const showNote=(st==='ko'||st==='fixed');
+      const links=(it.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+      const d=document.createElement('div');d.className='item';d.dataset.st=st;d.dataset.id=id;
+      d.innerHTML=`
+        <div class="item-do">${esc(it.d)}</div>
+        <div class="item-exp"><b>Attendu —</b> ${esc(it.e)}</div>
+        ${links?`<div class="testlinks">${links}</div>`:''}
+        <div class="acts">
+          <button class="chip chip-ok" type="button" data-a="ok">✓ Validé</button>
+          <button class="chip chip-ko" type="button" data-a="ko">⚠ Problème</button>
+          <button class="chip chip-fix" type="button" data-a="fixed">✓ Corrigé</button>
+        </div>
+        <textarea placeholder="Décris le problème (quel écran, ce qui se passe, ce qui était attendu)…" ${showNote?'':'hidden'}>${esc(note)}</textarea>`;
+      el.appendChild(d);
+    });
+    root.appendChild(el);
+  });
+  root.onclick=onClick;root.oninput=onInput;root.onfocusout=onBlur;
+  refresh();
+}
+function onClick(e){
+  const b=e.target.closest('.chip');if(!b)return;
+  const item=b.closest('.item');const id=item.dataset.id;const a=b.dataset.a;
+  const cur=(state.items[id]&&state.items[id].status)||'todo';
+  const next=cur===a?'todo':a;
+  state.items[id]=state.items[id]||{note:''};state.items[id].status=next;
+  item.dataset.st=next;
+  const ta=item.querySelector('textarea');ta.hidden=!(next==='ko'||next==='fixed');if(next==='ko')ta.focus();
+  sendItem(id,next);   /* tous les verdicts remontent (Validé compris) ; « todo » = décoché → ligne retirée */
+  commit();
+}
+function onInput(e){
+  if(e.target.tagName!=='TEXTAREA')return;
+  const id=e.target.closest('.item').dataset.id;
+  state.items[id]=state.items[id]||{status:'ko'};state.items[id].note=e.target.value;commit();
+}
+function onBlur(e){
+  if(e.target.tagName!=='TEXTAREA')return;
+  const item=e.target.closest('.item');if(!item)return;
+  const id=item.dataset.id;const st=(state.items[id]||{}).status;
+  if(st==='ko'||st==='fixed') sendItem(id,st);
+}
+function refresh(){
+  const {ok,ko,fixed}=counts(state.items);
+  const p=document.getElementById('pctN');
+  if(p){p.textContent=ok;document.getElementById('totN').textContent=TOTAL;
+    document.getElementById('barFill').style.width=(TOTAL?Math.round(ok/TOTAL*100):0)+'%';
+    const parts=[];
+    if(ko)parts.push('<span class="mko">⚠ '+ko+' à corriger</span>');
+    if(fixed)parts.push('<span class="mfix">✓ '+fixed+' corrigé'+(fixed>1?'s':'')+'</span>');
+    document.getElementById('koN').innerHTML=parts.join(' · ');}
+  SECTIONS.forEach((sec,si)=>{let o=0;sec.items.forEach((_,ii)=>{if((state.items['s'+si+'_'+ii]||{}).status==='ok')o++;});
+    const el=document.getElementById('done-'+si);if(el)el.textContent=o+'/'+sec.items.length;});
+  buildReport();
+}
+function buildReport(){
+  const d=new Date();const date=d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const {ok,ko,fixed}=counts(state.items);const probs=[],fixes=[];
+  SECTIONS.forEach((sec,si)=>sec.items.forEach((it,ii)=>{const st=state.items['s'+si+'_'+ii]||{};
+    if(st.status==='ko')probs.push('• ['+sec.t+'] '+it.d+'\n   → '+((st.note||'').trim()||'(sans détail)'));
+    else if(st.status==='fixed')fixes.push('• ['+sec.t+'] '+it.d+((st.note||'').trim()?('\n   → '+(st.note||'').trim()):''));}));
+  const L=['— VALIDATION FINEA —','Testeur : '+(state.tester||'?')+(state.device?(' · '+state.device):''),'Le '+date,
+    'Validés : '+ok+'/'+TOTAL+'  ·  À corriger : '+ko+'  ·  Corrigés : '+fixed,''];
+  if(probs.length){L.push('À CORRIGER :');L.push.apply(L,probs);L.push('');}
+  if(fixes.length){L.push('CORRIGÉS :');L.push.apply(L,fixes);}
+  if(!probs.length&&!fixes.length)L.push('Aucun problème signalé pour l\'instant. ✦');
+  const t=document.getElementById('reportTxt');if(t)t.value=L.join('\n');
+}
+
+/* ---------- Identité testeur + envoi des retours vers FINEA (Supabase) ----------
+   Chaque verdict (Validé / Problème / Corrigé / décoché) part dans submit-feedback
+   (clé anon = JWT valide). Le serveur tient UNE ligne par testeur et par point.
+   La lecture est réservée au fondateur (get-feedback) : un testeur ne voit JAMAIS
+   les retours des autres. Plus de tableau de bord public, plus de login Claude. */
+const SB_URL = 'https://mkmuhsormotlovpwiqzj.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rbXVoc29ybW90bG92cHdpcXpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MzUwMjIsImV4cCI6MjA5NDUxMTAyMn0.pOqE6KsDg-KGLZZY8KnO38crRrA2K8meGB7wFDNqJGA';
+function testerId(){ let v=null; try{v=localStorage.getItem('finea_valid_tid');}catch(e){} if(!v){ v=(window.crypto&&crypto.randomUUID)?('t_'+crypto.randomUUID().slice(0,12)):('t_'+Date.now().toString(36)); try{localStorage.setItem('finea_valid_tid',v);}catch(e){} } return v; }
+function setSync(s,txt){const el=document.getElementById('synctag');if(!el)return;el.dataset.s=s;const t=document.getElementById('synctxt');if(t)t.textContent=txt;}
+function commit(){ save(); refresh(); }
+function sendItem(id, verdict){
+  try{
+    const m=String(id).match(/^s(\d+)_(\d+)$/); if(!m) return;
+    const sec=SECTIONS[+m[1]]; const it=sec&&sec.items[+m[2]]; if(!sec||!it) return;
+    const note=((state.items[id]||{}).note||'').trim();
+    const payload={ source:'checklist', type:'validation', verdict:verdict, item_id:id,
+      ecran:sec.t, message:it.d+(note?(' — '+note):''),
+      testerPrenom:(state.tester||'').slice(0,60), testerDevice:(state.device||'').slice(0,60),
+      testerId:testerId(), environment:'test' };
+    setSync('online','Envoi…');
+    fetch(SB_URL+'/functions/v1/submit-feedback',{ method:'POST', keepalive:true,
+      headers:{ 'Content-Type':'application/json','Authorization':'Bearer '+SB_ANON,'apikey':SB_ANON },
+      body:JSON.stringify(payload) })
+      .then(function(r){ setSync(r.ok?'online':'offline', r.ok?'Envoyé à l\'équipe FINEA':'Envoi refusé ('+r.status+') — ta remontée reste copiable'); })
+      .catch(function(){ setSync('offline','Hors ligne — ta remontée reste copiable'); });
+  }catch(e){}
+}
+
+/* ---------- Divers ---------- */
+const tI=document.getElementById('tester'),dI=document.getElementById('device');
+if(tI){tI.value=state.tester;tI.addEventListener('input',()=>{state.tester=tI.value;commit();});}
+if(dI){dI.value=state.device;dI.addEventListener('input',()=>{state.device=dI.value;commit();});}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg);}catch(e){const ta=document.getElementById('reportTxt');ta.hidden=false;ta.focus();ta.select();toast('Sélectionné — fais Copier');}}
+document.getElementById('copyUrl').onclick=()=>copy(document.getElementById('url').textContent,'Lien copié');
+document.getElementById('copyReport').onclick=()=>copy(document.getElementById('reportTxt').value,'Remontée copiée — colle-la dans le groupe');
+document.getElementById('reset').onclick=function(){const t=document.getElementById('toast');
+  if(t.dataset.arm==='1'){t.dataset.arm='0';
+    Object.keys(state.items).forEach(function(id){ if(state.items[id]&&state.items[id].status&&state.items[id].status!=='todo') sendItem(id,'todo'); });
+    state={tester:state.tester,device:state.device,items:{}};save();build();toast('Réinitialisé');}
+  else{t.dataset.arm='1';toast('Reclique « Tout réinitialiser » pour confirmer');setTimeout(()=>{t.dataset.arm='0';},3000);}};
+
+build();
+setSync('online','Tes retours partent directement à l\'équipe FINEA');
+/* Rattrapage (12/12/2026) : avant cette version, « Validé » restait sur l'appareil. On renvoie
+   UNE fois tout ce qui est déjà coché ici, pour que l'équipe voie l'avancement réel. */
+(function(){
+  let done=null; try{done=localStorage.getItem('finea_valid_sync_v2');}catch(e){}
+  if(done) return;
+  const ids=Object.keys(state.items).filter(function(id){ const st=state.items[id]&&state.items[id].status; return st&&st!=='todo'; });
+  ids.forEach(function(id,i){ setTimeout(function(){ sendItem(id,state.items[id].status); }, i*120); });
+  try{localStorage.setItem('finea_valid_sync_v2','1');}catch(e){}
+})();
+</script>
+
+</body></html>
