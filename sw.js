@@ -1,7 +1,7 @@
 /* FINEA — service worker (PWA : lancement hors-ligne + mise à jour contrôlée).
    ⚠️ Bump CACHE_VERSION à CHAQUE déploiement de FINEA.html, sinon les utilisateurs
    restent sur l'ancienne version en cache. Le changement de ce fichier déclenche la MAJ. */
-const CACHE_VERSION = 'finea-v49-2026-12-11-apple-icones';
+const CACHE_VERSION = 'finea-VF1.0-2026-12-15';
 const CACHE = CACHE_VERSION;
 const CORE = [
   '/',

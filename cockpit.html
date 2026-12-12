@@ -131,6 +131,13 @@
   .cnt{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
   .cnt.ok{background:var(--green-soft);color:var(--green)} .cnt.ko{background:var(--red-soft);color:var(--red)}
   .cnt.fixed{background:var(--blue-soft);color:var(--blue)} .cnt.todo{background:var(--line-soft);color:var(--ink-soft)}
+  /* Lot D : vigie des erreurs JavaScript (log-client-error) */
+  .err-row{padding:9px 0;border-top:1px solid var(--line-soft);font-size:13px}
+  .err-row:first-of-type{border-top:none}
+  .err-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .err-msg{font-weight:600;word-break:break-word;flex:1;min-width:200px}
+  .err-meta{font-size:12px;color:var(--ink-faint)}
+  .err-row details{margin-top:4px} .err-row pre{white-space:pre-wrap;font-size:11px;background:var(--line-soft);padding:8px;border-radius:8px;margin:6px 0 0;max-height:220px;overflow:auto}
   .track{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--line-soft);margin-top:8px}
   .track span{display:block;height:100%}
   .track .ok{background:var(--green)} .track .fixed{background:var(--blue)} .track .ko{background:var(--red)}
@@ -194,6 +201,7 @@
       <button class="btn btn-ghost" id="logout" type="button">Quitter</button>
     </div>
 
+    <div id="errs" class="prog hidden"></div>
     <div id="prog" class="prog hidden"></div>
     <div id="list"></div>
   </section>
@@ -415,7 +423,33 @@ async function del(r,el){
 function handleAuthErr(e){ if(e&&e.code===401){ clearSess(); showLogin(); } }
 
 /* ---------- Chargement ---------- */
+/* Lot D : erreurs JS remontées par l'app (14 derniers jours, agrégées par jour). */
+async function loadErrors(retry=true){
+  const box=document.getElementById('errs');
+  try{
+    const r=await fetch(SB_URL+'/functions/v1/log-client-error',{
+      method:'POST',headers:{'Content-Type':'application/json','apikey':SB_ANON,'Authorization':'Bearer '+session.access_token},
+      body:JSON.stringify({action:'list'})});
+    if(r.status===401 && retry){ if(await refreshToken()) return loadErrors(false); }
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(d.error||r.status);
+    const byFp={};
+    (d.rows||[]).forEach(x=>{ const g=byFp[x.fingerprint]||(byFp[x.fingerprint]={...x,total:0,days:0});
+      g.total+=x.count; g.days++; if(x.last_seen>g.last_seen){ g.last_seen=x.last_seen; g.release=x.release; } });
+    const list=Object.values(byFp).sort((a,b)=>a.last_seen<b.last_seen?1:-1);
+    const total=list.reduce((n,x)=>n+x.total,0);
+    box.innerHTML='<div class="prog-h"><span class="name">Erreurs de l\u2019app</span><span class="c">'+
+      (list.length?pl(list.length,'erreur')+' distincte'+(list.length>1?'s':'')+' · '+pl(total,'occurrence')+' · 14 jours':'Aucune erreur sur 14 jours')+'</span></div>'+
+      list.slice(0,30).map(x=>'<div class="err-row"><div class="err-top"><span class="err-msg">'+esc(x.message)+'</span>'+
+        '<span class="cnt ko">×'+x.total+'</span></div>'+
+        '<div class="err-meta">'+esc(x.source||'—')+' · '+esc(x.path||'/')+' · '+esc(x.host||'?')+' · '+esc(x.release||'')+' · vu '+timeAgo(x.last_seen)+'</div>'+
+        (x.stack?'<details><summary class="err-meta">Pile d\u2019appels</summary><pre>'+esc(x.stack)+'</pre></details>':'')+'</div>').join('');
+    box.classList.remove('hidden');
+  }catch(e){ box.innerHTML='<div class="prog-h"><span class="name">Erreurs de l\u2019app</span><span class="c">indisponible ('+esc(e.message||e)+')</span></div>'; box.classList.remove('hidden'); }
+}
+
 async function loadRows(){
+  loadErrors();
   const d=await call({action:'list'});
   rows=d.rows||[];
   // statut par défaut si NULL

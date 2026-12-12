@@ -1,0 +1,5 @@
+Cormorant Garamond (Christian Thalmann) et DM Sans (Colophon / Google) — SIL Open Font License 1.1.
+https://openfontlicense.org — fichiers issus de Google Fonts, sous-ensembles latin et latin-ext.
+
+Modification (15/12/2026) : cormorant-garamond-latin-v2.woff2 — accents circonflexes (â ê î ô û) recentrés et élargis,
+accents graves (à è ì ò ù) redessinés en miroir de l’aigu ; reste du fichier inchangé. Même licence (OFL 1.1).
