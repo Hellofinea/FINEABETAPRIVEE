@@ -9,7 +9,7 @@
    à l'Edge Function log-client-error → table client_errors → cockpit, onglet « Erreurs »,
    + alerte e-mail à la 1re apparition. Coupé en local (test : ?errlog=1).
    ⚠️ Bumper FINEA_RELEASE avec CACHE_VERSION (sw.js) à chaque lot. */
-window.FINEA_RELEASE = 'finea-VF1.0-2026-12-15';
+window.FINEA_RELEASE = 'finea-VF1.0-diagV2-2026-12-15';
 (function () {
   try {
     var h = (location.hostname || '').toLowerCase();
@@ -90,20 +90,20 @@ window.FINEA_RELEASE = 'finea-VF1.0-2026-12-15';
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/finea-icon-96.png">
 <link rel="canonical" href="https://hellofinea.com/">
 <!-- Aperçus de liens (audit 12/12, B3) : WhatsApp, iMessage, Instagram, LinkedIn, X -->
-<meta name="description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 2 minutes et pilote tes décisions. Sans produit à te vendre.">
+<meta name="description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 3 minutes et pilote tes décisions. Sans produit à te vendre.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FINEA">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://hellofinea.com/">
 <meta property="og:title" content="FINEA · Comprends ton argent.">
-<meta property="og:description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 2 minutes et pilote tes décisions. Sans produit à te vendre.">
+<meta property="og:description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 3 minutes et pilote tes décisions. Sans produit à te vendre.">
 <meta property="og:image" content="https://hellofinea.com/icons/og-finea-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FINEA, l'application de ta souveraineté financière : Comprends ton argent. Prends tes décisions. Bâtis ton patrimoine.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FINEA · Comprends ton argent.">
-<meta name="twitter:description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 2 minutes et pilote tes décisions. Sans produit à te vendre.">
+<meta name="twitter:description" content="L'application de ta souveraineté financière : comprends ton argent, mesure ton Score FINEA en 3 minutes et pilote tes décisions. Sans produit à te vendre.">
 <meta name="twitter:image" content="https://hellofinea.com/icons/og-finea-1200x630.png">
 <script type="application/ld+json">
 {
@@ -16770,7 +16770,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <a href="#difference">Différence</a>
       <a href="#compare">Comparatif</a>
       <a href="#faq">FAQ</a>
-      <a href="#" class="btn-nav-score diag-trigger"><svg class="ficon ficon--sm"><use href="#ficon-lightning"/></svg> Diagnostic<span class="nav-score-extra"> gratuit (2 min)</span></a>
+      <a href="#" class="btn-nav-score diag-trigger"><svg class="ficon ficon--sm"><use href="#ficon-lightning"/></svg> Diagnostic<span class="nav-score-extra"> gratuit (3 min)</span></a>
       <a href="#" class="btn-connexion" id="btnConnexion">Connexion</a>
       <!-- Pill utilisateur connecté (caché par défaut) -->
       <div class="nav-user" id="navUser">
@@ -16822,7 +16822,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         </div>
       </div>
       <div class="score-info">
-        <h3>Connais ton score patrimonial en 2 minutes</h3>
+        <h3>Connais ton Score FINEA en 3 minutes</h3>
         <p>5 axes analysés : Liquidité · Structure · Dette · Croissance · Protection. Gratuit, sans inscription préalable.</p>
         <a href="#" class="diag-trigger btn-primary">Faire mon diagnostic →</a>
         <a href="#voyage" class="hero-cta-secondary-link">↓ Découvrir la méthode</a>
@@ -17328,7 +17328,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     <!-- PASS 1 — Aside diagnostic (remplace les sub-CTAs par card) -->
     <div class="pricing-aside-diag">
       <p>Pas sûr·e du palier qui te correspond ?</p>
-      <button type="button" class="pricing-aside-diag-cta" onclick="if(typeof openDiag==='function') openDiag();">Fais le diagnostic FINEA · 2 minutes</button>
+      <button type="button" class="pricing-aside-diag-cta" onclick="if(typeof openDiag==='function') openDiag();">Fais le diagnostic FINEA · 3 minutes</button>
     </div>
 
     <!-- PASS 1 — Toggle "voir le comparatif détaillé" -->
@@ -17602,7 +17602,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 <section class="final-cta" id="cta">
   <div class="section-inner">
     <h2>Ton voyage FINEA<br>commence par <em>un score</em>.</h2>
-    <p>2 minutes. Gratuit. Sans inscription préalable. Tu sauras exactement où tu en es, et par quoi commencer.</p>
+    <p>3 minutes. Gratuit. Sans inscription préalable. Tu sauras exactement où tu en es, et par quoi commencer.</p>
     <a href="#" class="btn-primary diag-trigger" style="background:var(--gold);color:var(--navy);">Calculer mon Score FINEA →</a>
   </div>
 </section>
@@ -20520,37 +20520,42 @@ window.addEventListener('visibilitychange', () => {
 /* ═══════════════════════════════════════════════
    DONNÉES DU DIAGNOSTIC (5 axes × 3 questions)
 ═══════════════════════════════════════════════ */
+/* Diagnostic V2 (diagV2, 15/12/2026) — 15 questions au plus, une idée par question,
+   réponses rangées de la moins bonne à la meilleure. score: DIAG_NC = « pas concerné »,
+   exclu du calcul de l'axe. D1 « Je n'ai aucun crédit » fait sauter D2 et D3 (DIAG_SKIPS). */
+const DIAG_NC = -1;
 const AXES = [
   {
     id: 'liq', label: 'Liquidité', emoji: '💧',
     color: '#2EC4B6',
-    desc: 'Capacité à faire face aux imprévus',
+    desc: 'Faire face à un imprévu',
     questions: [
       {
-        text: "Si tes revenus s'arrêtaient demain, combien de temps tiendrais-tu avec ton épargne ?",
+        text: "Si tes revenus s'arrêtaient demain, combien de temps pourrais-tu payer tes dépenses avec ton épargne ?",
         tooltip: "On appelle ça l'épargne de précaution. Elle te protège des imprévus (perte d'emploi, panne, santé).",
         options: [
           { text: "Moins d'1 mois", score: 0 },
-          { text: "Entre 1 et 3 mois", score: 3 },
-          { text: "Entre 3 et 6 mois", score: 7 },
+          { text: "1 à 3 mois", score: 3 },
+          { text: "3 à 6 mois", score: 7 },
           { text: "Plus de 6 mois", score: 10 },
         ]
       },
       {
-        text: "As-tu un compte d'épargne séparé de ton compte du quotidien ?",
-        tooltip: "Séparer évite de dépenser ton épargne sans s'en rendre compte.",
+        text: "Une dépense imprévue de la taille d'un mois de loyer tombe demain. Tu fais comment ?",
         options: [
-          { text: "Non, tout est sur le même compte", score: 0 },
-          { text: "Oui, mais je n'y mets rien régulièrement", score: 5 },
-          { text: "Oui, et j'y verse de l'argent chaque mois", score: 10 },
+          { text: "Je ne pourrais pas la payer", score: 0 },
+          { text: "Je la paierais à crédit ou à découvert", score: 2 },
+          { text: "Je la paierais, mais ça me mettrait en difficulté", score: 5 },
+          { text: "Je la paierais sans souci", score: 10 },
         ]
       },
       {
-        text: "En cas d'urgence, peux-tu sortir 1 000€ dans la journée sans frais ni galère ?",
+        text: "Ton argent de côté est-il séparé de ton compte de tous les jours ?",
+        tooltip: "Séparer évite de dépenser ton épargne sans t'en rendre compte.",
         options: [
-          { text: "Non, ce serait compliqué", score: 0 },
-          { text: "Oui, mais ça me viderait", score: 4 },
-          { text: "Oui, sans problème", score: 10 },
+          { text: "Je n'ai pas d'argent de côté", score: 0 },
+          { text: "Non, tout est sur le même compte", score: 3 },
+          { text: "Oui, sur un livret ou un compte à part", score: 10 },
         ]
       },
     ]
@@ -20558,7 +20563,7 @@ const AXES = [
   {
     id: 'str', label: 'Structure', emoji: '🏗️',
     color: '#1a8a80',
-    desc: 'Organisation et discipline budgétaire',
+    desc: 'Organiser ton argent',
     questions: [
       {
         text: "Tu sais à peu près combien tu dépenses chaque mois ?",
@@ -20570,21 +20575,21 @@ const AXES = [
         ]
       },
       {
-        text: "À la fin du mois, il te reste de l'argent sur ton compte ?",
+        text: "Ces 3 derniers mois, comment se sont terminées tes fins de mois ?",
         options: [
-          { text: "Jamais, je suis souvent à découvert", score: 0 },
-          { text: "Parfois, ça dépend des mois", score: 4 },
-          { text: "Souvent, mais c'est juste", score: 6 },
-          { text: "Toujours, avec de la marge", score: 10 },
+          { text: "Souvent à découvert", score: 0 },
+          { text: "Juste à l'équilibre, sans rien de côté", score: 4 },
+          { text: "Avec un peu d'argent restant", score: 7 },
+          { text: "Avec une vraie marge", score: 10 },
         ]
       },
       {
-        text: "Une partie de ton salaire part automatiquement vers ton épargne chaque mois ?",
-        tooltip: "Épargner avant de dépenser fonctionne mieux que l'inverse.",
+        text: "Quand tes revenus arrivent, une partie part-elle de côté automatiquement ?",
+        tooltip: "Mettre de côté avant de dépenser fonctionne mieux que l'inverse.",
         options: [
-          { text: "Non, j'épargne ce qu'il reste (ou rien)", score: 0 },
-          { text: "J'épargne mais à la main, irrégulièrement", score: 4 },
-          { text: "Oui, un montant fixe automatique chaque mois", score: 10 },
+          { text: "Non, je mets de côté ce qui reste (ou rien)", score: 0 },
+          { text: "Oui, mais à la main, quand j'y pense", score: 4 },
+          { text: "Oui, un virement automatique chaque mois", score: 10 },
         ]
       },
     ]
@@ -20592,36 +20597,35 @@ const AXES = [
   {
     id: 'det', label: 'Dette', emoji: '⚖️',
     color: '#8a7340',
-    desc: 'Maîtrise et qualité de l\'endettement',
+    desc: 'Maîtriser tes crédits',
     questions: [
       {
-        text: "Chaque mois, le remboursement de tes crédits pèse combien sur ce que tu gagnes ?",
-        tooltip: "Additionne toutes tes mensualités de crédit (immo, auto, conso…), puis compare à tes revenus. Repère : 20 %, c'est 400 € pour 2 000 € gagnés.",
+        text: "Tes remboursements de crédit chaque mois, ça représente combien de ce que tu gagnes ?",
+        tooltip: "Additionne toutes tes mensualités (immobilier, auto, conso…). Repère : un cinquième, c'est 400 € pour 2 000 € gagnés.",
         options: [
-          { text: "Aucun crédit", score: 10 },
-          { text: "Une petite part — moins de 20 %", score: 9 },
-          { text: "Un cinquième à un tiers — 20 à 35 %", score: 6 },
-          { text: "Un tiers à la moitié — 35 à 50 %", score: 3 },
-          { text: "La moitié ou plus — 50 % et +", score: 0 },
+          { text: "Plus de la moitié", score: 0 },
+          { text: "Entre un tiers et la moitié", score: 3 },
+          { text: "Entre un cinquième et un tiers", score: 6 },
+          { text: "Moins d'un cinquième", score: 9 },
+          { text: "Je n'ai aucun crédit", score: 10 },
         ]
       },
       {
-        text: "As-tu un crédit à la conso, un découvert récurrent ou un crédit renouvelable ?",
-        tooltip: "Le crédit renouvelable (ou « revolving ») est une réserve d'argent qui se reconstitue à mesure que tu rembourses — souvent à taux élevé.",
+        text: "En ce moment, as-tu l'un de ces crédits : crédit conso, crédit renouvelable, paiement en 3 ou 4 fois, découvert tous les mois ?",
+        tooltip: "Le crédit renouvelable est une réserve d'argent qui se reconstitue à mesure que tu rembourses, souvent à taux élevé.",
         options: [
           { text: "Oui, plusieurs", score: 0 },
-          { text: "Oui, un seul", score: 3 },
-          { text: "Non, juste un crédit immo éventuellement", score: 8 },
-          { text: "Aucun crédit du tout", score: 10 },
+          { text: "Oui, un seul", score: 4 },
+          { text: "Non, aucun de ceux-là", score: 10 },
         ]
       },
       {
-        text: "Tu sais combien tes crédits vont te coûter au total (avec les intérêts) ?",
+        text: "Sais-tu combien tes crédits vont te coûter au total, intérêts compris ?",
         options: [
           { text: "Aucune idée", score: 0 },
           { text: "Une idée approximative", score: 5 },
           { text: "Je connais le chiffre exact", score: 10 },
-          { text: "Je n'ai aucun crédit", score: 10 },
+          { text: "Je n'ai aucun crédit", score: DIAG_NC },
         ]
       },
     ]
@@ -20629,31 +20633,31 @@ const AXES = [
   {
     id: 'cro', label: 'Croissance', emoji: '📈',
     color: '#6b5630',
-    desc: 'Investissements et constitution de patrimoine',
+    desc: 'Construire sur le long terme',
     questions: [
       {
-        text: "Chaque mois, quelle part de tes revenus arrives-tu vraiment à épargner ?",
-        tooltip: "Ce que tu mets réellement de côté en moyenne, une fois les dépenses passées. Repère : 10 %, c'est 200 € pour 2 000 € gagnés.",
+        text: "En moyenne, combien arrives-tu à mettre de côté chaque mois ?",
+        tooltip: "Ce que tu mets réellement de côté, une fois les dépenses passées. Repère : 10 %, c'est 200 € pour 2 000 € gagnés.",
         options: [
           { text: "Rien ou presque", score: 0 },
-          { text: "Un petit peu — jusqu'à 5 %", score: 3 },
-          { text: "Une part correcte — 5 à 15 %", score: 6 },
-          { text: "Une bonne part — 15 à 25 %", score: 8 },
-          { text: "Un quart ou plus — 25 % et +", score: 10 },
+          { text: "Un peu, moins de 5 %", score: 3 },
+          { text: "Entre 5 et 15 %", score: 6 },
+          { text: "Entre 15 et 25 %", score: 8 },
+          { text: "Plus de 25 %", score: 10 },
         ]
       },
       {
-        text: "Au-delà de ton épargne de sécurité, as-tu de l'argent placé pour le faire grossir ?",
-        tooltip: "Laisser dormir son argent, c'est perdre face à l'inflation. On parle ici de placement, pas de spéculation.",
+        text: "Au-delà de ton argent de sécurité, as-tu de l'argent mis de côté pour le long terme ?",
+        tooltip: "L'ordre compte : la sécurité d'abord, le long terme ensuite.",
         options: [
-          { text: "Non, tout dort sur un livret ou un compte", score: 0 },
-          { text: "Une petite partie est placée", score: 4 },
-          { text: "Oui, une part significative travaille", score: 8 },
-          { text: "Oui, et c'est diversifié sur plusieurs supports", score: 10 },
+          { text: "Pas encore : je construis d'abord mon argent de sécurité", score: DIAG_NC },
+          { text: "Non, tout reste sur mes comptes et livrets", score: 2 },
+          { text: "Oui, une petite partie", score: 5 },
+          { text: "Oui, une part importante", score: 10 },
         ]
       },
       {
-        text: "Tu sais ce que tu veux construire financièrement dans les 5-10 prochaines années ?",
+        text: "Tu sais ce que tu veux construire financièrement dans les 5 à 10 prochaines années ?",
         options: [
           { text: "Non, je vis au jour le jour", score: 0 },
           { text: "J'ai des envies, rien de précis", score: 4 },
@@ -20665,38 +20669,54 @@ const AXES = [
   {
     id: 'pro', label: 'Protection', emoji: '🛡️',
     color: '#0A1F44',
-    desc: 'Couverture des risques et transmission',
+    desc: 'Tenir en cas de coup dur',
     questions: [
       {
-        text: "Si quelque chose t'arrivait demain, tes proches seraient-ils protégés financièrement ?",
-        tooltip: "On parle de prévoyance : assurance qui prend le relais en cas de coup dur.",
+        text: "Si tu ne pouvais plus travailler pendant 3 mois (maladie, accident), tes revenus seraient-ils maintenus ?",
+        options: [
+          { text: "Non, ou je ne sais pas", score: 0 },
+          { text: "En partie (employeur, Sécurité sociale…)", score: 5 },
+          { text: "Oui, j'ai vérifié", score: 10 },
+        ]
+      },
+      {
+        text: "Si quelqu'un dépend de tes revenus (conjoint, enfants…), serait-il protégé s'il t'arrivait quelque chose ?",
         options: [
           { text: "Je n'y ai jamais réfléchi", score: 0 },
-          { text: "J'ai vaguement quelque chose (mutuelle, prévoyance employeur)", score: 4 },
-          { text: "Oui, j'ai vérifié et c'est solide", score: 10 },
+          { text: "Je crois que oui, sans avoir vérifié", score: 4 },
+          { text: "Oui, j'ai vérifié", score: 10 },
+          { text: "Personne ne dépend de mes revenus", score: DIAG_NC },
         ]
       },
       {
-        text: "Tu sais qui hériterait de ton épargne si tu disparaissais demain ?",
+        text: "Tes contrats importants (assurances, crédits, comptes) : tu sais ce qu'ils couvrent et où ils sont ?",
         options: [
-          { text: "Aucune idée", score: 0 },
-          { text: "Je crois savoir, mais pas vérifié récemment", score: 4 },
-          { text: "Oui, c'est clair et à jour", score: 10 },
-          { text: "Je n'ai pas encore d'épargne placée", score: 5 },
-        ]
-      },
-      {
-        text: "As-tu pris des dispositions pour préparer ce qui se passera après toi ?",
-        tooltip: "Préparer la transmission n'est pas réservé aux seniors. Plus on s'y prend tôt, plus on a de leviers.",
-        options: [
-          { text: "Non, c'est pas d'actualité pour moi", score: 0 },
-          { text: "J'y pense parfois, rien de fait", score: 3 },
-          { text: "Oui, j'ai un testament ou une donation", score: 10 },
+          { text: "Pas vraiment", score: 0 },
+          { text: "En partie", score: 5 },
+          { text: "Oui, tout est clair", score: 10 },
         ]
       },
     ]
   },
 ];
+/* Sauts : « Je n'ai aucun crédit » (D1, option 4) → D2 et D3 ne sont pas posées. */
+const DIAG_SKIPS = [
+  { when: '2-0', optionIdx: 4, skip: ['2-1', '2-2'] },
+];
+function _diagIsSkipped(ai, qi) {
+  const key = ai + '-' + qi;
+  return DIAG_SKIPS.some(r => r.skip.indexOf(key) !== -1 && qAnswerOptions[r.when] === r.optionIdx);
+}
+function _diagNoCredit() {
+  return qAnswerOptions['2-0'] === 4;
+}
+function _diagAnsweredCount() {
+  let n = 0;
+  AXES.forEach((a, ai) => a.questions.forEach((_, qi) => {
+    if (!_diagIsSkipped(ai, qi) && qAnswers[ai + '-' + qi] !== undefined) n++;
+  }));
+  return n;
+}
 
 /* ═══════════════════════════════════════════════
    ÉTAT
@@ -20727,7 +20747,8 @@ function computeAxisScore(axisIdx) {
   let total = 0, count = 0;
   axis.questions.forEach((q, qi) => {
     const key = `${axisIdx}-${qi}`;
-    if (qAnswers[key] !== undefined) { total += qAnswers[key]; count++; }
+    if (_diagIsSkipped(axisIdx, qi)) return;
+    if (qAnswers[key] !== undefined && qAnswers[key] !== DIAG_NC) { total += qAnswers[key]; count++; }
   });
   let raw = count === 0 ? 0 : Math.round((total / (count * 10)) * 100);
   // Bonus Apprendre : chaque parcours complété ajoute des points à l'axe Structure (idx 1)
@@ -20755,10 +20776,9 @@ function getScoreLabel(score) {
    RENDU
 ═══════════════════════════════════════════════ */
 function updateProgress() {
-  const answered = Object.keys(qAnswers).length;
   renderDiagSteps();
   const lbl = document.getElementById('diagProgressLabel');
-  if (lbl) lbl.textContent = currentScreen === 'results' ? 'Terminé ✓' : `${answered} / ${TOTAL_Q}`;
+  if (lbl) lbl.textContent = currentScreen === 'results' ? 'Terminé ✓' : (currentScreen === 'question' ? `Étape ${currentAxisIdx + 1} / ${AXES.length}` : `${AXES.length} étapes`);
 }
 function renderDiagSteps() {
   const el = document.getElementById('diagSteps');
@@ -20766,7 +20786,7 @@ function renderDiagSteps() {
   const results = currentScreen === 'results';
   el.innerHTML = AXES.map((a, ai) => {
     const dots = a.questions.map((_, qi) => {
-      const answered = qAnswers[ai + '-' + qi] !== undefined;
+      const answered = qAnswers[ai + '-' + qi] !== undefined || _diagIsSkipped(ai, qi);
       const current = !results && currentScreen === 'question' && ai === currentAxisIdx && qi === currentQIdx;
       let cls = 'dstep-dot';
       if (results || (answered && !current)) cls += ' done';
@@ -20784,13 +20804,14 @@ function renderIntro() {
   document.getElementById('diagBody').innerHTML = `
     <div class="diag-intro">
       <div class="diag-intro-glyph" aria-hidden="true">◯</div>
-      <h2>Ton Score FINEA<br>en 2 minutes</h2>
-      <p>15 questions couvrant les 5 piliers de ta santé financière. Aucune inscription, aucun engagement — juste un diagnostic honnête.</p>
+      <h2>Ton Score FINEA<br>en 3 minutes</h2>
+      <p>15 questions au plus, sur les 5 piliers de ta santé financière. Aucune inscription, aucun engagement — juste un diagnostic honnête.</p>
+      <p class="diag-intro-note" style="font-size:13px;opacity:.75;margin-top:-4px;">En couple ? Réponds pour toi, ou pour le foyer si tout est en commun. Revenus irréguliers ? Raisonne sur une moyenne.</p>
       <div class="diag-intro-axes">
         ${AXES.map(a => `<span class="diag-axis-pill">${a.label}</span>`).join('')}
       </div>
       <div class="diag-intro-meta">
-        <span>~2 minutes</span>
+        <span>~3 minutes</span>
         <span class="diag-intro-meta-sep">·</span>
         <span>100 % confidentiel</span>
         <span class="diag-intro-meta-sep">·</span>
@@ -20824,9 +20845,9 @@ function renderQuestion() {
   const isFirstOfAxis = currentQIdx === 0;
 
   let html = `
-    <div class="diag-q-num">Question ${globalIdx + 1} sur ${TOTAL_Q}</div>
+    <div class="diag-q-num">Étape ${currentAxisIdx + 1} sur ${AXES.length}${currentAxisIdx === AXES.length - 1 ? ' · dernière étape' : (AXES.length - 1 - currentAxisIdx <= 2 ? ` · encore ${AXES.length - 1 - currentAxisIdx} étape${AXES.length - 1 - currentAxisIdx > 1 ? 's' : ''}` : '')}</div>
     <section class="diag-q-card">
-      <span class="diag-q-lab">${axis.label} · ${currentQIdx + 1} sur ${axis.questions.length}</span>
+      <span class="diag-q-lab">${axis.label} · ${axis.desc}</span>
       <div class="diag-question-row">
         <div class="diag-question">${q.text}</div>
         ${q.tooltip ? `
@@ -20889,24 +20910,37 @@ function renderQuestion() {
       selectedOption = Number(btn.dataset.score);
       selectedOptionIdx = Number(btn.dataset.oi);
       document.getElementById('diagNext').classList.add('enabled');
+      // diagV2 — un seul appui : on avance tout seul après un court temps de confirmation.
+      const _qKey = key;
+      clearTimeout(window._diagAutoNextT);
+      window._diagAutoNextT = setTimeout(() => {
+        if (currentScreen !== 'question' || `${currentAxisIdx}-${currentQIdx}` !== _qKey) return;
+        const nb = document.getElementById('diagNext');
+        if (nb) nb.click();
+      }, 280);
     });
   });
 
   // Back
   document.getElementById('diagBack').addEventListener('click', () => {
-    if (currentQIdx > 0) {
-      currentQIdx--;
-    } else if (currentAxisIdx > 0) {
-      currentAxisIdx--;
-      currentQIdx = AXES[currentAxisIdx].questions.length - 1;
-    } else {
-      renderIntro(); return;
-    }
+    clearTimeout(window._diagAutoNextT);
+    do {
+      if (currentQIdx > 0) {
+        currentQIdx--;
+      } else if (currentAxisIdx > 0) {
+        currentAxisIdx--;
+        currentQIdx = AXES[currentAxisIdx].questions.length - 1;
+      } else {
+        renderIntro(); return;
+      }
+    } while (_diagIsSkipped(currentAxisIdx, currentQIdx));
     renderQuestion();
   });
 
   // Next
   document.getElementById('diagNext').addEventListener('click', () => {
+    clearTimeout(window._diagAutoNextT);
+    if (currentScreen !== 'question') return;
     if (selectedOption === null && qAnswers[`${currentAxisIdx}-${currentQIdx}`] === undefined) return;
     const score = selectedOption !== null ? selectedOption : qAnswers[`${currentAxisIdx}-${currentQIdx}`];
     qAnswers[`${currentAxisIdx}-${currentQIdx}`] = score;
@@ -20922,13 +20956,15 @@ function renderQuestion() {
         _afterScope();
       }
     } else {
-      // Avance
-      if (currentQIdx < AXES[currentAxisIdx].questions.length - 1) {
-        currentQIdx++;
-      } else {
-        currentAxisIdx++;
-        currentQIdx = 0;
-      }
+      // Avance (en sautant les questions sans objet, ex. pas de crédit)
+      do {
+        if (currentQIdx < AXES[currentAxisIdx].questions.length - 1) {
+          currentQIdx++;
+        } else {
+          currentAxisIdx++;
+          currentQIdx = 0;
+        }
+      } while (_diagIsSkipped(currentAxisIdx, currentQIdx) && !isLastQuestion());
       renderQuestion();
     }
   });
@@ -21057,8 +21093,12 @@ function _saveDetectedProfile(profile, globalScore) {
 
 /* Normalise un payload profil sauvegardé : garantit label/emoji/recommendedOffer
    même pour les anciens enregistrements (enrichis depuis FINEA_PROFILES). */
+// Noms des pilotes renommés le 15/12/2026 (épicènes, sans article) — relecture des anciens.
+const _PILOTE_RENAME = { 'Le Libre':'Libre', 'Le Carré':'Cartographe', 'Le Stratège':'Stratège',
+  'Le Visionnaire':'Visionnaire', 'Le Roc':'Roc', 'Le Souverain':'Capitaine' };
 function _normalizeProfile(obj) {
   if (!obj || !obj.profileKey) return obj;
+  if (obj.piloteName && _PILOTE_RENAME[obj.piloteName]) obj = Object.assign({}, obj, { piloteName: _PILOTE_RENAME[obj.piloteName] });
   const def = (typeof FINEA_PROFILES !== 'undefined' && FINEA_PROFILES[obj.profileKey]) || {};
   return Object.assign({}, obj, {
     label: obj.label || obj.profileLabel || def.label || obj.profileKey,
@@ -21416,7 +21456,7 @@ function _renderEmailGate(onContinue) {
           <div class="diag-gate-blur-row"></div>
           <div class="diag-gate-blur-row"></div>
           <div class="diag-gate-blur-row"></div>
-          <span class="diag-gate-blur-tag"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Détails axes · plan 90j · benchmark · priorités</span>
+          <span class="diag-gate-blur-tag"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Détails axes · plan 90j · priorités</span>
         </div>
       </div>
 
@@ -21508,13 +21548,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // phrase = maîtrise (carte partagée, aspirationnelle, INCHANGÉE).
   // phrases = variantes par palier de maturité (in-app uniquement). Provisoires — finalisation via finea-contenu.
   const ARCHES=[
-    { axis:0, name:'Le Libre',       phrase:"L'argent ne te coince jamais.",        sym:'compass',  phrases:{ naissant:"Tu prends tes premières marges.",         affirme:"L'argent te coince de moins en moins.",          maitrise:"L'argent ne te coince jamais." } },
-    { axis:1, name:'Le Carré',       phrase:"Chaque euro a sa place.",              sym:'grid',     phrases:{ naissant:"Tu poses tes premiers repères.",          affirme:"Tes euros trouvent leur place, un à un.",        maitrise:"Chaque euro a sa place." } },
-    { axis:2, name:'Le Stratège',    phrase:"La dette ne te subit pas.",            sym:'rook',     phrases:{ naissant:"Tu regardes ta dette en face.",           affirme:"La dette te pèse de moins en moins.",            maitrise:"La dette ne te subit pas." } },
-    { axis:3, name:'Le Visionnaire', phrase:"Tu ne laisses pas ton argent dormir.", sym:'target',   phrases:{ naissant:"Tu commences à réveiller ton argent.",    affirme:"Ton argent dort de moins en moins.",             maitrise:"Tu ne laisses pas ton argent dormir." } },
-    { axis:4, name:'Le Roc',         phrase:"Quoi qu'il arrive, tu tiens.",         sym:'mountain', phrases:{ naissant:"Face à l'imprévu, tu apprends à tenir.",  affirme:"Les imprévus t'ébranlent de moins en moins.",    maitrise:"Quoi qu'il arrive, tu tiens." } },
+    { axis:0, name:'Libre',          phrase:"L'argent ne te coince jamais.",        sym:'compass',  phrases:{ naissant:"Tu prends tes premières marges.",         affirme:"L'argent te coince de moins en moins.",          maitrise:"L'argent ne te coince jamais." } },
+    { axis:1, name:'Cartographe',    phrase:"Chaque euro a sa place.",              sym:'grid',     phrases:{ naissant:"Tu poses tes premiers repères.",          affirme:"Tes euros trouvent leur place, un à un.",        maitrise:"Chaque euro a sa place." } },
+    { axis:2, name:'Stratège',       phrase:"La dette ne te subit pas.",            sym:'rook',     phrases:{ naissant:"Tu regardes ta dette en face.",           affirme:"La dette te pèse de moins en moins.",            maitrise:"La dette ne te subit pas." } },
+    { axis:3, name:'Visionnaire',    phrase:"Tu ne laisses pas ton argent dormir.", sym:'target',   phrases:{ naissant:"Tu commences à réveiller ton argent.",    affirme:"Ton argent dort de moins en moins.",             maitrise:"Tu ne laisses pas ton argent dormir." } },
+    { axis:4, name:'Roc',            phrase:"Quoi qu'il arrive, tu tiens.",         sym:'mountain', phrases:{ naissant:"Face à l'imprévu, tu apprends à tenir.",  affirme:"Les imprévus t'ébranlent de moins en moins.",    maitrise:"Quoi qu'il arrive, tu tiens." } },
   ];
-  const SOUVERAIN={ name:'Le Souverain', phrase:"Tu ne navigues pas à vue. Tu pilotes.", sym:'crown', rare:true };
+  const SOUVERAIN={ name:'Capitaine', phrase:"Tu ne navigues pas à vue. Tu pilotes.", sym:'crown', rare:true };
 
   // Palier de maturité sur le score de l'axe dominant (in-app uniquement).
   function _maturity(scoreDom){
@@ -21529,7 +21569,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(min>=70 && (max-min)<=20){
       return Object.assign({}, SOUVERAIN, { frontier:s.indexOf(min), maturity:{tier:'maitrise',label:'Maîtrisé'}, phraseInApp:SOUVERAIN.phrase });
     }
-    const prio=[0,1,4,2,3]; let dom=prio[0];
+    // diagV2 : ne pas avoir de crédit compte dans le Score mais ne fait pas « Stratège »
+    // (le pilote reflète une force construite, pas une absence).
+    const noCredit = (typeof _diagNoCredit === 'function') && _diagNoCredit();
+    const prio=[0,1,4,2,3].filter(i => !(noCredit && i===2)); let dom=prio[0];
     for(const i of prio){ if(s[i]>s[dom]) dom=i; }
     const base=ARCHES.find(a=>a.axis===dom);
     const mat=_maturity(s[dom]);
@@ -21655,14 +21698,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const close=()=>ov.remove();
     ov.querySelector('#pilClose').addEventListener('click',close);
     ov.addEventListener('click',(e)=>{ if(e.target===ov) close(); });
-    const fname=()=>'finea-'+a.name.toLowerCase().replace(/[^a-z]/g,'')+'-'+fmt+'.png';
+    const fname=()=>'finea-'+a.name.normalize('NFD').toLowerCase().replace(/[^a-z]/g,'')+'-'+fmt+'.png';
     ov.querySelector('#pilDl').addEventListener('click',()=>{ const link=document.createElement('a'); link.download=fname(); link.href=cv.toDataURL('image/png'); link.click(); });
     ov.querySelector('#pilShare').addEventListener('click',()=>{
       cv.toBlob(async(blob)=>{
         try{
           const file=new File([blob],fname(),{type:'image/png'});
           if(navigator.canShare && navigator.canShare({files:[file]})){
-            await navigator.share({files:[file], title:'Mon pilote FINEA', text:'Je suis '+a.name+' sur FINEA. Et toi, quel pilote es-tu ? hellofinea.com'});
+            await navigator.share({files:[file], title:'Mon pilote FINEA', text:'Mon pilote FINEA : '+a.name+'. Et toi, quel pilote es-tu ? hellofinea.com'});
           } else { const link=document.createElement('a'); link.download=fname(); link.href=cv.toDataURL('image/png'); link.click(); }
         }catch(_){}
       },'image/png');
@@ -21760,23 +21803,10 @@ function renderResults() {
     </div>
   `;
 
-  // ── B) Benchmark France ──
-  const benchmarkHTML = `
-    <div class="diag-benchmark">
-      <div class="diag-benchmark-title"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>Ta position vs France</div>
-      <div class="diag-benchmark-rows">
-        <div class="diag-benchmark-row diag-benchmark-row--you">
-          <span>Toi</span><strong>${globalScore}/100</strong>
-        </div>
-        <div class="diag-benchmark-row">
-          <span>Moyenne France</span><strong>48/100</strong>
-        </div>
-        <div class="diag-benchmark-row">
-          <span>Top 10%</span><strong>78/100</strong>
-        </div>
-      </div>
-    </div>
-  `;
+  // ── B) Benchmark France — retiré (diagV2, 15/12/2026) : « Moyenne France 48 » et
+  //    « Top 10 % 78 » n'avaient pas de source établie (veto Pôle 8).
+  const benchmarkHTML = '';
+
 
   // ── D) Teaser 3 priorités ──
   const axesObj = {};
@@ -21842,7 +21872,7 @@ function renderResults() {
           <p class="diag-profile-tagline">${profile.tagline}</p>
         </div>
       </div>
-      ${pilote ? `<div class="diag-profile-bridge" style="margin:14px 0 0 0;padding:12px 14px;background:#FAF7F2;border-left:3px solid #C9A961;border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:#0A1F44;">En tant que <strong>${pilote.name}</strong>, ta prochaine frontière est <strong>${pointFaible.label}</strong>. <span style="color:#4a4a4a;"><span style="color:var(--gold);">${profile.offerLabel.split(' ')[0]}</span> ${profile.offerLabel.split(' ').slice(1).join(' ')} t'outille pour la faire reculer.</span></div>` : ''}
+      ${pilote ? `<div class="diag-profile-bridge" style="margin:14px 0 0 0;padding:12px 14px;background:#FAF7F2;border-left:3px solid #C9A961;border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:#0A1F44;">En tant que pilote <strong>${pilote.name}</strong>, ta prochaine frontière est <strong>${pointFaible.label}</strong>. <span style="color:#4a4a4a;"><span style="color:var(--gold);">${profile.offerLabel.split(' ')[0]}</span> ${profile.offerLabel.split(' ').slice(1).join(' ')} t'outille pour la faire reculer.</span></div>` : ''}
       <div class="diag-profile-offer-block">
         <span class="diag-profile-offer-eyebrow"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>L'offre alignée avec ton diagnostic</span>
         <div class="diag-profile-offer-row" style="align-items:baseline;">
@@ -21870,7 +21900,7 @@ function renderResults() {
     <div class="diag-results">
       <div class="diag-result-header">
         <h2>Ton Score FINEA détaillé</h2>
-        <p>Basé sur tes ${TOTAL_Q} réponses — analyse instantanée</p>
+        <p>Basé sur tes ${_diagAnsweredCount()} réponses — analyse instantanée</p>
       </div>
       <section class="diag-score-card">
         <span class="diag-score-card-lab">Ton score · 5 axes</span>
@@ -22017,7 +22047,7 @@ function _openLeadCaptureModal(profile, score) {
   const _lcPilote = (typeof FineaPilote !== 'undefined' && typeof computeAxisScore === 'function')
     ? FineaPilote.map([0, 1, 2, 3, 4].map(i => computeAxisScore(i))) : null;
   const _lcIntro = _lcPilote
-    ? `En tant que <strong>${_lcPilote.name}</strong>, ton plan d'action est prêt. Indique ton email pour le recevoir au format PDF.`
+    ? `En tant que pilote <strong>${_lcPilote.name}</strong>, ton plan d'action est prêt. Indique ton email pour le recevoir au format PDF.`
     : `Ton diagnostic et ton plan d'action sont prêts. Indique ton email pour les recevoir au format PDF.`;
   const html = `
     <div class="lead-capture-overlay" id="leadCaptureOverlay">
@@ -22072,7 +22102,7 @@ function openArchitecteCandidature(profile) {
   const _acPilote = (typeof FineaPilote !== 'undefined' && typeof computeAxisScore === 'function')
     ? FineaPilote.map([0, 1, 2, 3, 4].map(i => computeAxisScore(i))) : null;
   const _acIntro = _acPilote
-    ? `En tant que <strong>${_acPilote.name}</strong>, tu veux aller au bout de la démarche.`
+    ? `En tant que pilote <strong>${_acPilote.name}</strong>, tu veux aller au bout de la démarche.`
     : `Tu veux aller au bout de la démarche.`;
   const html = `
     <div class="lead-capture-overlay" id="archCandOverlay">
@@ -27181,7 +27211,7 @@ function renderInvitedWelcome(acceptedResult) {
       <div class="welcome-card" style="grid-column: 1 / -1;">
         <div class="welcome-card-emoji">${fIcon('compass', 'ficon ficon--lg ficon--gold')}</div>
         <div class="welcome-card-name">Démarre ton diagnostic</div>
-        <div class="welcome-card-tagline">2 minutes pour ton Score FINEA — c'est la première brique de ton espace.</div>
+        <div class="welcome-card-tagline">3 minutes pour ton Score FINEA — c'est la première brique de ton espace.</div>
         <button class="welcome-card-cta diag-trigger" onclick="closeWelcome(true)">Lancer mon diagnostic →</button>
       </div>
     </div>
@@ -27368,7 +27398,7 @@ function renderDashNextStep() {
           <div class="dash-next-emoji">⚡</div>
           <div class="dash-next-body"><span class="dash-next-tag">Démarrer</span>
             <div class="dash-next-title">Lancer mon diagnostic</div>
-            <div class="dash-next-desc">5 axes analysés en 2 minutes.</div>
+            <div class="dash-next-desc">5 axes analysés en 3 minutes.</div>
             <span class="dash-next-cta">Commencer →</span></div>
         </button>`;
     } else {
@@ -29392,7 +29422,7 @@ function renderS30() {
       <div class="s30-empty">
         <div class="s30-empty-icon">🎯</div>
         <h2>Tu n'as pas encore ton Score FINEA</h2>
-        <p>Lance d'abord le diagnostic (2 minutes, gratuit) pour débloquer cette analyse détaillée.</p>
+        <p>Lance d'abord le diagnostic (3 minutes, gratuit) pour débloquer cette analyse détaillée.</p>
         <button class="diag-trigger">Faire mon diagnostic →</button>
       </div>
     `;
@@ -35592,7 +35622,7 @@ const QUICK_GUIDES = {
   diag: {
     eyebrow: 'Diagnostic · Guide rapide',
     title: 'Bienvenue dans ton Diagnostic FINEA',
-    intro: '2 minutes pour comprendre les 5 axes. Réponds depuis ta situation réelle : l\'objectif est de voir où regarder en priorité, pas d\'avoir une bonne note.',
+    intro: '3 minutes pour comprendre les 5 axes. Réponds depuis ta situation réelle : l\'objectif est de voir où regarder en priorité, pas d\'avoir une bonne note.',
     steps: [
       ['5 axes, une photo rapide', 'Liquidité · Structure · Dette · Croissance · Protection. Chaque axe donne un signal simple, pas une vérité définitive.'],
       ['Réponds depuis ta situation réelle', 'L’objectif n’est pas d’avoir une bonne note, mais de savoir où regarder en priorité.'],
@@ -36525,7 +36555,7 @@ const D2_RULES = [
       emoji: '🎯',
       title: 'Lancer le diagnostic FINEA',
       desc: 'Aucun Score n\'a encore été calculé pour cet espace. Sans diagnostic, le Cockpit ne peut pas prioriser.',
-      why: 'Le diagnostic FINEA évalue 5 axes : Liquidité, Structure, Dette, Croissance, Protection. Il prend 2 minutes et alimente tous les autres modules.',
+      why: 'Le diagnostic FINEA évalue 5 axes : Liquidité, Structure, Dette, Croissance, Protection. Il prend 3 minutes et alimente tous les autres modules.',
       next: 'Ouvre le diagnostic, réponds aux questions. L\'historique mensuel se construira ensuite automatiquement.',
       moduleLabel: 'Ouvrir le Diagnostic',
       moduleAction: 'openDiag',
@@ -42355,7 +42385,7 @@ const APP_PARCOURS = [
 
           "<!--FICHE:abonnements-caches-->",
         cta_outil: '/diag',
-        cta_label: "Lance ton Diagnostic FINEA (2 min)",
+        cta_label: "Lance ton Diagnostic FINEA (3 min)",
         quiz: [
           { question: "En moyenne, quelle part des flux financiers d'un particulier reste invisible ou mal identifiée ?", options: ["~5 %", "~30 à 40 %", "~70 à 80 %"], bonne_reponse: 1, explication: "Les études convergent sur ~30-40 % de flux mal identifiés : abonnements oubliés, micro-dépenses, frais bancaires silencieux." },
           { question: "Parmi ces dépenses, laquelle est typiquement la plus sous-estimée par les particuliers ?", options: ["Le loyer", "Les abonnements numériques cumulés", "Les courses alimentaires"], bonne_reponse: 1, explication: "Les abonnements numériques cumulés (streaming, cloud, apps, presse) dépassent souvent 30-50 €/mois sans qu'on en ait conscience." },
@@ -50180,7 +50210,7 @@ if (mobileNavToggle && mobileNavDrawer) {
   <div class="rattrapage-modal">
     <button class="rattrapage-close" onclick="closeRattrapage()" aria-label="Fermer">✕</button>
     <div class="rattrapage-eyebrow">🧭 Tu hésites ?</div>
-    <h2>Découvre ce qui te correspond en 2 minutes</h2>
+    <h2>Découvre ce qui te correspond en 3 minutes</h2>
     <p class="rattrapage-intro">FINEA te propose un diagnostic gratuit en 5 axes. À la fin, tu reçois un profil et l'offre qui te correspond — sans inscription forcée.</p>
     <div class="rattrapage-actions">
       <button class="rattrapage-cta" onclick="closeRattrapage(); if (typeof openDiag === 'function') openDiag();">Lancer mon diagnostic gratuit →</button>
@@ -50884,7 +50914,7 @@ function refreshAllSubCtas() {
     if (!subCta) return;
     if (card.classList.contains('pricing-card--scope-unavailable')) return;
     if (!hasProfile) {
-      subCta.textContent = `Pas sûr·e ? ✦ Vérifier en 2 min`;
+      subCta.textContent = `Pas sûr·e ? ✦ Vérifier en 3 min`;
       subCta.style.display = 'block';
       subCta.onclick = (e) => { e.preventDefault(); if (typeof openDiagFromOffer === 'function') openDiagFromOffer(offerKey); };
     } else if (offerKey === profile.recommendedOffer) {
@@ -51574,7 +51604,7 @@ else _v3LandingInit();
 
 <!-- BLOC 5 — Sticky Score CTA (hors Pricing, scroll >30%) -->
 <div class="score-sticky-bar" id="scoreStickyBar">
-  <span class="score-sticky-text"><svg class="ficon ficon--sm"><use href="#ficon-lightning"/></svg> <span class="sst-full">Ton Score FINEA en 2 min — gratuit</span><span class="sst-short">Ton Score · 2 min</span></span>
+  <span class="score-sticky-text"><svg class="ficon ficon--sm"><use href="#ficon-lightning"/></svg> <span class="sst-full">Ton Score FINEA en 3 min — gratuit</span><span class="sst-short">Ton Score · 3 min</span></span>
   <button class="score-sticky-cta" id="scoreStickyCta" type="button">Démarrer →</button>
   <button class="score-sticky-close" id="scoreStickyClose" type="button" aria-label="Fermer">✕</button>
 </div>
@@ -51585,7 +51615,7 @@ else _v3LandingInit();
     <button class="exit-intent-close" id="exitIntentClose" type="button" aria-label="Fermer">✕</button>
     <div class="exit-intent-eyebrow">Avant d'aller plus loin…</div>
     <h2 class="exit-intent-title" id="exitIntentTitle">Fais ton diagnostic FINEA.</h2>
-    <p class="exit-intent-sub">2 minutes, 5 axes, ton Score. C'est offert, sans email obligatoire.</p>
+    <p class="exit-intent-sub">3 minutes, 5 axes, ton Score. C'est offert, sans email obligatoire.</p>
     <button class="exit-intent-cta" id="exitIntentCta" type="button">Faire mon diagnostic →</button>
     <button class="exit-intent-skip" id="exitIntentSkip" type="button">Plus tard</button>
   </div>
