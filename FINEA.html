@@ -905,6 +905,9 @@ window.FINEA_RELEASE = 'finea-VF1.0-diagV2-2026-12-15';
   .pricing-mobile-row:last-child { border-bottom: none; }
   .pricing-mobile-row .pml { color: var(--ink-soft); flex: 1; }
   .pricing-mobile-row .pmv { color: var(--navy); font-weight: 600; text-align: right; }
+  .pricing-mobile-row .fcell { display: inline-flex; align-items: center; gap: 8px; }
+  .pricing-mobile-row .fdot--yes { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 3px rgba(46,196,182,0.14); }
+  .pricing-mobile-card summary .pt-glyph { margin-right: 8px; }
 
   /* FAQ pricing */
   .pricing-faq { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
@@ -5395,14 +5398,19 @@ window.FINEA_RELEASE = 'finea-VF1.0-diagV2-2026-12-15';
 
 /* ── SIDEBAR — fond blanc, texte navy (comme dash-card) ── */
 .studio-sidebar {
-  width: 240px;
+  width: 256px;
   flex-shrink: 0;
   background: white;
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  /* Retour 20/12 : la colonne affichait sa propre barre verticale (à côté de celle de la page)
+     et une barre horizontale (badge « Inclus » coupé). Une seule barre visible : celle du contenu. */
+  overflow-x: hidden;
+  scrollbar-width: none;
 }
+.studio-sidebar::-webkit-scrollbar { display: none; }
 
 /* Header sidebar */
 .studio-sidebar-header {
@@ -13733,6 +13741,9 @@ body.architecte-open { overflow: hidden; }
   border-color: #ffffff;
 }
 .voyage-chapter--invite .voyage-chapter-eyebrow { color: var(--gold); opacity: 0.95; }
+/* Sur le fond navy, l'or clair (et non l'or foncé des fonds clairs) : plus spécifique que la règle --gold-ink. */
+.voyage-chapter.voyage-chapter--invite .voyage-chapter-eyebrow,
+.voyage-chapter.voyage-chapter--invite .voyage-chapter-cta { color: var(--gold); }
 
 /* — Mobile : empile tout — */
 @media (max-width: 900px) {
@@ -13768,7 +13779,11 @@ body.architecte-open { overflow: hidden; }
   .voyage-chapter-title { font-size: 29px; margin-bottom: 12px; }
   .voyage-chapter-quote { font-size: 18px; margin-bottom: 14px; }
   .voyage-chapter-body { line-height: 1.6; margin-bottom: 16px; }
-  .voyage-chapter--invite { margin: 0; padding: 26px 22px; border-radius: 20px; }
+  /* Carte Architecte : garde son fond navy dans le carrousel. Le fond blanc commun aux cartes
+     l'écrasait → titre, citation et texte (blancs) devenaient invisibles. */
+  .voyage-chapter--invite { margin: 0; padding: 26px 22px; border-radius: 20px;
+    background: linear-gradient(180deg, #1f3e6f 0%, #0e2350 100%); border: 1.5px solid rgba(201,169,97,0.45) !important;
+    box-shadow: 0 10px 28px rgba(10,31,68,0.22); }
   .journey-intro { margin-bottom: 20px; }
   /* Même carrousel pour les cartes « Différence » et « Conviction » (3 cartes empilées → 1 rangée). */
   .diff-grid, .conviction-grid { display: flex !important; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
@@ -15295,7 +15310,8 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
 .dash-li + .dash-li::before{ content:''; position:absolute; top:0; left:56px; right:0; height:.5px; background:rgba(10,31,68,.12); }
 .dash-li:active{ background:rgba(10,31,68,.04); }
 @media (hover:hover){ .dash-li:hover{ background:rgba(10,31,68,.03); } }
-.dash-li .sq{ width:30px; height:30px; border-radius:9px; background:var(--navy); color:var(--gold); display:grid; place-items:center; flex:0 0 auto; }
+/* Retour 20/12 : pastilles bleu nuit jugées lourdes → teinte or douce, comme les icônes du reste de l'accueil. */
+.dash-li .sq{ width:32px; height:32px; border-radius:10px; background:rgba(201,169,97,.14); color:#8a6d2b; display:grid; place-items:center; flex:0 0 auto; }
 .dash-li .sq .ficon{ width:17px; height:17px; }
 .dash-li .tx{ flex:1; min-width:0; }
 .dash-li .tx b{ display:block; font-size:14.5px; font-weight:600; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -15328,6 +15344,12 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
 .ava-menu .mi .tag{ margin-left:auto; font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:rgba(201,169,97,.22); color:#7a5f22; padding:3px 8px; border-radius:99px; }
 .ava-menu .sep{ height:.5px; background:rgba(10,31,68,.12); margin:4px 10px; }
 .ava-menu .mi.out, .ava-menu .mi.out svg{ color:#a3412f; }
+/* Réglages qualité Apple (20/12) : en-tête identité + icônes en carré arrondi or doux */
+.ava-menu .who{ display:flex; align-items:center; gap:11px; padding:10px 10px 10px; }
+.ava-menu .who .ava-av{ width:40px; height:40px; border-radius:50%; background:linear-gradient(160deg,#1f3e6f,#0A1F44); color:#fff; display:grid; place-items:center; font:600 17px 'Cormorant Garamond',serif; flex:0 0 auto; }
+.ava-menu .mi .ava-ic{ width:26px; height:26px; border-radius:7px; background:rgba(201,169,97,.14); display:grid; place-items:center; flex:0 0 auto; }
+.ava-menu .mi .ava-ic svg{ width:16px; height:16px; }
+.ava-menu .mi.out .ava-ic{ background:rgba(192,57,43,.10); }
 /* Le retour bêta vit dans le menu de l'avatar : plus de bouton flottant dans l'app (la landing le garde). */
 body.finea-in-app .fb-fab{ display:none !important; }
 /* Les barres collantes de la landing (Tarifs, Score) ne restent jamais au-dessus de l'app (ex. Tarifs → « Mon espace »). */
@@ -16444,6 +16466,178 @@ section.final-cta  { content-visibility: auto; contain-intrinsic-size: auto 600p
     .note-soon-date { flex-basis: 92px; }
     .note-privilege { flex-direction: column; gap: 10px; }
   }
+</style>
+<style id="finea-mobile-lot12-replis">
+/* ════════════════════════════════════════════════════════════════════════
+   LOT 12 — MOINS DE SCROLL SUR LES OUTILS (retour fondateur 20/12/2026) — MOBILE UNIQUEMENT
+   Outils visés : Comparateur d'enveloppes, Trajectoire, Transition Pro, Achat vs Location,
+   Simulateur fiscal, Stress test, Bilan patrimonial, Holding pédagogique, Patrimoine 360.
+   • Replis : les blocs pédagogiques longs se lisent par leur titre ; un tap les déplie.
+     Les classes .mf / .mf-c / .mf-h sont posées par _fineaMobileFolds() (JS), seulement
+     sous 768 px : le bureau ne reçoit aucune de ces classes.
+   • Introductions d'en-tête : 3 lignes, un tap affiche la suite.
+   • Trajectoire / Transition Pro : champs alignés sur une même ligne de base (subgrid).
+   ════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .mf { position: relative; }
+  .mf > .mf-h { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mf > .mf-h:first-child { padding-right: 30px; }
+  .mf::after {
+    content: ''; position: absolute; top: 22px; right: 18px; width: 8px; height: 8px;
+    border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg); transition: transform .2s ease; pointer-events: none;
+  }
+  .mf:not(.mf-c)::after { transform: rotate(-135deg); top: 26px; }
+  .mf.mf-c > :not(.mf-h) { display: none !important; }
+  .mf.mf-c { padding-bottom: 14px !important; }
+  .mf.mf-c > .mf-h { margin-bottom: 0 !important; }
+
+  /* En-têtes des outils : titre plus compact, introduction sur 3 lignes */
+  .s1-header, .s2-header, .s3-header, .s4-header, .s5-header, .s6-header, .d1-header, .t4-header, .t7-header { padding-bottom: 14px; }
+  .s1-title, .s2-title, .s3-title, .s4-title, .s5-title, .s6-title, .d1-title { font-size: 27px !important; line-height: 1.14 !important; margin-bottom: 10px !important; }
+  .mf-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-bottom: 4px !important; }
+  .mf-clamp.mf-x { display: block; -webkit-line-clamp: unset; }
+  .mf-more { display: inline-block; background: none; border: 0; padding: 4px 0 12px; font: 600 13px 'DM Sans', sans-serif;
+    color: inherit; opacity: .85; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* Cartes imbriquées (section > fenêtre) : on rend de la largeur au texte des titres repliés */
+  .s4-section { padding-left: 16px !important; padding-right: 16px !important; }
+  .s4-win { padding: 16px 14px 12px !important; }
+  .s4-win-head { gap: 12px !important; }
+  .s4-win-emoji { width: 36px !important; height: 36px !important; flex: 0 0 36px !important; }
+
+  /* Patrimoine 360 (retour fondateur 20/12) — carte « Patrimoine net actuel » : sur desktop
+     40 px de marge intérieure + pastille « Première lecture… » en max-content sur une ligne
+     → la piste de grille (min-content) dépassait la carte. On resserre et on laisse tout revenir à la ligne. */
+  .d1-hero { padding: 22px 18px !important; gap: 18px !important; grid-template-columns: minmax(0, 1fr) !important; border-radius: 20px; }
+  .d1-hero-net, .d1-hero-snapshot { min-width: 0; }
+  .d1-hero-value { font-size: 40px !important; }
+  .d1-hero-delta { width: auto !important; max-width: 100%; white-space: normal; line-height: 1.35; }
+  .d1-hero-snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .d1-hero-snap-cell { padding: 12px; min-width: 0; }
+  .d1-snap-value { font-size: 20px; overflow-wrap: anywhere; }
+  /* En-têtes de section : titre puis sous-titre en dessous (côte à côte, le titre s'écrasait) */
+  #d1Content .d1-section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  #d1Content .d1-section-head > * { max-width: 100%; }
+  /* Risques (heatmap) et Évolution 5 axes : rails horizontaux, une carte et un bout de la suivante */
+  #d1Content .d1-heatmap, #d1Content .d1-axes {
+    display: flex !important; flex-direction: row !important; gap: 10px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none;
+  }
+  #d1Content .d1-heatmap::-webkit-scrollbar, #d1Content .d1-axes::-webkit-scrollbar { display: none; }
+  #d1Content .d1-heatmap > *, #d1Content .d1-axes > * { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; }
+
+  /* Trajectoire / Transition Pro : libellés d'une ou deux lignes → les champs restent alignés */
+  @supports (grid-template-rows: subgrid) {
+    .t4-num-grid, .t7-num-grid { align-items: start; }
+    .t4-num-grid > .t4-num, .t7-num-grid > .t7-num { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; align-content: start; }
+    .t4-num-grid > .t4-num > label, .t7-num-grid > .t7-num > label { align-self: end; }
+  }
+  /* Trajectoire : « Horizon » ne reste plus seul sur une demi-ligne */
+  .t4-num-grid > .t4-num:nth-child(3):last-child { grid-column: 1 / -1; }
+  /* Transition Pro : cartes de type alignées en haut à gauche (le bouton centrait verticalement) */
+  .t7-type { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; }
+}
+</style>
+<style id="finea-reglages-apple">
+/* ════════════════════════════════════════════════════════════════════════
+   RÉGLAGES « QUALITÉ APPLE » (maquette validée par le fondateur le 20/12/2026)
+   Listes groupées façon Réglages iPhone : cartes blanches 16 px, séparateurs fins décalés
+   après l'icône, chevrons, actions destructives isolées en rouge. Web + mobile.
+   ════════════════════════════════════════════════════════════════════════ */
+.rgx{ max-width:640px; margin-left:auto; margin-right:auto; font-family:'DM Sans',sans-serif; color:var(--navy); }
+.rgx-pane[hidden]{ display:none !important; }
+.rgx-bar{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:44px; margin:0 -4px 2px; }
+.rgx-bar > :last-child:not(:first-child){ justify-self:end; }
+.rgx-bar > :first-child{ justify-self:start; }
+.rgx-bk, .rgx-ok{ background:none; border:0; padding:10px 4px; min-height:44px; font:500 16px 'DM Sans',sans-serif; color:var(--gold-ink,#8a6d2b); cursor:pointer; justify-self:start; }
+.rgx-ok{ font-weight:700; }
+.rgx-bk:hover, .rgx-ok:hover{ opacity:.75; }
+.rgx-t{ font-weight:600; font-size:16px; }
+.rgx-big{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:40px; line-height:1; margin:6px 2px 16px; color:var(--navy); }
+.rgx-id{ display:flex; align-items:center; gap:14px; width:100%; background:#fff; border:0; border-radius:16px; padding:14px; margin:0 0 24px; text-align:left; cursor:pointer; font:inherit; color:inherit; box-shadow:0 1px 2px rgba(10,31,68,.04); }
+.rgx-av{ width:58px; height:58px; border-radius:50%; background:linear-gradient(160deg,#1f3e6f,#0A1F44); color:#fff; display:grid; place-items:center; font:600 24px 'Cormorant Garamond',serif; flex:0 0 auto; letter-spacing:.02em; }
+.rgx-av--lg{ width:84px; height:84px; font-size:34px; margin:0 auto 10px; }
+.rgx-id-tx{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; }
+.rgx-id-tx b{ font-weight:600; font-size:17px; }
+.rgx-id-mail{ color:#6B7280; font-size:13px; margin-top:2px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rgx-chip{ display:inline-flex; align-items:center; gap:5px; margin-top:7px; font-size:11.5px; font-weight:700; color:var(--gold-ink,#8a6d2b); background:rgba(201,169,97,.14); border-radius:100px; padding:3px 9px; }
+.rgx-chip[hidden]{ display:none; }
+.rgx-gh{ font-size:12.5px; color:#6B7280; text-transform:uppercase; letter-spacing:.04em; margin:0 14px 7px; }
+.rgx-grp{ background:#fff; border-radius:16px; overflow:hidden; margin-bottom:8px; box-shadow:0 1px 2px rgba(10,31,68,.04); }
+.rgx-grp--solo{ margin-top:6px; }
+.rgx-ft{ font-size:12.5px; color:#6B7280; margin:0 14px 24px; line-height:1.45; }
+.rgx-ft:empty{ display:none; }
+.rgx-legal{ text-align:center; margin-top:16px; }
+.rgx-legal a{ color:inherit; text-decoration:none; }
+.rgx-legal a:hover{ text-decoration:underline; }
+.rgx-li{ display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:0 14px; position:relative; background:none; border:0; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.rgx-li[hidden]{ display:none; }
+div.rgx-li{ cursor:default; }
+.rgx-li + .rgx-li::before, .rgx-li + .rgx-fl::before, .rgx-fl + .rgx-li::before{ content:''; position:absolute; top:0; left:58px; right:0; height:.5px; background:rgba(10,31,68,.10); }
+button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035); outline:none; }
+.rgx-ic{ width:30px; height:30px; border-radius:8px; background:rgba(201,169,97,.14); color:#8a6d2b; display:grid; place-items:center; flex:0 0 auto; }
+.rgx-ic svg{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.rgx-lb{ flex:1; min-width:0; font-size:15.5px; }
+.rgx-vl{ color:#6B7280; font-size:15px; text-align:right; }
+.rgx-vl.ok{ color:#2E6B57; font-weight:600; }
+.rgx-ch{ color:#C4BFB5; font-size:20px; line-height:1; margin-left:2px; }
+.rgx-center{ justify-content:center; text-align:center; }
+.rgx-red{ color:#C0392B; font-weight:500; }
+.rgx-gold{ color:var(--gold-ink,#8a6d2b); font-weight:600; }
+.rgx-link{ background:none; border:0; padding:8px 0; font:600 14.5px 'DM Sans',sans-serif; color:var(--gold-ink,#8a6d2b); cursor:pointer; }
+.rgx-fl{ display:flex; flex-wrap:wrap; align-items:center; min-height:52px; padding:0 14px; position:relative; cursor:text; }
+.rgx-fl + .rgx-fl::before{ content:''; position:absolute; top:0; left:14px; right:0; height:.5px; background:rgba(10,31,68,.10); }
+.rgx-fl .k{ width:112px; flex:0 0 112px; font-size:15.5px; }
+.rgx-fl input{ flex:1; min-width:0; border:0 !important; background:transparent; padding:14px 0; font:400 16px 'DM Sans',sans-serif; color:var(--navy); outline:none; box-shadow:none; -webkit-appearance:none; appearance:none; }
+.rgx-fl input::placeholder{ color:#B0AAA0; }
+.rgx-fl input:disabled{ color:#6B7280; -webkit-text-fill-color:#6B7280; opacity:1; }
+.rgx-fl input[type="date"]{ min-height:20px; }
+.rgx-err{ flex:0 0 calc(100% - 112px); min-width:0; color:#C0392B; font-size:12.5px; line-height:1.4; margin:-8px 0 10px 112px; }
+.rgx-hero{ text-align:center; margin:14px 0 22px; }
+.rgx-hero b{ display:block; font-weight:600; font-size:19px; }
+.rgx-offer{ background:linear-gradient(160deg,#1f3e6f,#0A1F44); color:#fff; border-radius:16px; padding:20px; margin:10px 0 22px; }
+.rgx-offer .s{ color:var(--gold,#C9A961); font-size:22px; line-height:1; }
+.rgx-offer .o{ font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:600; margin:4px 0 2px; }
+.rgx-offer .p{ color:rgba(255,255,255,.75); font-size:13.5px; }
+@media (max-width:768px){
+  .rgx{ padding:0 2px; }
+  .rgx-big{ font-size:34px; }
+  .rgx-fl .k{ width:100px; flex-basis:100px; }
+  .rgx-err{ margin-left:100px; flex-basis:calc(100% - 100px); }
+}
+</style>
+<style id="finea-lecture-academie">
+/* ════════════════════════════════════════════════════════════════════════
+   TAILLES DE LECTURE — Académie (Parcours, Bibliothèque, Note) — retour fondateur 20/12/2026
+   Avis du Conseil (Pôle 2) : la DM Sans a des minuscules hautes, ses 16 px se lisent comme
+   17-18 px. Cible : ~44 caractères par ligne sur mobile, ~68 max sur ordinateur (Bringhurst
+   45-75), interligne ≥ 1,5 (accessibilité), titres alignés entre les trois lecteurs.
+   Les intertitres héritaient de l'interligne du texte (1,7 → 44 px pour un titre de 26 px).
+   ════════════════════════════════════════════════════════════════════════ */
+/* Ordinateur : la colonne de lecture épouse la ligne idéale (pas de vide à droite dans la carte). */
+#appOverlay #lessonWrap, #appOverlay #ficheDetailWrap, #appOverlay #noteDetailWrap { max-width: 640px; margin-left: auto; margin-right: auto; }
+#appOverlay .lesson-content { line-height: 1.65; }
+#appOverlay .lesson-content p { margin: 0 0 14px; }
+#appOverlay .lesson-content > p, #appOverlay .lesson-content > ul, #appOverlay .lesson-content > ol,
+#appOverlay .lesson-content > blockquote { max-width: 34em; }   /* ≈ 68 caractères en DM Sans 16 px */
+#appOverlay .lesson-content h2 { font-size: 24px; line-height: 1.25; margin: 26px 0 10px; }
+#appOverlay .lesson-content h2:first-child { margin-top: 0; }
+#appOverlay .lesson-content h3 { line-height: 1.3; }
+#appOverlay .lesson-head h1, #appOverlay .fiche-detail-head h1, #appOverlay .note-detail-head h1 { font-size: 34px; line-height: 1.12; }
+/* Sous-titre en Cormorant italique (minuscules basses) : 19/18 px ≈ 16-17 px de DM Sans. Style inline → !important. */
+#appOverlay .lesson-sous-titre { font-size: 19px !important; line-height: 1.4; }
+@media (max-width: 768px) {
+  #appOverlay .lesson-content { font-size: 15px; line-height: 1.6; padding: 18px 16px !important; }
+  #appOverlay .lesson-content p, #appOverlay .lesson-content li { font-size: 15px; }
+  #appOverlay .lesson-content > p, #appOverlay .lesson-content > ul, #appOverlay .lesson-content > ol,
+  #appOverlay .lesson-content > blockquote { max-width: none; }
+  #appOverlay .lesson-content h2 { font-size: 22px; margin: 22px 0 8px; }
+  #appOverlay .lesson-content h3 { font-size: 16px; }
+  #appOverlay .lesson-head h1, #appOverlay .fiche-detail-head h1, #appOverlay .note-detail-head h1 { font-size: 26px !important; line-height: 1.15; }
+  #appOverlay .lesson-sous-titre { font-size: 18px !important; }
+}
 </style>
 </head>
 <body>
@@ -17995,105 +18189,100 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       </div>
     </div>
     </div><!-- /#dashMainView -->
-    <div id="dashReglagesView" class="dash-reglages-view" hidden>
-      <div class="dash-welcome">
-        <div class="eyebrow">Compte</div>
-        <h1>Réglages</h1>
-        <p>Ton offre, ta facturation, ton profil — au même endroit.</p>
-      </div>
-      <button class="dash-back dash-reglages-back" onclick="dashShowMain()">← Retour à mon espace</button>
-      <div class="dash-reglages-cards">
-        <!-- Mon profil -->
-        <div class="dash-card rg-prof-collapsed" id="dashProfileCard">
-          <h4>Mon profil</h4>
-          <!-- Mobile (maquette) : en-tête compact nom + e-mail, formulaire replié derrière « Modifier » -->
-          <div class="rg-prof-head">
-            <div><div class="rg-prof-name" id="rgProfName">—</div><div class="rg-prof-email" id="rgProfEmail">—</div></div>
-            <button type="button" class="rg-prof-edit" id="rgProfEdit" onclick="dashToggleProfileEdit()">Modifier</button>
-          </div>
-          <div id="dashProfileDetails">
+    <!-- RÉGLAGES « qualité Apple » (maquette validée le 20/12/2026 : bannette 2026-12-20-maquette-reglages-apple.html).
+         Une page racine en listes groupées + un sous-écran par sujet, poussé dans la même vue
+         (_rgPush / _rgBack). Tous les ids historiques sont conservés (handlers d'enregistrement,
+         renderDashOfferCard, renderDashSupportCard). -->
+    <div id="dashReglagesView" class="dash-reglages-view rgx" hidden>
+      <!-- 1 · Racine -->
+      <section class="rgx-pane" id="rgPane-root">
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="dashShowMain()">‹ Mon espace</button></div>
+        <h1 class="rgx-big">Réglages</h1>
+        <button type="button" class="rgx-id" onclick="_rgPush('profil')" aria-label="Informations personnelles">
+          <span class="rgx-av" id="rgAvatar" aria-hidden="true">—</span>
+          <span class="rgx-id-tx"><b id="rgProfName">—</b><span class="rgx-id-mail" id="rgProfEmail">—</span><span class="rgx-chip" id="rgOfferChip" hidden></span></span>
+          <span class="rgx-ch" aria-hidden="true">›</span>
+        </button>
 
-          <!-- Informations personnelles -->
-          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:12px;">Informations personnelles</div>
-          <div class="dash-profile-form" id="dashProfileForm">
-            <div class="dash-profile-field">
-              <label for="dashProfPrenom">Prénom</label>
-              <input type="text" id="dashProfPrenom" placeholder="—">
-            </div>
-            <div class="dash-profile-field">
-              <label for="dashProfNom">Nom</label>
-              <input type="text" id="dashProfNom" placeholder="—">
-            </div>
-            <div class="dash-profile-field full">
-              <label for="dashProfEmail">E-mail</label>
-              <input type="email" id="dashProfEmail" placeholder="—" disabled style="opacity:.6">
-            </div>
-            <div class="dash-profile-field full">
-              <label for="dashProfDOB">Date de naissance</label>
-              <input type="date" id="dashProfDOB" placeholder="JJ/MM/AAAA">
-            </div>
-            <div class="dash-profile-field full">
-              <label for="dashProfPhone">Numéro de téléphone</label>
-              <input type="tel" id="dashProfPhone" placeholder="+33 6 12 34 56 78" autocomplete="tel">
-            </div>
-          </div>
-          <button class="dash-save-btn" id="dashSaveProfile">Enregistrer les informations</button>
-
-          <!-- Séparateur -->
-          <div style="height:1px;background:var(--line);margin:24px 0;"></div>
-
-          <!-- Réinitialisation du mot de passe -->
-          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:12px;">Sécurité · Mot de passe</div>
-          <div class="dash-profile-form" id="dashPasswordForm">
-            <div class="dash-profile-field full">
-              <label for="dashPassCurrent">Mot de passe actuel</label>
-              <input type="password" id="dashPassCurrent" placeholder="••••••••">
-              <div class="auth-error-msg" id="dashPassCurrentErr" style="display:none;color:#c44;font-size:12px;margin-top:4px;">Mot de passe actuel incorrect.</div>
-            </div>
-            <div class="dash-profile-field">
-              <label for="dashPassNew">Nouveau mot de passe</label>
-              <input type="password" id="dashPassNew" placeholder="10 caractères min., 1 majuscule, 1 chiffre">
-              <div class="auth-error-msg" id="dashPassNewErr" style="display:none;color:#c44;font-size:12px;margin-top:4px;">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.</div>
-            </div>
-            <div class="dash-profile-field">
-              <label for="dashPassConfirm">Confirmer</label>
-              <input type="password" id="dashPassConfirm" placeholder="••••••••">
-              <div class="auth-error-msg" id="dashPassConfirmErr" style="display:none;color:#c44;font-size:12px;margin-top:4px;">Les mots de passe ne correspondent pas.</div>
-            </div>
-          </div>
-          <button class="dash-save-btn" id="dashSavePassword" style="background:var(--navy);">Changer le mot de passe</button>
-          </div><!-- /#dashProfileDetails -->
+        <div class="rgx-gh">Compte</div>
+        <div class="rgx-grp">
+          <button type="button" class="rgx-li" onclick="_rgPush('profil')"><span class="rgx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="rgx-lb">Informations personnelles</span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" onclick="_rgPush('securite')"><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="rgx-lb">Mot de passe et sécurité</span><span class="rgx-ch">›</span></button>
         </div>
 
-        <!-- Mon offre & espaces (Phase 4) -->
-        <div class="dash-card dash-offer-card">
-          <h4>Mon offre &amp; espaces</h4>
-          <div class="dash-offer-current" id="dashOfferCurrent">
-            <!-- injecté par renderDashOfferCard() -->
-          </div>
-          <div class="dash-offer-actions">
-            <button class="dash-offer-btn" onclick="openOfferOverlay()"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 L4 14 h7 l-1 8 L20 10 h-7 z"/></svg>Changer mon offre</button>
-            <button class="dash-offer-btn dash-offer-btn--ghost" id="dashOfferInviteBtn" onclick="openOfferInvite()"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 11a3 3 0 0 0 0-6"/><path d="M17.5 15c2 .5 3.2 2 3.2 4.5"/></svg>Inviter un membre</button>
-          </div>
-          <p class="dash-offer-note" id="dashOfferNote">—</p>
-          <!-- Résiliation : gérée via le Customer Portal Stripe (« ⚙ Gérer mon abonnement »)
-               injecté par renderDashOfferCard pour les abonnés payants. L'ancien bouton
-               local cancelMyOffer() a été retiré (doublon). -->
+        <div class="rgx-gh">Offre</div>
+        <div class="rgx-grp">
+          <button type="button" class="rgx-li" onclick="_rgPush('offre')"><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="rgx-lb">Mon offre</span><span class="rgx-vl" id="rgOfferVal"></span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" id="rgScopeRow" onclick="modnavGo('foyer')" hidden><span class="rgx-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 11a3 3 0 0 0 0-6"/><path d="M17.5 15c2 .5 3.2 2 3.2 4.5"/></svg></span><span class="rgx-lb">Espace partagé</span><span class="rgx-vl" id="rgScopeVal"></span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" id="rgBillingRow" onclick="_rgPush('offre', 'dashBillingCard')" hidden><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><span class="rgx-lb">Abonnement et factures</span><span class="rgx-ch">›</span></button>
         </div>
+        <p class="rgx-ft" id="rgOfferFoot"></p>
 
-        <!-- Abonnement (carte, factures, résiliation) — rempli par renderDashOfferCard() pour les abonnés payants -->
-        <div class="dash-card" id="dashBillingCard" hidden>
-          <h4>Abonnement</h4>
+        <div class="rgx-gh">Aide &amp; communauté</div>
+        <div class="rgx-grp" id="dashSupportCard"><div id="dashSupportBody"><!-- injecté par renderDashSupportCard() --></div></div>
+        <p class="rgx-ft" id="rgSupportFoot">Réponse pédagogique sous 48 h ouvrées · jamais de conseil personnalisé.</p>
+
+        <div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li rgx-center rgx-red" onclick="_fineaDoLogout(event)">Se déconnecter</button></div>
+        <p class="rgx-ft rgx-legal">FINEA · <a href="/mentions-legales" onclick="event.preventDefault(); openLegal('mentions')">Mentions légales</a> · <a href="/confidentialite" onclick="event.preventDefault(); openLegal('privacy')">Confidentialité</a> · <a href="/cgu" onclick="event.preventDefault(); openLegal('cgu')">CGU</a></p>
+      </section>
+
+      <!-- 2 · Informations personnelles -->
+      <section class="rgx-pane" id="rgPane-profil" hidden>
+        <div class="rgx-bar" id="dashProfileCard"><button type="button" class="rgx-bk" onclick="_rgBack()">‹ Réglages</button><span class="rgx-t">Informations</span><button type="button" class="rgx-ok" id="dashSaveProfile">Enregistrer</button></div>
+        <div class="rgx-hero"><span class="rgx-av rgx-av--lg" id="rgAvatarLg" aria-hidden="true">—</span><b id="rgHeroName">—</b></div>
+        <div class="rgx-gh">Identité</div>
+        <div class="rgx-grp" id="dashProfileForm">
+          <label class="rgx-fl" for="dashProfPrenom"><span class="k">Prénom</span><input type="text" id="dashProfPrenom" placeholder="Ton prénom" autocomplete="given-name"></label>
+          <label class="rgx-fl" for="dashProfNom"><span class="k">Nom</span><input type="text" id="dashProfNom" placeholder="Ton nom" autocomplete="family-name"></label>
+          <label class="rgx-fl" for="dashProfDOB"><span class="k">Naissance</span><input type="date" id="dashProfDOB"></label>
+        </div>
+        <div class="rgx-gh">Contact</div>
+        <div class="rgx-grp">
+          <label class="rgx-fl" for="dashProfEmail"><span class="k">E-mail</span><input type="email" id="dashProfEmail" disabled></label>
+          <label class="rgx-fl" for="dashProfPhone"><span class="k">Téléphone</span><input type="tel" id="dashProfPhone" placeholder="+33 6 12 34 56 78" autocomplete="tel"></label>
+        </div>
+        <p class="rgx-ft">L'adresse e-mail sert à te connecter : elle ne se modifie pas ici.</p>
+      </section>
+
+      <!-- 3 · Mot de passe et sécurité -->
+      <section class="rgx-pane" id="rgPane-securite" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgBack()">‹ Réglages</button><span class="rgx-t">Sécurité</span><span></span></div>
+        <div class="rgx-gh">Connexion</div>
+        <div class="rgx-grp">
+          <div class="rgx-li"><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rgx-lb">Méthode</span><span class="rgx-vl" id="rgAuthMethod">E-mail et mot de passe</span></div>
+          <div class="rgx-li" id="rgVerifyRow"><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="rgx-lb">Adresse e-mail</span><button type="button" class="rgx-link" onclick="_fineaResendVerification(this)">Renvoyer le lien</button></div>
+        </div>
+        <p class="rgx-ft" id="rgAuthFoot">Si ton adresse est déjà confirmée, FINEA te le dit et n'envoie rien.</p>
+        <div id="rgPassBlock">
+          <div class="rgx-gh">Changer le mot de passe</div>
+          <div class="rgx-grp" id="dashPasswordForm">
+            <label class="rgx-fl" for="dashPassCurrent"><span class="k">Actuel</span><input type="password" id="dashPassCurrent" placeholder="Requis" autocomplete="current-password">
+              <div class="auth-error-msg rgx-err" id="dashPassCurrentErr" style="display:none;">Mot de passe actuel incorrect.</div></label>
+            <label class="rgx-fl" for="dashPassNew"><span class="k">Nouveau</span><input type="password" id="dashPassNew" placeholder="10 caractères min." autocomplete="new-password">
+              <div class="auth-error-msg rgx-err" id="dashPassNewErr" style="display:none;">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre.</div></label>
+            <label class="rgx-fl" for="dashPassConfirm"><span class="k">Confirmer</span><input type="password" id="dashPassConfirm" placeholder="Retape-le" autocomplete="new-password">
+              <div class="auth-error-msg rgx-err" id="dashPassConfirmErr" style="display:none;">Les mots de passe ne correspondent pas.</div></label>
+          </div>
+          <p class="rgx-ft">Au moins 10 caractères, avec une minuscule, une majuscule et un chiffre. Un mot de passe déjà vu dans une fuite de données est refusé.</p>
+          <div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li rgx-center rgx-gold" id="dashSavePassword">Mettre à jour le mot de passe</button></div>
+        </div>
+      </section>
+
+      <!-- 4 · Mon offre (+ abonnement) -->
+      <section class="rgx-pane" id="rgPane-offre" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgBack()">‹ Réglages</button><span class="rgx-t">Mon offre</span><span></span></div>
+        <div class="rgx-offer" id="dashOfferCurrent"><!-- injecté par renderDashOfferCard() --></div>
+        <div class="rgx-grp">
+          <button type="button" class="rgx-li" onclick="openOfferOverlay()"><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><span class="rgx-lb">Changer d'offre</span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" id="dashOfferInviteBtn" onclick="openOfferInvite()"><span class="rgx-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="rgx-lb">Inviter un membre</span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" id="rgOfferScopeRow" onclick="modnavGo('foyer')" hidden><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="rgx-lb">Gérer l'espace partagé</span><span class="rgx-ch">›</span></button>
+        </div>
+        <p class="rgx-ft" id="dashOfferNote">—</p>
+        <div id="dashBillingCard" hidden>
+          <div class="rgx-gh">Abonnement</div>
           <div id="dashBillingBody"></div>
-          <p class="dash-offer-note" style="margin-top:10px;">Accès conservé jusqu'à la fin de la période déjà payée.</p>
         </div>
-
-        <!-- Aide & communauté (Chat WhatsApp + noter/partager) -->
-        <div class="dash-card" id="dashSupportCard">
-          <h4><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-5.1A8.38 8.38 0 0 1 3.5 11 8.5 8.5 0 0 1 12 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>Aide &amp; communauté</h4>
-          <div id="dashSupportBody"><!-- injecté par renderDashSupportCard() --></div>
-        </div>
-      </div>
+      </section>
     </div>
     <!-- Catalogue complet (maquette mobile) : tous les outils, groupés par section, selon l'offre -->
     <div id="dashCatalogueView" class="dash-cat-view" hidden>
@@ -22191,6 +22380,22 @@ function _fineaApplyScrollLock() {
 function _fineaScrollLockPush() { _fineaScrollLockCount++; _fineaApplyScrollLock(); }
 function _fineaScrollLockPop()  { _fineaScrollLockCount = Math.max(0, _fineaScrollLockCount - 1); _fineaApplyScrollLock(); }
 function _fineaSyncScrollLock() { _fineaApplyScrollLock(); }
+/* Retour 20/12 « double barre de scroll » : certains écrans (Mon bilan, Parrainage, Partages…)
+   s'ouvraient sans verrouiller la page → la barre de la page restait affichée à côté de celle
+   de l'écran. Plutôt que de corriger chaque ouverture une à une, le verrou suit désormais tout
+   seul l'ouverture/fermeture de n'importe quel écran (même sélecteur que _fineaApplyScrollLock). */
+(function () {
+  if (typeof MutationObserver === 'undefined') return;
+  var raf = 0;
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var t = muts[i].target, id = t.id || '', cls = typeof t.className === 'string' ? t.className : '';
+      if (/verlay$/.test(id) || cls.indexOf('overlay') !== -1) {
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(_fineaApplyScrollLock); return;
+      }
+    }
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
 
 /* Pour un utilisateur CONNECTÉ : on ne tombe/reste JAMAIS sur la landing derrière une vue
    focalisée (diagnostic, Score 30/60/360). Si aucun overlay d'espace n'est ouvert, on ouvre
@@ -24691,8 +24896,17 @@ window.addEventListener('storage', (e) => {
    Si un currentUser est en localStorage, on restaure exactement l'offre
    choisie dans la session (niveauId + scope). Les comptes démo ne sont
    reset au palier canonique que lors d'un login explicite, pas au refresh. */
+/* Signal « session restaurée » : les liens profonds lus au chargement (#apprendre/…, #espace)
+   l'attendent. Sans lui, ils passaient AVANT la restauration du compte (currentUser encore
+   null) → la connexion s'ouvrait par-dessus l'espace à chaque F5 sur une adresse profonde. */
+let _fineaSessionRestored = false;
+function _fineaWhenSessionRestored(cb) {
+  if (_fineaSessionRestored) { cb(); return; }
+  document.addEventListener('finea:session-restored', () => cb(), { once: true });
+}
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(async () => {
+   try {
     // Retour d'un flow Google OAuth → crée/charge le compte et stoppe ici.
     if (typeof _handleGoogleAuthReturn === 'function') {
       try { if (await _handleGoogleAuthReturn()) return; } catch (_) {}
@@ -24722,6 +24936,10 @@ document.addEventListener('DOMContentLoaded', () => {
     _fineaHandlePaymentReturn();
     _fineaHandleEmailVerifiedReturn();
     if (currentUser && !_fineaPaymentReturnPending && typeof openDashboard === 'function') openDashboard();
+   } finally {
+    _fineaSessionRestored = true;
+    document.dispatchEvent(new Event('finea:session-restored'));
+   }
   }, 0);
 });
 
@@ -25245,7 +25463,7 @@ function renderFoyer() {
     if (errBox) errBox.textContent = '';
     if (btn) {
       btn.disabled = remaining <= 0;
-      btn.textContent = remaining <= 0 ? 'Foyer complet' : 'Envoyer l\'invitation →';
+      btn.textContent = remaining <= 0 ? ((scope && scope.type === 'duo') ? 'Duo complet' : 'Foyer complet') : 'Envoyer l\'invitation →';
     }
   }
 
@@ -27618,8 +27836,10 @@ document.getElementById('dashSaveProfile').addEventListener('click', () => {
     }
   } catch (_) {}
   const btn = document.getElementById('dashSaveProfile');
+  if (!btn.dataset.lbl) btn.dataset.lbl = btn.textContent;
   btn.textContent = 'Enregistré ✓';
-  setTimeout(() => { btn.textContent = 'Enregistrer les informations'; }, 1800);
+  setTimeout(() => { btn.textContent = btn.dataset.lbl; }, 1800);
+  if (typeof _rgFillIdentity === 'function') _rgFillIdentity();
 });
 
 document.getElementById('dashSavePassword').addEventListener('click', async () => {
@@ -35826,7 +36046,7 @@ const QUICK_GUIDES = {
   a2: {
     eyebrow: 'Fiscalité Architecte · Guide rapide',
     title: 'Bienvenue dans Fiscalité Pluriannuelle',
-    intro: 'A2 pose les impacts fiscaux sur 5 ans : revenus, plus-values, CEHR/CDHR, structures et cession.',
+    intro: 'Ce module pose les impacts fiscaux sur 5 ans : revenus, plus-values, CEHR/CDHR, structures et cession.',
     steps: [
       ['Point de départ', 'Renseigne revenu, croissance, parts et versement PER envisagé.'],
       ['Plan 5 ans', 'Le tableau projette revenus, PV, IR, PS, CEHR, CDHR et total.'],
@@ -35838,7 +36058,7 @@ const QUICK_GUIDES = {
   a3: {
     eyebrow: 'Transmission · Guide rapide',
     title: 'Bienvenue dans Architecture de Transmission',
-    intro: 'A3 prépare les bonnes questions : démembrement, clauses AV, arbre familial et stress décès.',
+    intro: 'Ce module prépare les bonnes questions : démembrement, clauses AV, arbre familial et stress décès.',
     steps: [
       ['Démembrement', 'Âge et valeur donnent la ventilation usufruit / nue-propriété selon l’art. 669 CGI.'],
       ['Arbre familial', 'Configure conjoint et enfants pour rendre les simulations lisibles.'],
@@ -35850,7 +36070,7 @@ const QUICK_GUIDES = {
   a4: {
     eyebrow: 'Decision OS · Guide rapide',
     title: 'Bienvenue dans Decision OS',
-    intro: 'A4 donne des cadres pour décider plus proprement et garder trace des arbitrages importants.',
+    intro: 'Ce module donne des cadres pour décider plus proprement et garder trace des arbitrages importants.',
     steps: [
       ['8 cadres', 'Réversibilité, horizons, stress conjoint, coût d’opportunité, pre-mortem, etc.'],
       ['Utiliser un cadre', 'Le bouton dédié pré-remplit le journal pour structurer une décision.'],
@@ -36101,26 +36321,44 @@ function renderDashOfferCard() {
     ? pricesMap[offer.key] + ' ' + (periodsMap && periodsMap[offer.key] ? periodsMap[offer.key] : '')
     : offer.price;
 
+  if (curEl.classList.contains('rgx-offer')) {
+    // Réglages « qualité Apple » : carte d'offre marine + valeurs de la page racine.
+    curEl.innerHTML = '<div class="s">' + offer.badge.split(' ')[0] + '</div><div class="o">' + _escapeHtml(offer.label) + '</div>'
+      + '<div class="p">' + _escapeHtml(scopeLabel) + ' · ' + _escapeHtml(String(priceLabel || '').trim()) + '</div>';
+    const _effId = (typeof getEffectiveNiveauId === 'function') ? getEffectiveNiveauId(currentUser) : cur.niveauId;
+    const _effLbl = (OFFERS[_effId] || offer).label;
+    const _scopeShort = cur.scopeType === 'duo' ? 'Duo' : cur.scopeType === 'foyer' ? 'Foyer' : 'Solo';
+    const _set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+    _set('rgOfferVal', _effLbl);
+    const chip = document.getElementById('rgOfferChip');
+    if (chip) { chip.hidden = false; chip.textContent = (OFFERS[_effId] || offer).badge.split(' ')[0] + ' ' + _effLbl + ' · ' + _scopeShort; }
+    const shared = cur.scopeType !== 'solo';
+    ['rgScopeRow', 'rgOfferScopeRow'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = !shared; });
+    _set('rgScopeVal', shared ? _scopeShort + ' · ' + _offerScopeMaxMembers(cur.scopeType) + ' max.' : '');
+    _set('rgOfferFoot', shared ? '' : 'Passe en Duo ou Foyer à tout moment depuis « Mon offre ».');
+  } else {
   curEl.innerHTML = `
     <div class="dash-offer-level"><span class="tier-sym">${offer.badge.split(' ')[0]}</span> ${offer.label}</div>
     <div class="dash-offer-scope">${scopeIcon} ${scopeLabel}</div>
     <div class="dash-offer-price">${priceLabel}</div>
   `;
+  }
 
   const _betaEff = (FINEA_CONFIG.BETA_FREE_ACCESS && typeof getEffectiveNiveauId === 'function') ? getEffectiveNiveauId(currentUser) : cur.niveauId;
   if (noteEl) {
     if (_betaEff > cur.niveauId && OFFERS[_betaEff]) {
       noteEl.textContent = `Accès bêta : ${OFFERS[_betaEff].label} offert pendant la bêta, en plus de ton offre.`;
     } else if (cur.scopeType === 'solo') {
-      noteEl.textContent = 'Tu peux passer en Duo ou Foyer à tout moment depuis "Changer mon offre".';
+      noteEl.textContent = 'Tu peux passer en Duo ou Foyer à tout moment depuis « Changer d\'offre ».';
     } else {
-      noteEl.textContent = `Espaces ${cur.scopeType} actif · capacité max ${_offerScopeMaxMembers(cur.scopeType)} membres.`;
+      noteEl.textContent = `Espace ${cur.scopeType === 'duo' ? 'Duo' : 'Foyer'} actif · jusqu'à ${_offerScopeMaxMembers(cur.scopeType)} membres.`;
     }
   }
   // Bouton "Inviter" : grisé si Solo, actif sinon
   if (inviteBtn) {
     inviteBtn.style.opacity = cur.scopeType === 'solo' ? '0.55' : '1';
   }
+  const _rgBill = document.getElementById('rgBillingRow');
 
   // Bouton "Gérer mon abonnement" (Customer Portal Stripe) — abonnés payants
   // uniquement (niveau ≥ 1, hors admin). Injecté/retiré dynamiquement.
@@ -36130,9 +36368,14 @@ function renderDashOfferCard() {
   const bCard = document.getElementById('dashBillingCard'), bBody = document.getElementById('dashBillingBody');
   if (bCard && bBody) {
     bCard.hidden = !isPaying;
+    if (_rgBill) _rgBill.hidden = !isPaying;
+    // openBillingPortal() réécrit le texte de l'élément reçu (« Ouverture… ») : on lui passe le
+    // libellé de la ligne, pas la ligne entière (qui perdrait son icône).
     bBody.innerHTML = !isPaying ? '' :
-        '<button class="dash-offer-btn dash-offer-btn--ghost" style="width:100%;" onclick="openBillingPortal(this)">⚙ Gérer mon abonnement (carte, factures)</button>'
-      + '<button class="dash-offer-btn dash-offer-btn--ghost rg-danger" style="width:100%;margin-top:8px;" onclick="if(typeof openResiliation===\'function\')openResiliation()">Résilier mon abonnement</button>';
+        '<div class="rgx-grp"><button type="button" class="rgx-li" onclick="openBillingPortal(this.querySelector(\'.rgx-lb\'))"><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><span class="rgx-lb">Carte et factures</span><span class="rgx-ch">›</span></button></div>'
+      + '<p class="rgx-ft">Paiement sécurisé par Stripe.</p>'
+      + '<div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li rgx-center rgx-red" onclick="if(typeof openResiliation===\'function\')openResiliation()">Résilier l\'abonnement</button></div>'
+      + '<p class="rgx-ft rgx-legal">Accès conservé jusqu\'à la fin de la période déjà payée.</p>';
     return;
   }
   let billingWrap = document.getElementById('dashBillingPortalWrap');
@@ -36469,35 +36712,35 @@ function renderDashSupportCard() {
   const waNum = (typeof _fineaWhatsappNumber === 'function') ? _fineaWhatsappNumber() : '';
   const elig  = (typeof getEffectiveNiveauId === 'function') ? getEffectiveNiveauId(currentUser) >= 2 : false;
   const isAdmin = (typeof FineaAccess !== 'undefined') && FineaAccess.isDev(currentUser);
+  const ic = d => '<span class="rgx-ic"><svg viewBox="0 0 24 24">' + d + '</svg></span>';
+  const row = (icon, label, onclick, value) => '<button type="button" class="rgx-li" onclick="' + onclick + '">' + ic(icon)
+    + '<span class="rgx-lb">' + label + '</span>' + (value ? '<span class="rgx-vl">' + value + '</span>' : '') + '<span class="rgx-ch">›</span></button>';
+  const I_CHAT = '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.6L3 20l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"/>';
   let html = '';
+  const foot = document.getElementById('rgSupportFoot');
+  let footTxt = 'Réponse pédagogique sous 48 h ouvrées · jamais de conseil personnalisé.';
   // Chat 48h WhatsApp
   if (waNum && elig) {
     const _openNow = (typeof _fineaChatOpenNow === 'function') && _fineaChatOpenNow();
     const _hours = (typeof FINEA_CHAT_HOURS !== 'undefined') ? FINEA_CHAT_HOURS : 'Du lundi au vendredi, de 10h à 18h';
-    const _badge = _openNow
-      ? '<span style="color:#1a8a80;font-weight:700;">● Ouvert maintenant</span>'
-      : '<span style="color:#876f2c;font-weight:700;">○ Fermé pour le moment</span>';
-    html += '<button class="dash-offer-btn" style="background:#25D366;color:#fff;width:100%;margin-bottom:8px;" onclick="openFineaChat48h()">💬 Discuter sur WhatsApp</button>'
-         +  '<p style="font-size:11.5px;color:var(--ink-soft);margin:0 0 14px;line-height:1.45;">' + _badge + ' · ' + _hours + '.<br>Réponse pédagogique sous 48h ouvrées · support FINEA, jamais de conseil personnalisé.</p>';
+    html += row(I_CHAT, 'Discuter sur WhatsApp', 'openFineaChat48h()', _openNow ? 'Ouvert' : 'Fermé');
+    footTxt = _hours + '. ' + footTxt;
   } else if (elig) {
-    html += '<p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 14px;line-height:1.45;">💬 Chat FINEA (WhatsApp) — bientôt disponible.</p>';
+    html += '<div class="rgx-li">' + ic(I_CHAT) + '<span class="rgx-lb">Chat FINEA (WhatsApp)</span><span class="rgx-vl">Bientôt</span></div>';
   }
-  // Noter / Partager
-  html += '<button class="dash-offer-btn" style="width:100%;margin-bottom:8px;background:#C9A961;color:#0A1F44;font-weight:600;" onclick="_fineaShareMyPilote()">📲 Partager mon Pilote</button>'
-       +  '<button class="dash-offer-btn dash-offer-btn--ghost" style="width:100%;margin-bottom:8px;" onclick="_fineaOpenNps()">★ Noter FINEA</button>'
-       +  '<button class="dash-offer-btn dash-offer-btn--ghost" style="width:100%;" onclick="_fineaOpenShare()">📲 Partager FINEA</button>';
+  html += row('<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>', 'Partager mon Pilote', '_fineaShareMyPilote()')
+       +  row('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', 'Noter FINEA', '_fineaOpenNps()')
+       +  row('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>', 'Partager FINEA', '_fineaOpenShare()');
+  // Mon parrainage : le levier de croissance a sa place ici, pas seulement dans le menu ☰.
+  if (typeof openParrainage === 'function') {
+    html += row('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S12 8 12 8zM12 8c2-4 6-4 6-1.5S12 8 12 8z"/>', 'Mon parrainage', 'openParrainage()', '1 mois offert');
+  }
   // Admin : configurer le numéro support sans toucher au code
   if (isAdmin) {
-    html += '<button onclick="_fineaSetWhatsappNumber()" style="margin-top:12px;width:100%;background:transparent;border:1px dashed rgba(10,31,68,0.28);border-radius:100px;padding:9px;font-size:12px;color:var(--ink-soft);cursor:pointer;">📞 Définir le n° WhatsApp support (admin)</button>';
+    html += row('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>', 'N° WhatsApp support', '_fineaSetWhatsappNumber()', 'Admin');
   }
-  // Mon parrainage (maquette Réglages : entrée dédiée dans la carte Aide). Le
-  // levier de croissance a sa place ici, pas seulement dans le menu ☰.
-  if (typeof openParrainage === 'function') {
-    html += '<button class="dash-offer-btn dash-offer-btn--ghost" style="width:100%;margin-top:8px;" onclick="openParrainage()">🎁 Mon parrainage · 1 mois offert</button>';
-  }
-  // Mobile (maquette) : la déconnexion vit ici (le bouton du header est masqué ≤768px).
-  html += '<button class="dash-offer-btn dash-offer-btn--ghost rg-logout-m" style="width:100%;margin-top:8px;" onclick="_fineaDoLogout(event)">Se déconnecter</button>';
   el.innerHTML = html;
+  if (foot) foot.textContent = footTxt;
 }
 
 // Patch automatique : à chaque ouverture du dashboard, render la carte Mon offre + Aide
@@ -36570,7 +36813,7 @@ const D2_RULES = [
       title: 'Patrimoine net négatif — priorité au désendettement',
       desc: 'Tes passifs dépassent tes actifs de ' + formatCurrency(Math.abs(ctx.s3.patrimoineNet)) + '.',
       why: 'Tant que le patrimoine net est négatif, tout placement supplémentaire passe après le remboursement des dettes les plus coûteuses. C\'est la logique du Snowball / Avalanche.',
-      next: 'Ouvre T2 Désendettement pour cartographier tes dettes et prioriser leur remboursement. Pour les crédits immobiliers structurels, un courtier peut étudier un rachat de crédit.',
+      next: 'Ouvre l\'outil Désendettement pour cartographier tes dettes et prioriser leur remboursement. Pour les crédits immobiliers structurels, un courtier peut étudier un rachat de crédit.',
       moduleLabel: 'Ouvrir le Désendettement',
       moduleAction: () => openStudio('T2'),
     }),
@@ -36589,7 +36832,7 @@ const D2_RULES = [
       title: 'Construire une épargne de sécurité',
       desc: 'Tes liquidités ne couvrent que ' + Math.round(hit._mois * 10) / 10 + ' mois de charges. Cible pédagogique : 3 à 6 mois.',
       why: 'Sans épargne de sécurité, le moindre choc (perte d\'emploi, panne grave, baisse de revenus) déclenche du crédit conso ou la liquidation forcée de placements. C\'est le premier filet à mettre en place.',
-      next: 'Ouvre T3 Épargne de sécurité pour calibrer ta cible. Mobilise un Livret A / LDDS jusqu\'à atteindre l\'équivalent de 3 mois de charges minimum.',
+      next: 'Ouvre l\'outil Épargne de sécurité pour calibrer ta cible. Mobilise un Livret A / LDDS jusqu\'à atteindre l\'équivalent de 3 mois de charges minimum.',
       moduleLabel: 'Ouvrir l\'Épargne de sécurité',
       moduleAction: () => openStudio('T3'),
     }),
@@ -36654,7 +36897,7 @@ const D2_RULES = [
       title: 'Capacité d\'épargne non allouée',
       desc: 'Tu peux épargner ~' + formatCurrency(hit._cap) + '/mois mais seuls ' + formatCurrency(hit._versee) + ' sont effectivement versés. Manque-à-allouer : <strong>' + formatCurrency(hit._gap) + '/mois</strong>.',
       why: 'L\'épargne non allouée tend à s\'évaporer en dépenses non essentielles. Lui donner un cap (projet, épargne de sécurité, retraite) augmente fortement la probabilité qu\'elle reste.',
-      next: 'Ouvre T6 Projet de Vie : définis 1 ou 2 projets concrets avec montant, échéance, effort mensuel. La capacité non allouée trouve naturellement sa destination.',
+      next: 'Ouvre l\'outil Projet de Vie : définis 1 ou 2 projets concrets avec montant, échéance, effort mensuel. La capacité non allouée trouve naturellement sa destination.',
       moduleLabel: 'Ouvrir Projet de Vie',
       moduleAction: () => openStudio('T6'),
     }),
@@ -37693,7 +37936,7 @@ function renderD1Projection(agg) {
         <div class="d1-proj-cell">
           <div class="d1-proj-cell-label">Apport épargne mensuelle</div>
           <div class="d1-proj-cell-value">${formatCurrency((m1 && m1.epargneCapacite) || 0)}/mois</div>
-          <div class="d1-proj-cell-sub">${m1 && m1.available ? 'depuis Budget M1' : 'M1 non rempli — apport non comptabilisé'}</div>
+          <div class="d1-proj-cell-sub">${m1 && m1.available ? 'depuis le Budget mensuel' : 'Budget mensuel non rempli — apport non comptabilisé'}</div>
         </div>
       </div>
 
@@ -38740,7 +38983,7 @@ function renderS4Window_AV(s, f) {
         </div>
       </div>
       <div class="s4-win-eco">
-        Abattement applicable : <strong>${formatCurrency(abattement)}</strong> (couple ${s.parts > 1 ? 'oui' : 'non'}). Gains imposables au-delà : <strong>${formatCurrency(gainsTaxables)}</strong> → IR estimé ${formatCurrency(pfu75)} (PFU ${(cfg.assuranceVie.pfuApres8 * 100).toFixed(1)} %) + ~${formatCurrency(gainsTaxables * cfg.ps.rate)} de PS.
+        Abattement applicable : <strong>${formatCurrency(abattement)}</strong> (couple ${s.parts > 1 ? 'oui' : 'non'}). Gains imposables au-delà : <strong>${formatCurrency(gainsTaxables)}</strong> → IR estimé ${formatCurrency(pfu75)} (PFU ${(cfg.assuranceVie.pfuApres8 * 100).toFixed(1)} %) + ~${formatCurrency(rachat * cfg.ps.rate)} de PS (l&apos;abattement ne s&apos;applique qu&apos;à l&apos;impôt : les prélèvements sociaux portent sur tous les gains).
       </div>
       <div class="s4-win-warn">
         ⚠️ <strong>Points de vigilance</strong> : abattement annuel non reportable (à utiliser chaque année), PFU ${(cfg.assuranceVie.pfuApres8 * 100).toFixed(1)} % conditionné aux primes versées avant 70 ans et sous plafond (~${formatCurrency(cfg.assuranceVie.plafondPFUFavorise)}/personne). Au-delà : PFU ${(cfg.pfu.ir * 100).toFixed(1)} %.
@@ -39223,7 +39466,7 @@ function renderS5Header() {
     <div class="s5-header">
       <span class="s5-eyebrow">Simulateurs · Stress Test Patrimonial</span>
       <h1 class="s5-title">Stress Test — combien résisterais-tu à un choc ?</h1>
-      <p class="s5-intro">5 scénarios qui n&apos;arrivent qu&apos;aux autres jusqu&apos;à ce qu&apos;ils arrivent. FINEA évalue ta <strong>vulnérabilité éducative</strong> face à chacun, en lisant ce que tu as déjà saisi (Budget M1, Bilan S3, Crédit S2). L&apos;objectif : renforcer la résilience, pas anxieuser.</p>
+      <p class="s5-intro">5 scénarios qui n&apos;arrivent qu&apos;aux autres jusqu&apos;à ce qu&apos;ils arrivent. FINEA évalue ta <strong>vulnérabilité éducative</strong> face à chacun, en lisant ce que tu as déjà saisi (Budget mensuel, Bilan patrimonial, Achat vs Location). L&apos;objectif : renforcer la résilience, pas anxieuser.</p>
     </div>`;
 }
 
@@ -39251,7 +39494,7 @@ function renderS5Profil(p, state) {
   items.push(`
     <div class="s5-profil-item">
       <span class="s5-profil-label">Mensualité crédit</span>
-      <span class="s5-profil-value">${p.mensualiteCredit > 0 ? formatCurrency(p.mensualiteCredit) : '<span class="s5-profil-missing">— Pas de simulation S2</span>'}</span>
+      <span class="s5-profil-value">${p.mensualiteCredit > 0 ? formatCurrency(p.mensualiteCredit) : '<span class="s5-profil-missing">— Pas de simulation Achat vs Location</span>'}</span>
     </div>`);
   items.push(`
     <div class="s5-profil-item">
@@ -40566,7 +40809,7 @@ function renderS3Full(s, t) {
         <div class="s3-kpi">
           <div class="s3-kpi-label">Liquidité</div>
           <div class="s3-kpi-value">${formatCurrency(t.liquides)}</div>
-          <div class="s3-kpi-sub">${t.ratioLiquiditeMois != null ? Math.round(t.ratioLiquiditeMois) + ' mois de charges' : 'M1 non connecté'}</div>
+          <div class="s3-kpi-sub">${t.ratioLiquiditeMois != null ? Math.round(t.ratioLiquiditeMois) + ' mois de charges' : 'Budget mensuel non rempli'}</div>
         </div>
       </div>
 
@@ -41271,7 +41514,7 @@ function _dbTodoBand() {
   const rows = decisions.slice(0, 3).map(d => {
     const u = URG[d.urgency] || URG.green;
     const ic = (typeof D2_FICON !== 'undefined' && D2_FICON[d.id]) ? D2_FICON[d.id] : 'target';
-    return `<button type="button" class="db-todo-row" onclick="openD2()">
+    return `<button type="button" class="db-todo-row" onclick="_dbOpenDecision('${d.id}')">
         <span class="db-todo-ic">${fIcon(ic, 'ficon')}</span>
         <span class="db-todo-txt"><span class="db-todo-urg" style="color:${u[1]}">${u[0]}</span>${d.title}</span>
         <span class="db-todo-go">→</span>
@@ -41281,10 +41524,22 @@ function _dbTodoBand() {
       <div class="db-todo">
         <div class="db-todo-head">
           <span class="db-todo-eyebrow">À faire · Décisions</span>
-          <button type="button" class="db-todo-all" onclick="openD2()">Ouvrir le Cockpit →</button>
+          <button type="button" class="db-todo-all" onclick="_dbOpenDecision()">Ouvrir le Cockpit →</button>
         </div>
         ${rows || '<div class="db-todo-empty">Rien d&apos;urgent ce mois-ci. Tes décisions apparaîtront ici dès qu&apos;un signal le justifie.</div>'}
       </div>`;
+}
+
+/* Retour 20/12 « les décisions ne s'ouvrent pas » : openD2() ouvrait le Cockpit DERRIÈRE le
+   Pilotage (même z-index, placé plus haut dans la page) → rien ne bougeait à l'écran. On passe
+   par la navigation (historique : « Retour » ramène au Pilotage) et on déplie la décision cliquée. */
+function _dbOpenDecision(id) {
+  if (id && typeof _d2ExpandedIds !== 'undefined') _d2ExpandedIds.add(id);
+  modnavGo('d2');
+  if (id) setTimeout(() => {
+    const c = document.getElementById('d2Card_' + id);
+    if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, 80);
 }
 
 function renderDashBase() {
@@ -41530,6 +41785,20 @@ function _dbStudioShelfStats(niveau, toolsList, toolMetrics) {
     } catch (_) { return false; }
   }).length;
   return { used, total: shelf.length };
+}
+/* Même compte que la carte Studio du Pilotage, utilisable partout (Rituel, édition annuelle).
+   Retour 20/12 : le Rituel affichait encore « Outils complétés 0/6 ». */
+function _fineaStudioShelfNow() {
+  const sd = (typeof getStudioData === 'function' ? getStudioData() : null) || {};
+  const ids = ['T2','T3','T5','T4','T6','T7'];
+  const fns = { T2: dbT2Metric, T3: dbT3Metric, T5: dbT5Metric, T4: dbT4Metric, T6: dbT6Metric, T7: dbT7Metric };
+  const toolsList = ids.map(id => { const d = sd[id] || {}; return { id, started: !!d._started, completed: !!d._completed }; });
+  const toolMetrics = {};
+  ids.forEach(id => { try { toolMetrics[id] = fns[id](sd[id]) || {}; } catch (_) { toolMetrics[id] = {}; } });
+  const niveau = (typeof currentUser !== 'undefined' && currentUser && typeof getEffectiveNiveauId === 'function') ? getEffectiveNiveauId(currentUser) : 0;
+  const st = _dbStudioShelfStats(niveau, toolsList, toolMetrics);
+  const started = toolsList.filter(t => t.started && !(t.completed || /<strong>/.test((toolMetrics[t.id] || {}).line || ''))).length;
+  return { completed: st.used, started, total: st.total, shelf: true };
 }
 
 function renderDBStudioCard(used, total, started) {
@@ -45788,12 +46057,9 @@ function _appHandleHash() {
   else appRoute(path || 'parcours');
 }
 window.addEventListener('hashchange', _appHandleHash);
-document.addEventListener('DOMContentLoaded', () => {
-  if ((location.hash || '').startsWith('#apprendre')) _appHandleHash();
-});
-if (document.readyState !== 'loading' && (location.hash || '').startsWith('#apprendre')) {
-  _appHandleHash();
-}
+// Au chargement : on attend que le compte soit restauré, sinon openApprendre voit
+// currentUser = null et ouvre la connexion alors que l'utilisateur est bien connecté.
+if ((location.hash || '').startsWith('#apprendre')) _fineaWhenSessionRestored(_appHandleHash);
 
 /* ─── Leçon en ACCÈS PUBLIC (hook d'acquisition, sans login) ───
    Une leçon « héro » (ex. la fiche de paie) devient partageable et lisible par un
@@ -45917,10 +46183,9 @@ function _fineaHandleEmailDeeplink() {
   if (fn) { try { fn(); } catch (_) {} }
 }
 window.addEventListener('hashchange', _fineaHandleEmailDeeplink);
-document.addEventListener('DOMContentLoaded', () => {
-  // Laisse l'app s'initialiser (session/espace) avant d'ouvrir l'overlay.
-  if (_FINEA_EMAIL_ROUTES[_fineaHashRoute()]) setTimeout(_fineaHandleEmailDeeplink, 700);
-});
+// Laisse l'app restaurer la session (et ouvrir l'espace) avant d'ouvrir l'overlay : un délai
+// fixe de 700 ms ne suffisait pas quand la restauration attend le serveur.
+if (_FINEA_EMAIL_ROUTES[_fineaHashRoute()]) _fineaWhenSessionRestored(() => setTimeout(_fineaHandleEmailDeeplink, 50));
 
 const PRICING_SCOPE_DEF = {
   solo:  {
@@ -46266,7 +46531,8 @@ function buildMobilePricingCards() {
   if (wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('pricing-mobile-cards')) return;
 
   const ths = table.querySelectorAll('thead th');
-  const offers = Array.from(ths).slice(1).map(th => th.textContent.trim());
+  // innerHTML (et non textContent) : garde le symbole en or (◐ ▲ ◆ ✦) de chaque offre.
+  const offers = Array.from(ths).slice(1).map(th => th.innerHTML.trim());
   const rows = table.querySelectorAll('tbody tr');
 
   const container = document.createElement('div');
@@ -46288,14 +46554,17 @@ function buildMobilePricingCards() {
         const cells = row.querySelectorAll('td');
         if (cells.length >= offerIdx + 2) {
           const label = cells[0].innerHTML;
-          const val = cells[offerIdx + 1].innerHTML.trim();
+          let val = cells[offerIdx + 1].innerHTML.trim();
+          // Même pastille turquoise que le tableau ordinateur (le ✓ brut s'affichait en noir).
+          const m = cells[offerIdx + 1].textContent.trim().match(/^✓\s*(.*)$/);
+          if (m && !/fdot/.test(val)) val = '<span class="fcell"><span class="fdot fdot--yes"></span>' + (m[1] ? '<span class="fdot-txt">' + m[1] + '</span>' : '') + '</span>';
           if (val && val !== '—') {
             bodyHTML += `<div class="pricing-mobile-row"><span class="pml">${label}</span><span class="pmv">${val}</span></div>`;
           }
         }
       }
     });
-    details.innerHTML = `<summary>${offerName}</summary><div class="pricing-mobile-content">${bodyHTML}</div>`;
+    details.innerHTML = `<summary><span>${offerName}</span></summary><div class="pricing-mobile-content">${bodyHTML}</div>`;
     container.appendChild(details);
   });
 
@@ -46549,9 +46818,33 @@ function _dashSetView(which) {
   if (c) c.hidden = (which !== 'catalogue');
   if (typeof window.mtabSync === 'function') window.mtabSync();
 }
+/* Réglages « qualité Apple » : un sous-écran visible à la fois dans #dashReglagesView. */
+function _rgPush(name, focusId) {
+  const v = document.getElementById('dashReglagesView'); if (!v) return;
+  v.querySelectorAll('.rgx-pane').forEach(p => { p.hidden = (p.id !== 'rgPane-' + name); });
+  _dashScrollTop();
+  if (focusId) setTimeout(() => { const t = document.getElementById(focusId); if (t && !t.hidden) t.scrollIntoView({ block: 'start' }); }, 30);
+}
+function _rgBack() { _rgPush('root'); }
+function _rgFillIdentity() {
+  if (!currentUser) return;
+  const full = ((currentUser.prenom || '') + ' ' + (currentUser.nom || '')).trim();
+  const ini = ((currentUser.prenom || '').charAt(0) + (currentUser.nom || '').charAt(0)).toUpperCase() || (currentUser.email || '?').charAt(0).toUpperCase();
+  const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  set('rgProfName', full || 'Mon compte'); set('rgProfEmail', currentUser.email || '');
+  set('rgHeroName', full || 'Mon compte'); set('rgAvatar', ini); set('rgAvatarLg', ini);
+  // Sécurité : un compte Google n'a pas de mot de passe FINEA et son adresse est prouvée par Google.
+  const g = currentUser.oauth === 'google';
+  set('rgAuthMethod', g ? 'Google' : 'E-mail et mot de passe');
+  const pb = document.getElementById('rgPassBlock'); if (pb) pb.hidden = g;
+  const vr = document.getElementById('rgVerifyRow'); if (vr) vr.hidden = g;
+  set('rgAuthFoot', g ? 'Ton compte est relié à Google : ton adresse est confirmée et ton mot de passe se gère depuis ton compte Google.'
+                      : 'Si ton adresse est déjà confirmée, FINEA te le dit et n\'envoie rien.');
+}
 function dashShowReglages() {
   if (!document.getElementById('dashReglagesView')) return;
   _dashSetView('reglages');
+  _rgPush(window._rgPendingPane || 'root'); window._rgPendingPane = null;
   if (typeof renderDashOfferCard === 'function') renderDashOfferCard();
   if (typeof renderDashSupportCard === 'function') renderDashSupportCard();
   if (currentUser) {
@@ -46559,13 +46852,8 @@ function dashShowReglages() {
     set('dashProfPrenom', currentUser.prenom); set('dashProfNom', currentUser.nom);
     set('dashProfEmail', currentUser.email); set('dashProfDOB', currentUser.dob);
     var ph = document.getElementById('dashProfPhone'); if (ph) ph.value = currentUser.phone || '';
-    // En-tête compact (mobile) : nom + e-mail, formulaire replié
-    var n = document.getElementById('rgProfName'), e = document.getElementById('rgProfEmail');
-    if (n) n.textContent = ((currentUser.prenom || '') + ' ' + (currentUser.nom || '')).trim() || '—';
-    if (e) e.textContent = currentUser.email || '';
-    var pc = document.getElementById('dashProfileCard'), pe = document.getElementById('rgProfEdit');
-    if (pc) pc.classList.add('rg-prof-collapsed');
-    if (pe) pe.textContent = 'Modifier';
+    ['dashPassCurrent', 'dashPassNew', 'dashPassConfirm'].forEach(function (id) { set(id, ''); });
+    _rgFillIdentity();
   }
   if (typeof renderDashSidebar === 'function') renderDashSidebar('reglages');
   _dashScrollTop();
@@ -46601,11 +46889,18 @@ function dashAvatarMenu(ev) {
   const u = currentUser || {}, niv = currentUser ? getEffectiveNiveauId(currentUser) : 0;
   const offer = (typeof OFFERS !== 'undefined' && OFFERS[niv]) ? 'Offre ' + OFFERS[niv].label : '';
   const svg = d => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
-  m.innerHTML = '<div class="who"><b>' + _escapeHtml(u.prenom || 'Mon compte') + '</b>' + _escapeHtml(offer) + '</div>'
-    + (FINEA_BETA_FEEDBACK ? '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'fb\')">' + svg('<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-5.1A8.38 8.38 0 0 1 3.5 11 8.5 8.5 0 0 1 12 3a8.38 8.38 0 0 1 9 8.5z"/>') + 'Envoyer un retour<span class="tag">Bêta</span></button>' : '')
-    + '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'rg\')">' + svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>') + 'Mon compte et réglages</button>'
+  // Grammaire « Réglages qualité Apple » (maquette du 20/12) : identité, lignes à icônes, déconnexion en rouge.
+  const ini = ((u.prenom || '').charAt(0) + (u.nom || '').charAt(0)).toUpperCase() || 'F';
+  const sc = (typeof _offerCurrent === 'function' && currentUser) ? _offerCurrent().scopeType : 'solo';
+  const scope = sc === 'duo' ? ' · Duo' : sc === 'foyer' ? ' · Foyer' : '';
+  const ic = d => '<span class="ava-ic">' + svg(d) + '</span>';
+  m.innerHTML = '<div class="who"><span class="ava-av" aria-hidden="true">' + _escapeHtml(ini) + '</span><span><b>' + _escapeHtml(u.prenom || 'Mon compte') + '</b>' + _escapeHtml(offer + (offer ? scope : '')) + '</span></div>'
     + '<div class="sep" role="separator"></div>'
-    + '<button type="button" role="menuitem" class="mi out" onclick="_dashAvaPick(\'out\')">' + svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>') + 'Se déconnecter</button>';
+    + '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'rg\')">' + ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>') + 'Réglages</button>'
+    + '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'of\')">' + ic('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>') + 'Mon offre</button>'
+    + (FINEA_BETA_FEEDBACK ? '<button type="button" role="menuitem" class="mi" onclick="_dashAvaPick(\'fb\')">' + ic('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.6L3 20l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"/>') + 'Envoyer un retour<span class="tag">Bêta</span></button>' : '')
+    + '<div class="sep" role="separator"></div>'
+    + '<button type="button" role="menuitem" class="mi out" onclick="_dashAvaPick(\'out\')">' + ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>') + 'Se déconnecter</button>';
   const r = anchor.getBoundingClientRect();
   m.style.top = Math.round(r.bottom + 8) + 'px';
   m.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
@@ -46619,7 +46914,8 @@ function _dashAvaClose() {
 function _dashAvaPick(k) {
   _dashAvaClose();
   if (k === 'fb' && typeof openFeedback === 'function') openFeedback();
-  else if (k === 'rg') dashShowReglages();
+  else if (k === 'rg') dashOpenReglages();
+  else if (k === 'of') { window._rgPendingPane = 'offre'; dashOpenReglages(); }
   else if (k === 'out') { const b = document.getElementById('dashLogout'); if (b) b.click(); else if (typeof _fineaDoLogout === 'function') _fineaDoLogout(); }
 }
 function dashShowCatalogue() {
@@ -46668,13 +46964,7 @@ function dashOpenReglages() {
   window._dashPendingView = 'reglages';
   modnavGo('home');
 }
-function dashToggleProfileEdit() {
-  const pc = document.getElementById('dashProfileCard'), pe = document.getElementById('rgProfEdit');
-  if (!pc) return;
-  const collapsed = pc.classList.toggle('rg-prof-collapsed');
-  if (pe) pe.textContent = collapsed ? 'Modifier' : 'Fermer';
-  if (!collapsed) { const f = document.getElementById('dashProfPrenom'); if (f) { try { f.focus({ preventScroll: true }); } catch (_) {} } }
-}
+function dashToggleProfileEdit() { _rgPush('profil'); }   // ancien bouton « Modifier » (compatibilité)
 
 // ── Modèle « apple.com » : le rail montre 6 destinations NETTES ; le SURVOL
 //    d'une destination ouvre un volet (flyout) de ses surfaces à droite du rail,
@@ -48458,7 +48748,7 @@ function _ritGeneratePriorities() {
         code: 'checkT7', score: 71,
         title: 'Ta transition approche',
         why: `Ton saut professionnel est prévu dans <strong>${r.moisAvantSaut} mois</strong>. Il manque ${formatCurrency(r.manque)}.`,
-        how: 'Vérifie tes hypothèses dans T7 et la solidité de ton épargne de saut.',
+        how: 'Vérifie tes hypothèses dans Transition Pro et la solidité de ton épargne de saut.',
         impact: 'Réduit le risque d&apos;être à court au moment de décider.',
         tool: 't7',
       });
@@ -48489,15 +48779,13 @@ function _ritGenerateSnapshot() {
   let scoreDelta = null;
   if (h.length >= 2) scoreDelta = h[h.length - 1].score - h[h.length - 2].score;
 
-  // Studio counts
-  const tools = ['T2','T3','T4','T5','T6','T7'];
-  const completed = tools.filter(t => (sd[t] || {})._completed).length;
-  const started = tools.filter(t => (sd[t] || {})._started && !(sd[t] || {})._completed).length;
+  // Studio : toute l'étagère accessible au palier (même compte que le Pilotage)
+  const studio = _fineaStudioShelfNow();
 
   return {
     score, scoreDelta, axes,
     m1: m1 ? { revenus: m1.revenusMensuels, depenses: m1.depensesMensuels, capacite: m1.epargneCapacite, monthsAveraged: m1.monthsAveraged } : null,
-    studio: { completed, started, total: tools.length },
+    studio,
   };
 }
 
@@ -48717,7 +49005,7 @@ function _ritRenderPostMortem(prevBilan) {
 }
 
 function _ritGetRecap(bilan, prevBilan) {
-  const s = bilan.snapshot;
+  let s = bilan.snapshot;
   const ps = prevBilan ? prevBilan.snapshot : null;
   const cards = [];
   // Score
@@ -48749,7 +49037,8 @@ function _ritGetRecap(bilan, prevBilan) {
   } else {
     cards.push(`<div class="rit-recap"><div class="rit-recap-label">Capacité épargne</div><div class="rit-recap-value" style="color:var(--ink-soft);">—</div><div class="rit-recap-sub">Budget requis</div></div>`);
   }
-  // Studio
+  // Studio — un bilan enregistré avant le 20/12 comptait 6 outils : on recalcule.
+  if (!s.studio || !s.studio.shelf) s = Object.assign({}, s, { studio: _fineaStudioShelfNow() });
   cards.push(`
     <div class="rit-recap">
       <div class="rit-recap-label">Outils complétés</div>
@@ -48951,7 +49240,7 @@ function _ritRenderAnnual() {
         </div>
         <div class="rit-annual-stat">
           <div class="rit-annual-stat-label">Outils complétés</div>
-          <div class="rit-annual-stat-value">${completedMax}<span style="font-size:14px;color:rgba(250,247,242,0.55);">/6</span></div>
+          <div class="rit-annual-stat-value">${completedMax}<span style="font-size:14px;color:rgba(250,247,242,0.55);">/${_fineaStudioShelfNow().total}</span></div>
           <div class="rit-annual-stat-sub">au plus haut de l&apos;année</div>
         </div>
         <div class="rit-annual-stat">
@@ -52201,6 +52490,91 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script>
+/* LOT 12 — Replis mobiles des outils (retour fondateur 20/12/2026). Voir <style id="finea-mobile-lot12-replis">.
+   Sous 768 px seulement : chaque bloc listé se lit par son titre et se déplie d'un tap. Les outils
+   se redessinent souvent (à chaque saisie) : l'état ouvert/fermé est mémorisé par titre et
+   réappliqué aux nouveaux nœuds. Au-dessus de 768 px, toutes les classes sont retirées. */
+(function () {
+  var MQ = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+  var SCOPE = '[id$="Overlay"] ';
+  var RULES = [
+    { k: 'ped', sel: '[class$="-pedago"]', head: ':scope > :nth-child(-n+2)' },
+    { k: 'win', sel: '.s4-win', head: ':scope > .s4-win-head' },
+    { k: 'sc5', sel: '.s5-card', head: ':scope > .s5-card-head, :scope > .s5-card-impact' },
+    { k: 'mod', sel: '.s6-module', head: ':scope > .s6-module-head, :scope > .s6-module-tagline' },
+    { k: 'chk', sel: '.s6-cl-group', head: ':scope > :first-child' },
+    { k: 'd1s', sel: '.d1-section', head: ':scope > .d1-section-head', openFirst: true, skip: ':scope > .d1-heatmap, :scope > .d1-axes' },
+    { k: 's2b', sel: '.s2-block', head: ':scope > .s2-block-head', openFirst: true },
+    { k: 's3s', sel: '.s3-section', head: ':scope > :first-child', openFirst: true }
+  ];
+  var CLAMP = '.s1-intro, .s2-intro, .s3-intro, .s4-intro, .s5-intro, .s6-intro, .d1-intro';
+  var state = {};                       // clé → true (ouvert) / false (fermé)
+  function keyOf(r, el) {
+    var h = el.querySelector(r.head.split(',')[0].replace(':scope > ', '')) || el.firstElementChild;
+    return r.k + ':' + (h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '');
+  }
+  function setup() {
+    if (!MQ || !MQ.matches) return;
+    RULES.forEach(function (r) {
+      var seen = new Map();
+      document.querySelectorAll(SCOPE + r.sel).forEach(function (el) {
+        if (el.dataset.mf) return;
+        if (r.skip && el.querySelector(r.skip)) return;   // rails horizontaux : déjà compacts, restent ouverts
+        var heads = el.querySelectorAll(r.head);
+        if (!heads.length || heads.length === el.children.length) return;
+        el.dataset.mf = '1';
+        heads.forEach(function (h) { h.classList.add('mf-h'); });
+        el.classList.add('mf');
+        var key = keyOf(r, el);
+        el.dataset.mfKey = key;
+        var parent = el.parentElement, idx = seen.get(parent) || 0; seen.set(parent, idx + 1);
+        var open = key in state ? state[key] : (r.openFirst && idx === 0 && !parent.querySelector(':scope > .mf:not(.mf-c)'));
+        el.classList.toggle('mf-c', !open);
+      });
+    });
+    document.querySelectorAll(SCOPE + CLAMP).forEach(function (el) {
+      if (el.dataset.mfc) return;
+      el.dataset.mfc = '1';
+      if (el.textContent.trim().length < 180) return;   // pas de lecture de mise en page (content-visibility)
+      el.classList.add('mf-clamp');
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'mf-more'; more.textContent = 'Lire la suite';
+      more.addEventListener('click', function () {
+        var x = el.classList.toggle('mf-x'); more.textContent = x ? 'Réduire' : 'Lire la suite';
+      });
+      el.insertAdjacentElement('afterend', more);
+    });
+  }
+  function teardown() {
+    document.querySelectorAll('[data-mf]').forEach(function (el) {
+      el.classList.remove('mf', 'mf-c'); delete el.dataset.mf; delete el.dataset.mfKey;
+      el.querySelectorAll('.mf-h').forEach(function (h) { h.classList.remove('mf-h'); });
+    });
+    document.querySelectorAll('[data-mfc]').forEach(function (el) { el.classList.remove('mf-clamp', 'mf-x'); delete el.dataset.mfc; });
+    document.querySelectorAll('.mf-more').forEach(function (b) { b.remove(); });
+  }
+  var tm = 0;
+  function schedule() { clearTimeout(tm); tm = setTimeout(setup, 30); }
+  document.addEventListener('click', function (e) {
+    if (!MQ || !MQ.matches) return;
+    var h = e.target.closest && e.target.closest('.mf-h');
+    if (!h || e.target.closest('input, select, textarea, a, button:not(.mf-h)')) return;
+    var box = h.parentElement;
+    if (!box || !box.classList.contains('mf')) return;
+    var open = box.classList.contains('mf-c');
+    box.classList.toggle('mf-c', !open);
+    if (box.dataset.mfKey) state[box.dataset.mfKey] = open;
+  });
+  function start() {
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    if (MQ && MQ.addEventListener) MQ.addEventListener('change', function () { MQ.matches ? setup() : teardown(); });
+    setup();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window._fineaMobileFolds = setup;
+})();
+</script>
+<script>
 /* Refonte landing : convertit ✓ / ✗ / — des tableaux (écosystème + comparatif détaillé) en pastilles
    turquoise (oui) / grise (non), en conservant tout texte qui suit (ex. « ✓ Propriétaire »). */
 (function(){
@@ -52226,155 +52600,905 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     SÉLECTEUR DE NIVEAU — DEV / LOCAL UNIQUEMENT
-     But : tester le gating par abonnement (voir ce qui est bloqué/débloqué de
-     Gratuit→Architecte) sans passer par Stripe ni toucher au flag bêta.
+     POSTE DÉVELOPPEUR — DEV / LOCAL UNIQUEMENT  (remplace le « SÉLECTEUR DE NIVEAU », 19/12/2026)
+     Spec : FINEA/conseil/bannette/2026-12-19-maquette-poste-developpeur.html
      • Visible seulement sur localhost / fichier local, ou pour un compte DEV_EMAILS.
-     • Mémorise le choix (localStorage) et recharge pour que tout se re-gate.
-     • « Off » rend la main au comportement normal (plancher bêta Maîtrise).
+       ⚠️ Contrôle côté navigateur : le panneau ne donne AUCUN pouvoir serveur. Il simule,
+       affiche et réinitialise localement. Il n'affiche jamais de jeton ni de clé.
+     • 3 modes : 'closed' (languette) · 'docked' (volet 360 px à droite ; sur téléphone,
+       feuille du bas posée AU-DESSUS du dock .mtab, avec un état réduit 'mini') ·
+       'detached' (fenêtre séparée, reliée par BroadcastChannel('finea-dev')).
+     • Onglets : État · Personas · Écrans · Horloge · Qualité · Labo.
+     • Personas : comptes fictifs chargés LOCALEMENT. Tant qu'un persona est actif, AUCUN
+       appel ne part vers Supabase ni Stripe (_postAuthed simulé + garde fetch), dans tous
+       les onglets. À la sortie, le stockage local est restauré à l'identique (instantané).
+     • Clés : finea_dev_tier (niveau L0–L4), finea_dev_panel (mode/onglet), finea_dev_flags,
+       finea_dev_persona* et finea_dev_clock_offset (mode persona seulement).
 ═══════════════════════════════════════════════════════════════════════ -->
 <script>
 (function(){
-  var KEY = 'finea_dev_tier';
-  // Applique l'override le plus tôt possible (lu live par getEffectiveNiveauId).
-  try {
-    var saved = localStorage.getItem(KEY);
-    window.__FINEA_DEV_TIER = (saved === null || saved === '') ? null : saved;
-  } catch(e){ window.__FINEA_DEV_TIER = null; }
+  'use strict';
+  var TIER_KEY = 'finea_dev_tier', PANEL_KEY = 'finea_dev_panel', OLD_OPEN_KEY = 'finea_dev_tier_open',
+      FLAGS_KEY = 'finea_dev_flags', CLOCK_KEY = 'finea_dev_clock_offset',
+      P_KEY = 'finea_dev_persona', P_RETURN = 'finea_dev_persona_return', P_SNAP = 'finea_dev_persona_snapshot',
+      P_TIER = 'finea_dev_persona_tier', P_SEEDED = 'finea_dev_persona_seeded',
+      P_PENDING = 'finea_dev_persona_pending', P_RESTORE = 'finea_dev_persona_restore';
+  var LABELS = ['L0 Gratuit','L1 Déclic','L2 Fondation','L3 Maîtrise','L4 Architecte'];
+  var OFFER_KEYS = ['free','declic','fondation','maitrise','architecte'];
+  var DAY = 86400000;
 
   function isLocalHost(){
     var h = (location.hostname||'').toLowerCase();
     return !h || h==='localhost' || h==='127.0.0.1' || h==='[::1]' || h.endsWith('.local') || h.endsWith('.localhost');
   }
-  function isDevAccount(){
-    try { return (typeof FineaAccess!=='undefined' && typeof currentUser!=='undefined' && FineaAccess.isDev(currentUser)); }
-    catch(e){ return false; }
+  function sget(st,k){ try { return st.getItem(k); } catch(e){ return null; } }
+  function sset(st,k,v){ try { if (v==null) st.removeItem(k); else st.setItem(k,v); return true; } catch(e){ return false; } }
+  function jget(st,k,fb){ try { var v = st.getItem(k); return v==null ? fb : JSON.parse(v); } catch(e){ return fb; } }
+  // Recharge SANS l'ancre (#apprendre/…) : après un changement de niveau ou de persona, on repart
+  // de l'espace plutôt que de rouvrir l'écran profond où l'on était.
+  function reloadClean(){ if (location.hash) location.replace(location.pathname + location.search); else location.reload(); }
+  function isDevUser(u){ try { return !!(u && u.email && typeof FineaAccess!=='undefined' && FineaAccess.isDev(u)); } catch(e){ return false; } }
+  function cu(){ try { return (typeof currentUser!=='undefined') ? currentUser : null; } catch(e){ return null; } }
+  function notify(msg, kind){ if (typeof showNotification==='function') try { showNotification(msg, kind||'info', 4000); } catch(e){} }
+
+  /* ── Comptes fictifs (aucune vraie donnée : persona fictive, cf. règle « données de test ») ── */
+  var PERSONAS = {
+    lea:    { prenom:'Léa',    nom:'Martin',  desc:'Nouvelle inscrite · Gratuit · sans diagnostic', tier:0 },
+    hugo:   { prenom:'Hugo',   nom:'Bernard', desc:'À mi-parcours · Fondation · score 58', tier:2,
+              score:{ global:58, axes:{ liquidite:62, structure:55, dette:70, croissance:41, protection:60 } } },
+    camille:{ prenom:'Camille',nom:'Roux',    desc:'Titulaire d’un Duo · Maîtrise · score 71', tier:3, scope:'duo', role:'owner',
+              score:{ global:71, axes:{ liquidite:74, structure:68, dette:80, croissance:62, protection:70 } } },
+    thomas: { prenom:'Thomas', nom:'Roux',    desc:'Partenaire de Camille dans son Duo', tier:3, scope:'duo', role:'partner' },
+    nadia:  { prenom:'Nadia',  nom:'Haddad',  desc:'Foyer de 4 · 1 invitation en attente', tier:3, scope:'foyer', role:'owner',
+              score:{ global:64, axes:{ liquidite:60, structure:66, dette:72, croissance:55, protection:66 } } },
+    marc:   { prenom:'Marc',   nom:'Lefèvre', desc:'Architecte · score 82', tier:4,
+              score:{ global:82, axes:{ liquidite:85, structure:84, dette:90, croissance:72, protection:80 } } }
+  };
+  function personaEmail(id){ return 'persona-' + id + '@demo.finea.invalid'; }
+  function personaScopeFixture(id){
+    var p = PERSONAS[id]; if (!p || !p.scope) return { ok:true, scope:null, members:[], invites:[], myRole:null };
+    var t0 = new Date(Date.now() - 40*DAY).toISOString();
+    var scope = { id:'persona-scope-'+p.scope, type:p.scope, offer:'maitrise', max_members:(p.scope==='duo'?2:5), foyer360_enabled:true };
+    function m(pid, prenom, role, owner){ return { id:'persona-space-'+pid, user_id:'persona-'+pid, prenom:prenom, email:personaEmail(pid), role:role, isOwner:!!owner, created_at:t0 }; }
+    if (p.scope === 'duo') return { ok:true, scope:scope, myRole:p.role,
+      members:[ m('camille','Camille','owner',true), m('thomas','Thomas','partner',false) ], invites:[] };
+    return { ok:true, scope:scope, myRole:p.role,
+      members:[ m('nadia','Nadia','owner',true), m('karim','Karim','partner',false), m('ines','Inès','junior',false) ],
+      invites:[ { token:'persona-invite-lou', email:personaEmail('lou'), prenom:'Lou', kind:'adult', created_at:new Date(Date.now()-2*DAY).toISOString() } ] };
   }
 
-  var LABELS = ['L0 Gratuit','L1 Déclic','L2 Fondation','L3 Maîtrise','L4 Architecte'];
+  /* ═══ 0. AVANT LE BOOT DE L'APP : entrée / sortie de persona, garde réseau, horloge ═══
+     Ce script tourne avant DOMContentLoaded : l'app n'a encore lu ni le compte ni le serveur. */
 
-  function build(){
-    if (!isLocalHost() && !isDevAccount()) return;      // jamais visible pour un vrai user public
-    if (document.getElementById('fineaDevTier')) return;
-
-    var cur = window.__FINEA_DEV_TIER;
-    var wrap = document.createElement('div');
-    wrap.id = 'fineaDevTier';
-    wrap.setAttribute('style', [
-      // Panneau replié par défaut, ancré au bord droit à mi-hauteur : en bas à gauche il
-      // recouvrait le contenu et le dock de nav sur mobile (retour testeurs 09/12).
-      'position:fixed','right:40px','top:38%','z-index:2147483646',
-      'background:rgba(10,31,68,0.94)','color:#FAF7F2','border:1px solid rgba(201,169,97,0.5)',
-      'border-radius:12px','padding:8px 9px','font:600 11px/1.2 system-ui,-apple-system,sans-serif',
-      'box-shadow:0 8px 28px rgba(10,31,68,0.35)','backdrop-filter:blur(6px)','user-select:none','max-width:220px'
-    ].join(';'));
-
-    var title = document.createElement('div');
-    title.textContent = 'DEV · Niveau d’abonnement';
-    title.setAttribute('style','letter-spacing:.06em;text-transform:uppercase;font-size:9px;opacity:.65;margin-bottom:6px;');
-    wrap.appendChild(title);
-
-    var row = document.createElement('div');
-    row.setAttribute('style','display:flex;flex-wrap:wrap;gap:4px;');
-    for (var i=0;i<5;i++){
-      (function(lvl){
-        var b = document.createElement('button');
-        b.type='button';
-        b.textContent = 'L'+lvl;
-        b.title = LABELS[lvl];
-        var active = (cur!=null && parseInt(cur,10)===lvl);
-        b.setAttribute('style', [
-          'cursor:pointer','border-radius:7px','padding:5px 8px','font:700 11px/1 system-ui,sans-serif',
-          'border:1px solid '+(active?'#C9A961':'rgba(250,247,242,0.22)'),
-          'background:'+(active?'#C9A961':'transparent'),
-          'color:'+(active?'#0A1F44':'#FAF7F2')
-        ].join(';'));
-        b.onclick = function(){ setTier(String(lvl)); };
-        row.appendChild(b);
-      })(i);
+  // Sortie demandée au chargement précédent → on restaure l'instantané AVANT que l'app lise quoi que
+  // ce soit (fait au boot, pas au clic, pour qu'aucune écriture de fermeture de page ne s'y glisse).
+  if (sget(sessionStorage, P_RESTORE) === '1') {
+    sset(sessionStorage, P_RESTORE, null);
+    var snap = jget(localStorage, P_SNAP, null), keep = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k0 = localStorage.key(i);
+      if (k0 && k0.indexOf('finea_dev_') === 0 && k0.indexOf('finea_dev_persona') !== 0 && k0 !== CLOCK_KEY) keep[k0] = localStorage.getItem(k0);
     }
-    wrap.appendChild(row);
+    if (snap && typeof snap === 'object') {
+      try { localStorage.clear(); } catch(e){}
+      Object.keys(snap).forEach(function(k){ sset(localStorage, k, snap[k]); });
+    } else {
+      sset(localStorage, 'finea_currentUser', sget(localStorage, P_RETURN));
+    }
+    Object.keys(keep).forEach(function(k){ sset(localStorage, k, keep[k]); });
+    [P_KEY, P_RETURN, P_SNAP, P_TIER, P_SEEDED, CLOCK_KEY].forEach(function(k){ sset(localStorage, k, null); });
+    ['finea_access_cache','finea_currentUser','finea_rattrapage_shown'].forEach(function(k){ sset(sessionStorage, k, null); });
+  }
 
-    var off = document.createElement('button');
-    off.type='button';
-    off.textContent = (cur==null?'● Off (bêta)':'Off (rendre la main)');
-    off.setAttribute('style', [
-      'margin-top:6px','width:100%','cursor:pointer','border-radius:7px','padding:5px 8px',
-      'font:600 10px/1 system-ui,sans-serif','border:1px solid rgba(250,247,242,0.22)',
-      'background:'+(cur==null?'rgba(250,247,242,0.10)':'transparent'),'color:#FAF7F2'
-    ].join(';'));
-    off.onclick = function(){ setTier(null); };
-    wrap.appendChild(off);
-
-    var hint = document.createElement('div');
-    hint.textContent = cur==null ? 'Plancher bêta (Maîtrise)' : LABELS[parseInt(cur,10)];
-    hint.setAttribute('style','margin-top:5px;font-size:9px;opacity:.6;text-align:center;');
-    wrap.appendChild(hint);
-
-    // Double mode : porte « paiement réel » (adresse de test seulement ; le serveur
-    // n'accepte que les fondateurs / FINEA_LIVE_TESTERS).
-    if (typeof _fineaLiveDoor === 'function' && FINEA_CONFIG.IS_TEST_HOST) {
-      var live = document.createElement('button');
-      live.type = 'button';
-      function paintLive(){
-        var on = _fineaLiveDoor();
-        live.textContent = on ? '● Paiement RÉEL armé' : 'Paiement réel (fondateur)';
-        live.setAttribute('style', [
-          'margin-top:8px','width:100%','cursor:pointer','border-radius:7px','padding:6px 8px',
-          'font:700 10px/1.2 system-ui,sans-serif','border:1px solid '+(on?'#ef4444':'rgba(250,247,242,0.22)'),
-          'background:'+(on?'#b91c1c':'transparent'),'color:#FAF7F2'
-        ].join(';'));
+  // Entrée demandée → instantané du stockage local, puis le compte fictif devient le compte courant.
+  var pend = sget(sessionStorage, P_PENDING);
+  if (pend) {
+    sset(sessionStorage, P_PENDING, null);
+    var realUser = jget(localStorage, 'finea_currentUser', null);
+    if (PERSONAS[pend] && (isLocalHost() || isDevUser(realUser)) && !sget(localStorage, P_KEY)) {
+      var snapObj = {};
+      for (var j = 0; j < localStorage.length; j++) {
+        var k1 = localStorage.key(j);
+        if (k1 && k1.indexOf('finea_dev_persona') !== 0 && k1 !== CLOCK_KEY) snapObj[k1] = localStorage.getItem(k1);
       }
-      live.onclick = function(){
-        var on = !_fineaLiveDoor();
-        if (on && !confirm('Armer le PAIEMENT RÉEL ?\n\nLe prochain « Souscrire » débitera ta vraie carte (Stripe réel). Rembourse ensuite depuis Stripe.')) return;
-        _fineaSetLiveDoor(on); paintLive();
+      if (sset(localStorage, P_SNAP, JSON.stringify(snapObj))) {
+        var pp = PERSONAS[pend];
+        sset(localStorage, P_RETURN, realUser ? JSON.stringify(realUser) : null);
+        sset(localStorage, P_KEY, pend);
+        sset(localStorage, 'finea_currentUser', JSON.stringify({
+          email: personaEmail(pend), prenom: pp.prenom, nom: pp.nom, niveauId: pp.tier,
+          scopeType: pp.scope || 'solo', role_in_scope: pp.role || 'owner', _persona: pend
+        }));
+        ['finea_access_cache','finea_currentUser'].forEach(function(k){ sset(sessionStorage, k, null); });
+      } else {
+        sset(localStorage, P_SNAP, null);
+        window.__FINEA_DEV_PERSONA_ERROR = 'Stockage plein : impossible de sauvegarder ton état avant le mode persona.';
+      }
+    }
+  }
+
+  // Persona actif ? On le détecte dans TOUS les onglets (localStorage partagé) : un onglet ouvert
+  // pendant le mode persona doit lui aussi bloquer le réseau, sinon il pousserait des données
+  // fictives avec la vraie session Supabase.
+  var cuStored = jget(localStorage, 'finea_currentUser', null);
+  var PERSONA_ID = sget(localStorage, P_KEY) ||
+    ((cuStored && (cuStored._persona || /@demo\.finea\.invalid$/i.test(cuStored.email||''))) ? (cuStored._persona || 'inconnu') : null);
+  var PERSONA = PERSONA_ID ? (PERSONAS[PERSONA_ID] || { prenom:'Compte fictif', desc:'', tier:0 }) : null;
+  var PERSONA_RETURN = jget(localStorage, P_RETURN, null);
+  var PERSONA_DEV_OK = !!(PERSONA && (isLocalHost() || isDevUser(PERSONA_RETURN)));
+  var NET = { blocked: 0, simulated: 0, last: [] };
+  function netLog(what){ NET.last.unshift(what); if (NET.last.length > 8) NET.last.pop(); }
+
+  if (PERSONA) {
+    window.__FINEA_PERSONA = { id: PERSONA_ID, prenom: PERSONA.prenom, desc: PERSONA.desc };
+    // (a) Edge Functions : réponses simulées, rien ne part.
+    window._postAuthed = async function(fn){
+      var fx = null;
+      if (fn === 'list-scope') fx = personaScopeFixture(PERSONA_ID);
+      else if (fn === 'check-payment') { var t = PERSONA.tier || 0; fx = { ok:true, paid: t >= 1, offer: OFFER_KEYS[t], scope: PERSONA.scope || 'solo' }; }
+      if (fx) { NET.simulated++; netLog(fn + ' (simulé)'); schedulePublish(); return { ok:true, status:200, data:fx }; }
+      NET.blocked++; netLog(fn + ' (bloqué)'); schedulePublish();
+      return { ok:false, status:0, error:'persona_mode', data:{ ok:false, persona:true } };
+    };
+    // (b) Garde fetch : plus AUCUNE requête vers Supabase ni Stripe, quelle que soit la méthode.
+    var _realFetch = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      var url = (typeof input === 'string') ? input : ((input && input.url) || String(input||''));
+      if (/^https?:\/\/[^/]*(supabase\.co|stripe\.com)/i.test(url)) {
+        var meth = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+        NET.blocked++; netLog(meth + ' ' + url.replace(/^https?:\/\/[^/]+/, '').split('?')[0] + ' (bloqué)'); schedulePublish();
+        if (/\/auth\/v1\//.test(url)) return Promise.reject(new TypeError('Mode persona : appel bloqué'));
+        return Promise.resolve(new Response(JSON.stringify({ ok:false, persona:true, error:'persona_mode' }),
+          { status: 503, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return _realFetch(input, init);
+    };
+    // (c) Pas de rafraîchissement de la vraie session Supabase pendant le mode persona.
+    if (typeof window._getSupabaseAuth === 'function') {
+      var _realGetSb = window._getSupabaseAuth;
+      window._getSupabaseAuth = async function(){
+        var c = await _realGetSb();
+        try { c.auth.stopAutoRefresh(); } catch(e){}
+        return c;
       };
-      paintLive();
-      wrap.appendChild(live);
     }
-
-    document.body.appendChild(wrap);
-
-    // Languette repliée « DEV · Lx » : seul élément visible tant qu'on ne l'ouvre pas.
-    var OPEN_KEY = 'finea_dev_tier_open';
-    var chip = document.createElement('button');
-    chip.type = 'button';
-    chip.id = 'fineaDevTierChip';
-    chip.setAttribute('aria-label', 'Outil DEV : niveau d’abonnement');
-    chip.textContent = 'DEV · ' + (cur==null ? 'β' : 'L'+cur);
-    chip.setAttribute('style', [
-      'position:fixed','right:0','top:38%','z-index:2147483647','cursor:pointer',
-      'writing-mode:vertical-rl','transform:rotate(180deg)',
-      'background:rgba(10,31,68,0.92)','color:#C9A961','border:1px solid rgba(201,169,97,0.5)','border-left:none',
-      'border-radius:0 9px 9px 0','padding:10px 6px','font:700 10px/1 system-ui,-apple-system,sans-serif',
-      'letter-spacing:.08em','box-shadow:0 6px 18px rgba(10,31,68,0.25)','opacity:.85'
-    ].join(';'));
-    function setOpen(o){
-      wrap.style.display = o ? 'block' : 'none';
-      try { o ? localStorage.setItem(OPEN_KEY,'1') : localStorage.removeItem(OPEN_KEY); } catch(e){}
+    // (d) Le niveau DEV reste utilisable dans le persona (compte fictif ≠ DEV_EMAILS).
+    if (PERSONA_DEV_OK && typeof window._fineaDevTierAllowed === 'function') {
+      window._fineaDevTierAllowed = function(){ return true; };
     }
-    var startOpen = false;
-    try { startOpen = localStorage.getItem(OPEN_KEY) === '1'; } catch(e){}
-    setOpen(startOpen);
-    chip.onclick = function(){ setOpen(wrap.style.display === 'none'); };
-    document.body.appendChild(chip);
+    // (e) Horloge décalée (persona seulement : sur le vrai compte, la session expirerait).
+    var clockOff = parseInt(sget(localStorage, CLOCK_KEY) || '0', 10) || 0;
+    if (PERSONA_DEV_OK && clockOff) {
+      var RealDate = Date;
+      var FakeDate = function(){
+        var a = Array.prototype.slice.call(arguments);
+        if (!(this instanceof FakeDate)) return new RealDate(RealDate.now() + clockOff).toString();
+        if (!a.length) return new RealDate(RealDate.now() + clockOff);
+        return Reflect.construct(RealDate, a);
+      };
+      FakeDate.prototype = RealDate.prototype;
+      FakeDate.now = function(){ return RealDate.now() + clockOff; };
+      FakeDate.parse = RealDate.parse; FakeDate.UTC = RealDate.UTC;
+      window.__FINEA_REAL_DATE = RealDate;
+      window.Date = FakeDate;
+    }
+    // (f) Un autre onglet est sorti du persona → celui-ci recharge tout de suite (il réécrirait sinon
+    //     le compte fictif par-dessus l'état restauré).
+    window.addEventListener('storage', function(e){
+      if (e.key === P_KEY && !e.newValue) reloadClean();
+      if (e.key === null) reloadClean();
+    });
+  } else {
+    // Hors persona : un onglet qui voit un persona démarrer ailleurs recharge (et bloque à son tour).
+    window.addEventListener('storage', function(e){ if (e.key === P_KEY && e.newValue) reloadClean(); });
+  }
+
+  // Niveau DEV (lu au boot par getEffectiveNiveauId). En persona : clé dédiée, effacée à la sortie.
+  try {
+    var savedTier = PERSONA ? sget(localStorage, P_TIER) : sget(localStorage, TIER_KEY);
+    window.__FINEA_DEV_TIER = (savedTier === null || savedTier === '') ? null : savedTier;
+  } catch(e){ window.__FINEA_DEV_TIER = null; }
+
+  function devAllowed(){
+    if (isLocalHost()) return true;
+    if (isDevUser(cu())) return true;
+    return PERSONA_DEV_OK;
+  }
+
+  /* ── Tampon d'erreurs (20 dernières, mémoire seulement) ── */
+  var ERR = [];
+  function hhmmss(){ var d = new (window.__FINEA_REAL_DATE || Date)(); return d.toTimeString().slice(0,8); }
+  function pushErr(msg){ ERR.push({ t: hhmmss(), m: String(msg).slice(0, 400) }); if (ERR.length > 20) ERR.shift(); schedulePublish(); }
+  window.addEventListener('error', function(e){
+    if (!e || !e.message) return;
+    pushErr(e.message + (e.filename ? ' — ' + String(e.filename).split('/').pop() + ':' + (e.lineno||'?') : ''));
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e && e.reason; pushErr('Promesse rejetée : ' + ((r && (r.message || r)) || '?'));
+  });
+
+  /* ── Labo : drapeaux réservés au poste développeur ──
+     Usage dans le code de l'app : if (window.fineaFlag && fineaFlag('mon-drapeau')) { … }
+     ⚠️ Le code reste lisible dans la source : pour une interface pas finie, jamais pour un secret. */
+  window.FINEA_DEV_FLAGS = Object.assign({
+    'labo-demo': 'Démo du mécanisme : affiche une pastille « LABO » dans l’en-tête de ce panneau.'
+  }, window.FINEA_DEV_FLAGS || {});
+  window.fineaFlag = function(name){
+    if (!devAllowed()) return false;
+    var f = jget(localStorage, FLAGS_KEY, {}) || {};
+    return !!f[name];
+  };
+
+  /* ═══ 1. INTERFACE — fonction autonome : elle tourne dans l'app ET dans la fenêtre détachée
+     (injectée par toString, donc AUCUNE référence à une variable extérieure). ═══ */
+  function FDP_UI(doc, send, ctx){
+    var st = null;
+    var root = doc.createElement('div'); root.className = 'fdp-root';
+    var TABS = [['etat','État'],['personas','Personas'],['ecrans','Écrans'],['horloge','Horloge'],['qualite','Qualité'],['labo','Labo']];
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function tierTxt(t){ return t==null ? 'Off' : 'L'+t; }
+    function tabTxt(id){ for (var i=0;i<TABS.length;i++) if (TABS[i][0]===id) return TABS[i][1]; return ''; }
+    function row(k, v, cls){ return '<div class="fdp-row"><span>'+esc(k)+'</span><b class="'+(cls||'')+'">'+esc(v)+'</b></div>'; }
+    function btn(cmd, arg, label, sub, cls, dis){
+      return '<button type="button" class="fdp-btn '+(cls||'')+'" data-cmd="'+cmd+'" data-arg="'+esc(arg==null?'':arg)+'"'+(dis?' disabled':'')+'>'
+        + esc(label) + (sub ? '<small>'+esc(sub)+'</small>' : '') + '</button>';
+    }
+    function tierStrip(compact){
+      var t = st.tier, out = '', lv = compact ? ['0','3'] : ['0','1','2','3','4'];
+      lv.forEach(function(l){ out += '<button type="button" class="fdp-tb'+(t===l?' on':'')+'" data-cmd="setTier" data-arg="'+l+'" title="'+esc(st.labels[+l])+'">L'+l+'</button>'; });
+      out += '<button type="button" class="fdp-tb'+(t==null?' on':'')+'" data-cmd="setTier" data-arg="off" title="Niveau réel du compte">Off</button>';
+      return out;
+    }
+    function head(){
+      var h = '<div class="fdp-head"><span class="fdp-pill">DEV</span><span class="fdp-title">Poste développeur</span>';
+      if (st.flagsOn && st.flagsOn['labo-demo']) h += '<span class="fdp-pill fdp-pill-labo">LABO</span>';
+      if (ctx.detached) h += '<button type="button" class="fdp-ico" data-cmd="mode" data-arg="docked" title="Rattacher à l’app" aria-label="Rattacher à l’app">⇤</button>';
+      else if (st.mobile) h += '<button type="button" class="fdp-ico" data-cmd="mode" data-arg="mini" title="Réduire" aria-label="Réduire">⌄</button>';
+      else h += '<button type="button" class="fdp-ico" data-cmd="mode" data-arg="detached" title="Détacher dans une fenêtre" aria-label="Détacher dans une fenêtre">⧉</button>';
+      h += '<button type="button" class="fdp-ico" data-cmd="mode" data-arg="closed" title="Fermer (Échap)" aria-label="Fermer">×</button></div>';
+      h += '<div class="fdp-badges"><span class="fdp-badge'+(st.env==='PROD'?' is-prod':' is-ok')+'">'+esc(st.env)+'</span>'
+        + '<span class="fdp-badge'+(st.stripe==='réel'?' is-live':'')+'">Stripe '+esc(st.stripe)+'</span>'
+        + '<span class="fdp-badge">Bêta '+(st.beta?'on':'off')+'</span>'
+        + (st.persona.active ? '<span class="fdp-badge is-persona">Persona · '+esc(st.persona.prenom)+'</span>' : '') + '</div>';
+      h += '<div class="fdp-tier"><span class="fdp-tier-l">Niveau</span>' + tierStrip(false) + '</div>';
+      h += '<div class="fdp-tabs" role="tablist">';
+      TABS.forEach(function(t){ h += '<button type="button" role="tab" class="fdp-tab'+(st.tab===t[0]?' on':'')+'" data-cmd="tab" data-arg="'+t[0]+'">'+t[1]+'</button>'; });
+      return h + '</div>';
+    }
+    function tabEtat(){
+      var e = st.etat, h = '';
+      h += '<div class="fdp-sec"><div class="fdp-h">Version</div>'
+        + row('Application', e.swVersion || '…')
+        + row('Cache actif', e.cache || '…', e.cacheOk===true ? 'fdp-ok' : (e.cacheOk===false ? 'fdp-warn' : ''))
+        + row('Service Worker', e.sw || '…', e.swOk ? 'fdp-ok' : '') + '</div>';
+      h += '<div class="fdp-sec"><div class="fdp-h">Environnement</div>'
+        + row('Adresse', st.host + ' · ' + st.env, st.env==='PROD' ? 'fdp-bad' : '')
+        + row('Paiement', 'Stripe ' + st.stripe, st.stripe==='réel' ? 'fdp-bad' : '')
+        + row('Accès bêta', st.beta ? 'gratuit (BETA_FREE_ACCESS)' : 'payant')
+        + row('Serveur', e.health || '…', e.healthOk ? 'fdp-ok' : (e.healthOk===false ? 'fdp-bad' : '')) + '</div>';
+      h += '<div class="fdp-sec"><div class="fdp-h">Session</div>'
+        + row('Compte', st.session.email || 'non connecté')
+        + row('Offre effective', st.session.offre)
+        + row('Espace', st.session.espace)
+        + row('Écran', st.viewport) + '</div>';
+      h += '<div class="fdp-sec"><div class="fdp-h">Erreurs depuis l’ouverture · ' + st.errors.length + '</div>';
+      if (!st.errors.length) h += '<p class="fdp-note">Aucune erreur JavaScript.</p>';
+      else st.errors.slice().reverse().forEach(function(x){ h += '<div class="fdp-err"><span class="fdp-bad">'+esc(x.t)+'</span> '+esc(x.m)+'</div>'; });
+      h += '</div>';
+      h += btn('refresh', '', 'Rafraîchir l’état');
+      h += btn('purge', '', 'Purger le cache et recharger', 'Désinscrit le Service Worker, vide les caches, recharge la dernière version.');
+      h += btn('copy', '', 'Copier l’état pour Claude', 'Version, adresse, offre, écran, erreurs. Jamais de jeton.', 'gold');
+      if (st.liveDoor.available) {
+        h += '<div class="fdp-sec fdp-live"><div class="fdp-h">Paiement réel (fondateur)</div>'
+          + btn('liveDoor', st.liveDoor.on ? '0' : '1', st.liveDoor.on ? '● Paiement RÉEL armé — désarmer' : 'Armer le paiement réel',
+                'Le prochain « Souscrire » débite une vraie carte. Le serveur n’accepte que les fondateurs.', 'danger' + (st.liveDoor.on ? ' on' : ''))
+          + '</div>';
+      }
+      return h;
+    }
+    function tabPersonas(){
+      var p = st.persona, h = '';
+      if (p.active) {
+        h += '<div class="fdp-card"><b>Tu es dans le compte fictif de ' + esc(p.prenom) + '.</b>'
+          + '<p class="fdp-note">Appels serveur bloqués : ' + p.blocked + ' · simulés : ' + p.simulated + '. Rien n’est envoyé à Supabase ni à Stripe.</p>'
+          + (p.last.length ? '<p class="fdp-note fdp-mono">' + p.last.map(esc).join('<br>') + '</p>' : '')
+          + btn('personaExit', '', 'Revenir à mon compte', 'Ton appareil retrouve exactement son état d’avant.', 'gold') + '</div>';
+      } else {
+        h += '<p class="fdp-note">Entre dans un compte fictif pour voir l’app comme un autre utilisateur. Tout reste sur cet appareil : aucun appel ne part vers le serveur, et ton compte est restauré à l’identique à la sortie.</p>';
+      }
+      st.personas.forEach(function(x){
+        h += btn('persona', x.id, x.prenom + ' · ' + x.offre, x.desc, '', p.active);
+      });
+      return h;
+    }
+    function tabEcrans(){
+      var h = '<input type="search" class="fdp-search" placeholder="Chercher un écran…" aria-label="Chercher un écran">';
+      if (!st.session.email) h += '<p class="fdp-note">Connecte-toi (ou entre dans un persona) pour ouvrir les écrans de l’espace.</p>';
+      st.screens.forEach(function(g){
+        h += '<div class="fdp-sec" data-grp="1"><div class="fdp-h">' + esc(g.g) + '</div>';
+        g.items.forEach(function(it){
+          h += '<div data-item="' + esc((it.l + ' ' + (it.d||'')).toLowerCase()) + '">' + btn('open', it.id, it.l, it.d) + '</div>';
+        });
+        h += '</div>';
+      });
+      return h;
+    }
+    function tabHorloge(){
+      var c = st.clock, h = '';
+      if (!c.available) {
+        return '<p class="fdp-note">L’horloge ne se décale qu’en mode persona : sur ton vrai compte, avancer la date ferait expirer ta session et fausserait tes vraies données.</p>'
+          + btn('tab', 'personas', 'Choisir un persona');
+      }
+      h += '<div class="fdp-sec"><div class="fdp-h">Date simulée</div>' + row('Aujourd’hui pour l’app', c.now) + row('Décalage', c.offsetTxt) + '</div>';
+      h += '<div class="fdp-grid2">' + btn('clock', '1', 'J+1') + btn('clock', '7', 'J+7') + btn('clock', '8', 'J+8', 'Invitation expirée')
+        + btn('clock', '14', 'J+14', 'Fin de l’accueil') + '</div>';
+      h += btn('clock', 'month', '1er du mois prochain', 'Note de l’Architecte du mois');
+      h += '<div class="fdp-sec" style="margin-top:12px"><div class="fdp-h">Date libre</div>'
+        + '<input type="date" class="fdp-search fdp-date" aria-label="Date libre">' + btn('clockDate', '', 'Aller à cette date') + '</div>';
+      h += btn('clock', 'reset', 'Revenir au présent', '', 'gold');
+      return h;
+    }
+    function tabQualite(){
+      var q = st.quality, h = '';
+      h += '<p class="fdp-note">Analyse l’écran affiché, sans rien modifier dans l’app : seulement des contours.</p>';
+      h += btn('quality', 'run', 'Analyser l’écran', '', 'gold');
+      if (q.ran) {
+        h += '<div class="fdp-sec" style="margin-top:12px"><div class="fdp-h">Résultat</div>'
+          + row('Zones de tap < 44 px', String(q.tap), q.tap ? 'fdp-bad' : 'fdp-ok')
+          + row('Textes qui débordent', String(q.ovf), q.ovf ? 'fdp-warn' : 'fdp-ok')
+          + row('Emojis affichés', String(q.emo), q.emo ? 'fdp-warn' : 'fdp-ok')
+          + row('Débordement de la page', q.page ? q.page + ' px' : 'aucun', q.page ? 'fdp-bad' : 'fdp-ok') + '</div>';
+        if (q.samples.length) h += '<div class="fdp-sec"><div class="fdp-h">Exemples</div>' + q.samples.map(function(s){ return '<div class="fdp-err">' + esc(s) + '</div>'; }).join('') + '</div>';
+        h += btn('quality', 'clear', 'Effacer les contours');
+      }
+      h += '<div class="fdp-grid2" style="margin-top:6px">'
+        + btn('quality', 'grid', (q.grid ? '● ' : '') + 'Grille 8 px') + btn('quality', 'outlines', (q.outlines ? '● ' : '') + 'Contours des blocs') + '</div>';
+      return h;
+    }
+    function tabLabo(){
+      var h = '<p class="fdp-note">Une nouveauté cachée derrière un drapeau n’est visible que sur le poste développeur. Recharge l’app après un changement.</p>';
+      st.flags.forEach(function(f){ h += btn('flag', f.name, (f.on ? '● ' : '○ ') + f.name, f.desc, f.on ? 'gold' : ''); });
+      h += btn('reload', '', 'Recharger l’app');
+      h += '<p class="fdp-note fdp-mono">if (window.fineaFlag &amp;&amp; fineaFlag(\'nom\')) { … }</p>';
+      return h;
+    }
+    function body(){
+      switch (st.tab) {
+        case 'personas': return tabPersonas();
+        case 'ecrans':   return tabEcrans();
+        case 'horloge':  return tabHorloge();
+        case 'qualite':  return tabQualite();
+        case 'labo':     return tabLabo();
+        default:         return tabEtat();
+      }
+    }
+    function render(){
+      if (!st) return;
+      var b = root.querySelector('.fdp-body'), sTop = b ? b.scrollTop : 0;
+      var sInput = root.querySelector('.fdp-search[type=search]'), sVal = sInput ? sInput.value : '', hadFocus = sInput && doc.activeElement === sInput;
+      if (st.mini && st.mobile && !ctx.detached) {
+        root.innerHTML = '<div class="fdp-mini"><span class="fdp-pill">DEV</span><span class="fdp-mini-t">' + esc(tierTxt(st.tier) + ' · ' + tabTxt(st.tab) + (st.persona.active ? ' · ' + st.persona.prenom : '')) + '</span>'
+          + tierStrip(true) + '<button type="button" class="fdp-ico" data-cmd="mode" data-arg="docked" aria-label="Rouvrir le panneau">⌃</button></div>';
+        return;
+      }
+      root.innerHTML = head() + '<div class="fdp-body">' + body() + '</div>'
+        + (ctx.detached ? '<div class="fdp-foot">' + btn('iphone', '', 'Ouvrir l’app au format iPhone', 'Nouvelle fenêtre 390 × 844 : la vraie mise en page mobile.') + '</div>' : '');
+      b = root.querySelector('.fdp-body'); if (b) b.scrollTop = sTop;
+      sInput = root.querySelector('.fdp-search[type=search]');
+      if (sInput && sVal) { sInput.value = sVal; filter(sVal); }
+      if (sInput && hadFocus) sInput.focus();
+    }
+    function filter(v){
+      v = String(v||'').trim().toLowerCase();
+      root.querySelectorAll('[data-item]').forEach(function(el){ el.style.display = (!v || el.getAttribute('data-item').indexOf(v) >= 0) ? '' : 'none'; });
+      root.querySelectorAll('[data-grp]').forEach(function(g){
+        var any = false; g.querySelectorAll('[data-item]').forEach(function(el){ if (el.style.display !== 'none') any = true; });
+        g.style.display = any ? '' : 'none';
+      });
+    }
+    function copy(text, el){
+      function done(){ if (el) { var t = el.firstChild.nodeValue; el.firstChild.nodeValue = 'Copié ✓'; setTimeout(function(){ el.firstChild.nodeValue = t; }, 1600); } }
+      try {
+        if (doc.defaultView.navigator.clipboard && doc.defaultView.isSecureContext) { doc.defaultView.navigator.clipboard.writeText(text).then(done, fallback); return; }
+      } catch(e){}
+      fallback();
+      function fallback(){ var ta = doc.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); done(); } catch(e){} ta.remove(); }
+    }
+    root.addEventListener('input', function(e){ if (e.target.matches('.fdp-search[type=search]')) filter(e.target.value); });
+    root.addEventListener('click', function(e){
+      var b = e.target.closest('[data-cmd]'); if (!b || b.disabled) return;
+      var cmd = b.getAttribute('data-cmd'), arg = b.getAttribute('data-arg');
+      if (cmd === 'tab') { st.tab = arg; render(); send('tab', arg); return; }
+      if (cmd === 'copy') { copy(st.copyText, b); return; }
+      if (cmd === 'iphone') { doc.defaultView.open(st.appUrl, 'fineaPhone', 'width=390,height=844'); return; }
+      if (cmd === 'liveDoor' && arg === '1' && !doc.defaultView.confirm('Armer le PAIEMENT RÉEL ?\n\nLe prochain « Souscrire » débitera ta vraie carte (Stripe réel). Rembourse ensuite depuis Stripe.')) return;
+      if (cmd === 'clockDate') { var d = root.querySelector('.fdp-date'); if (!d || !d.value) return; send('clock', 'date:' + d.value); return; }
+      send(cmd, arg);
+    });
+    return { root: root, update: function(s){ st = s; render(); }, state: function(){ return st; } };
+  }
+
+  /* Styles partagés (app + fenêtre détachée). Mobile ≤ 768 px : feuille posée au-dessus du dock. */
+  var FDP_CSS = ''
+    + '.fdp-root{display:flex;flex-direction:column;height:100%;background:#0A1F44;color:#FAF7F2;font:13px/1.45 "DM Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-align:left}'
+    + '.fdp-root *{box-sizing:border-box}'
+    + '.fdp-head{display:flex;align-items:center;gap:8px;padding:12px 12px 10px;border-bottom:1px solid rgba(201,169,97,.22)}'
+    + '.fdp-pill{background:#C9A961;color:#0A1F44;font:800 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 7px;border-radius:6px;flex:0 0 auto}'
+    + '.fdp-pill-labo{background:transparent;color:#C9A961;border:1px solid #C9A961}'
+    + '.fdp-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.fdp-ico{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(250,247,242,.18);background:transparent;color:#FAF7F2;cursor:pointer;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}'
+    + '.fdp-ico:hover{border-color:#C9A961;color:#C9A961}'
+    + '.fdp-badges{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px 0}'
+    + '.fdp-badge{font:700 10px/1 system-ui,sans-serif;letter-spacing:.04em;padding:5px 7px;border-radius:999px;border:1px solid rgba(250,247,242,.2);color:rgba(250,247,242,.85)}'
+    + '.fdp-badge.is-ok{border-color:rgba(201,169,97,.6);color:#C9A961}'
+    + '.fdp-badge.is-prod,.fdp-badge.is-live{background:#b91c1c;border-color:#ef4444;color:#fff}'
+    + '.fdp-badge.is-persona{background:#C9A961;border-color:#C9A961;color:#0A1F44}'
+    + '.fdp-tier{display:flex;align-items:center;gap:4px;padding:10px 12px 8px}'
+    + '.fdp-tier-l{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-right:4px}'
+    + '.fdp-tb{flex:1;min-width:0;height:32px;border-radius:7px;border:1px solid rgba(250,247,242,.2);background:transparent;color:#FAF7F2;font:700 11px/1 system-ui,sans-serif;cursor:pointer;padding:0}'
+    + '.fdp-tb.on{background:#C9A961;border-color:#C9A961;color:#0A1F44}'
+    + '.fdp-tabs{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid rgba(250,247,242,.12);overflow-x:auto;scrollbar-width:none;flex:0 0 auto}'
+    + '.fdp-tabs::-webkit-scrollbar{display:none}'
+    + '.fdp-tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:rgba(250,247,242,.62);font-family:inherit;font-size:12.5px;font-weight:600;padding:11px 8px 10px;cursor:pointer}'
+    + '.fdp-tab.on{color:#C9A961;border-bottom-color:#C9A961}'
+    + '.fdp-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}'
+    + '.fdp-sec{margin-bottom:14px}'
+    + '.fdp-h{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#C9A961;margin:0 0 6px;font-weight:700}'
+    + '.fdp-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(250,247,242,.07)}'
+    + '.fdp-row span{opacity:.65;flex:0 0 auto}'
+    + '.fdp-row b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}'
+    + '.fdp-ok{color:#86d9a8}.fdp-warn{color:#f2c46d}.fdp-bad{color:#ff9a9a}'
+    + '.fdp-btn{display:block;width:100%;text-align:left;margin:6px 0 0;padding:10px 12px;border-radius:9px;border:1px solid rgba(250,247,242,.18);background:rgba(250,247,242,.04);color:#FAF7F2;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.25;cursor:pointer;min-height:44px}'
+    + '.fdp-btn:hover{border-color:#C9A961}'
+    + '.fdp-btn small{display:block;font-weight:400;opacity:.68;margin-top:3px;font-size:11.5px;line-height:1.35}'
+    + '.fdp-btn.gold{background:#C9A961;border-color:#C9A961;color:#0A1F44}'
+    + '.fdp-btn.danger{border-color:#ef4444;color:#ffc0c0}'
+    + '.fdp-btn.danger.on{background:#b91c1c;color:#fff}'
+    + '.fdp-btn[disabled]{opacity:.42;cursor:default}'
+    + '.fdp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}'
+    + '.fdp-grid2 .fdp-btn{margin:0}'
+    + '.fdp-note{font-size:12px;line-height:1.5;opacity:.75;margin:4px 0 8px}'
+    + '.fdp-mono,.fdp-err{font-family:ui-monospace,Menlo,monospace;font-size:11px}'
+    + '.fdp-err{padding:6px 0;border-bottom:1px solid rgba(250,247,242,.07);overflow-wrap:anywhere}'
+    + '.fdp-card{border:1px solid rgba(201,169,97,.45);background:rgba(201,169,97,.1);border-radius:10px;padding:10px 12px;margin-bottom:10px}'
+    + '.fdp-search{width:100%;height:38px;border-radius:9px;border:1px solid rgba(250,247,242,.2);background:rgba(250,247,242,.06);color:#FAF7F2;padding:0 11px;font-family:inherit;font-size:13px;margin-bottom:6px;color-scheme:dark}'
+    + '.fdp-live{margin-top:16px}'
+    + '.fdp-foot{padding:8px 12px 12px;border-top:1px solid rgba(250,247,242,.12)}'
+    + '.fdp-mini{display:flex;align-items:center;gap:6px;height:40px;padding:0 5px 0 10px}'
+    + '.fdp-mini-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600}'
+    + '.fdp-mini .fdp-tb{flex:0 0 34px;height:30px}'
+    + '.fdp-mini .fdp-ico{height:30px}'
+    + '.fdp-detached .fdp-root{height:100vh}'
+    /* Conteneurs dans l'app */
+    + '#fineaDevPanel{position:fixed;top:0;right:0;width:360px;max-width:100vw;height:100vh;height:100dvh;z-index:2147483646;box-shadow:-14px 0 44px rgba(10,31,68,.32);border-left:1px solid rgba(201,169,97,.35);display:none}'
+    + '#fineaDevPanel.is-open{display:block}'
+    + '#fineaDevChip{position:fixed;right:0;top:38%;z-index:2147483647;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg);background:rgba(10,31,68,.92);color:#C9A961;border:1px solid rgba(201,169,97,.5);border-left:none;border-radius:0 9px 9px 0;padding:10px 6px;font:700 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;box-shadow:0 6px 18px rgba(10,31,68,.25);opacity:.88}'
+    + '#fdpScrim{display:none}'
+    + '#fdpPersonaBar{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:2147483645;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 16px);background:#C9A961;color:#0A1F44;border-radius:999px;padding:5px 5px 5px 12px;font:600 12px/1.2 "DM Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba(10,31,68,.28)}'
+    + '#fdpPersonaBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
+    + '#fdpPersonaBar button{flex:0 0 auto;border:0;border-radius:999px;background:#0A1F44;color:#FAF7F2;font:700 11.5px/1 inherit;padding:8px 11px;cursor:pointer}'
+    + '.fdp-q-tap{outline:2px solid #ef4444!important;outline-offset:-1px!important}'
+    + '.fdp-q-ovf{outline:2px dashed #f59e0b!important;outline-offset:-1px!important}'
+    + '.fdp-q-emo{outline:2px dotted #a855f7!important;outline-offset:1px!important}'
+    + '#fdpGrid{position:fixed;inset:0;pointer-events:none;z-index:2147483640;background-image:linear-gradient(rgba(239,68,68,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,.14) 1px,transparent 1px);background-size:8px 8px}'
+    + 'body.fdp-docked #fdpPersonaBar{left:calc((100vw - 360px) / 2);max-width:calc(100vw - 380px)}'
+    + 'body.fdp-outlines *{outline:1px solid rgba(59,130,246,.38)!important}'
+    + 'body.fdp-outlines #fineaDevPanel *,body.fdp-outlines #fineaDevChip,body.fdp-outlines #fdpPersonaBar *{outline:none!important}'
+    + '@media (max-width:768px){'
+    +   '#fineaDevPanel{top:auto;left:6px;right:6px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:calc(64vh - 8px - env(safe-area-inset-bottom,0px));height:calc(64dvh - 8px - env(safe-area-inset-bottom,0px));border:1px solid rgba(201,169,97,.4);border-radius:18px;overflow:hidden;box-shadow:0 -10px 40px rgba(10,31,68,.35)}'
+    +   'body.mtab-on #fineaDevPanel{bottom:calc(78px + env(safe-area-inset-bottom,0px));height:calc(64vh - 78px - env(safe-area-inset-bottom,0px));height:calc(64dvh - 78px - env(safe-area-inset-bottom,0px))}'
+    +   '#fineaDevPanel.is-mini,body.mtab-on #fineaDevPanel.is-mini{height:40px;border-radius:14px}'
+    +   '#fdpScrim{position:fixed;left:0;right:0;top:0;height:36vh;height:36dvh;background:rgba(10,31,68,.28);z-index:2147483645}'
+    +   '#fdpScrim.is-on{display:block}'
+    +   '.fdp-search{font-size:16px}'
+    +   '.fdp-head{touch-action:none}'
+    +   '#fdpPersonaBar{font-size:11.5px}'
+    + '}';
+
+  /* ═══ 2. CÔTÉ APP : état, commandes, modes ═══ */
+  var prefs = jget(localStorage, PANEL_KEY, null) || { mode:'closed', tab:'etat', mini:false };
+  if (sget(localStorage, OLD_OPEN_KEY) === '1') prefs.mode = 'docked';   // migration de l'ancienne languette
+  sset(localStorage, OLD_OPEN_KEY, null);
+  function savePrefs(){ sset(localStorage, PANEL_KEY, JSON.stringify(prefs)); }
+  var mq = window.matchMedia ? window.matchMedia('(max-width:768px)') : { matches:false };
+  function isMobile(){ return !!mq.matches; }
+
+  var ETAT = { swVersion:null, cache:null, cacheOk:null, sw:null, swOk:false, health:null, healthOk:null };
+  var QUAL = { ran:false, tap:0, ovf:0, emo:0, page:0, samples:[], grid:false, outlines:false };
+  var ui = null, panel = null, chip = null, scrim = null, bc = null, built = false;
+
+  function envName(){ return isLocalHost() ? 'LOCAL' : ((typeof FINEA_CONFIG!=='undefined' && FINEA_CONFIG.IS_TEST_HOST) ? 'TEST' : 'PROD'); }
+  function stripeMode(){
+    var test = (typeof FINEA_CONFIG!=='undefined' && FINEA_CONFIG.IS_TEST_HOST);
+    if (!test) return 'réel';
+    return (typeof _fineaLiveDoor==='function' && _fineaLiveDoor()) ? 'réel' : 'test';
+  }
+  function offerTxt(){
+    var u = cu(); if (!u) return 'visiteur (non connecté)';
+    var n = 0; try { n = getEffectiveNiveauId(u); } catch(e){}
+    return LABELS[n] + (window.__FINEA_DEV_TIER != null ? ' (forcé par DEV)' : '');
+  }
+  function espaceTxt(){
+    var u = cu(); if (!u) return '—';
+    var t = u.scopeType || 'solo', r = u.role_in_scope;
+    return t + (t !== 'solo' && r ? ' · ' + r : '');
+  }
+  function clockState(){
+    var off = parseInt(sget(localStorage, CLOCK_KEY) || '0', 10) || 0;
+    var d = new Date();   // déjà décalée si l'horloge l'est
+    var days = Math.round(off / DAY);
+    return {
+      available: !!(PERSONA && PERSONA_DEV_OK),
+      now: d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }),
+      offsetTxt: off ? ((days >= 0 ? '+' : '') + days + ' j') : 'aucun (présent)'
+    };
+  }
+  function screensDef(){
+    return [
+      { g:'Destinations', items:[
+        { id:'d:home', l:'Mon espace' }, { id:'d:monscore', l:'Mon score' }, { id:'d:studio', l:'Studio' },
+        { id:'d:dashbase', l:'Mon pilotage' }, { id:'d:apprendre', l:'L’Académie' }, { id:'d:reglages', l:'Réglages' } ] },
+      { g:'Espace partagé', items:[
+        { id:'n:foyer', l:'Foyer / Duo', d:'Membres, invitations, bouton d’invitation' },
+        { id:'n:sharing', l:'Partages' }, { id:'n:foyer360', l:'Foyer 360' } ] },
+      { g:'Fenêtres', items:[
+        { id:'w:invite', l:'Invitation reçue', d:'Démo : Camille t’invite dans son Duo. « Rejoindre » ne fait rien.' },
+        { id:'w:invited', l:'Accueil de l’invité', d:'Écran vu juste après avoir rejoint un Duo' },
+        { id:'w:paywall', l:'Paywall' }, { id:'w:resiliation', l:'Résiliation' },
+        { id:'w:changelog', l:'Journal de bord' }, { id:'w:rattrapage', l:'« Tu hésites ? »' },
+        { id:'w:diag', l:'Diagnostic', d:'Ouvre le questionnaire' } ] },
+      { g:'Rejouer', items:[
+        { id:'r:welcome', l:'Accueil du premier lancement', d:'Efface « déjà vu » puis l’ouvre' },
+        { id:'r:dashwelcome', l:'Bienvenue du tableau de bord' },
+        { id:'r:changelog', l:'Journal de bord comme au retour' },
+        { id:'r:rattrapage', l:'Réarmer « Tu hésites ? »', d:'Réapparaît après 30 s d’inactivité, déconnecté, sur l’accueil' } ] }
+    ];
+  }
+  function viewportTxt(){ return innerWidth + ' × ' + innerHeight + ' · ×' + (window.devicePixelRatio||1) + (isMobile() ? ' · mobile' : ''); }
+  function buildState(){
+    var u = cu();
+    var flagsOn = jget(localStorage, FLAGS_KEY, {}) || {};
+    var st = {
+      env: envName(), host: location.hostname || 'fichier local', stripe: stripeMode(),
+      beta: !!(typeof FINEA_CONFIG!=='undefined' && FINEA_CONFIG.BETA_FREE_ACCESS),
+      tier: window.__FINEA_DEV_TIER == null ? null : String(window.__FINEA_DEV_TIER), labels: LABELS,
+      liveDoor: { available: !!(typeof _fineaLiveDoor==='function' && typeof FINEA_CONFIG!=='undefined' && FINEA_CONFIG.IS_TEST_HOST),
+                  on: !!(typeof _fineaLiveDoor==='function' && _fineaLiveDoor()) },
+      etat: ETAT, errors: ERR.slice(),
+      session: { email: u && u.email ? u.email : '', offre: offerTxt(), espace: espaceTxt() },
+      viewport: viewportTxt(),
+      persona: { active: !!PERSONA, prenom: PERSONA ? PERSONA.prenom : '', blocked: NET.blocked, simulated: NET.simulated, last: NET.last.slice() },
+      personas: Object.keys(PERSONAS).map(function(id){ var p = PERSONAS[id]; return { id:id, prenom:p.prenom, desc:p.desc, offre: LABELS[p.tier].replace(/^L\d /, '') }; }),
+      screens: screensDef(), clock: clockState(), quality: QUAL,
+      flags: Object.keys(window.FINEA_DEV_FLAGS).map(function(n){ return { name:n, desc:window.FINEA_DEV_FLAGS[n], on: !!flagsOn[n] }; }),
+      flagsOn: flagsOn,
+      tab: prefs.tab || 'etat', mini: !!prefs.mini, mobile: isMobile(),
+      appUrl: location.origin + location.pathname
+    };
+    st.copyText = [
+      'FINEA — état du poste développeur (' + new Date().toLocaleString('fr-FR') + ')',
+      'Version app (sw.js) : ' + (ETAT.swVersion || '?') + ' · cache actif : ' + (ETAT.cache || '?') + ' · SW : ' + (ETAT.sw || '?'),
+      'Adresse : ' + st.host + ' (' + st.env + ') · Stripe ' + st.stripe + ' · bêta ' + (st.beta ? 'on' : 'off'),
+      'Compte : ' + (st.session.email || 'non connecté') + ' · offre effective : ' + st.session.offre + ' · espace : ' + st.session.espace,
+      'Niveau DEV : ' + (st.tier == null ? 'off' : 'L' + st.tier) + (PERSONA ? ' · PERSONA ' + PERSONA.prenom + ' (réseau bloqué : ' + NET.blocked + ')' : ''),
+      'Écran : ' + st.viewport + ' · ' + navigator.userAgent,
+      'Serveur : ' + (ETAT.health || '?'),
+      'Erreurs (' + ERR.length + ') :'
+    ].concat(ERR.map(function(x){ return '  ' + x.t + ' ' + x.m; })).join('\n');
+    return st;
+  }
+  var pubTimer = null;
+  function schedulePublish(){ if (!built) return; if (pubTimer) return; pubTimer = setTimeout(function(){ pubTimer = null; publish(); }, 60); }
+  function publish(){
+    if (!built) return;
+    var st = buildState();
+    if (ui && effMode() === 'docked') ui.update(st);
+    if (bc) try { bc.postMessage({ type:'state', state: JSON.parse(JSON.stringify(st)) }); } catch(e){}
+    if (chip) chip.textContent = 'DEV · ' + (st.tier == null ? 'Off' : 'L' + st.tier) + (PERSONA ? ' · ' + PERSONA.prenom : '');
+  }
+
+  function refreshEtat(){
+    // Version déployée = CACHE_VERSION de sw.js ; à jour si ce cache existe déjà.
+    fetch('sw.js', { cache:'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+      var m = /CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(t || ''); ETAT.swVersion = m ? m[1] : 'inconnue';
+      if (!window.caches) { ETAT.cache = 'indisponible'; schedulePublish(); return; }
+      return caches.keys().then(function(keys){
+        var f = keys.filter(function(k){ return /finea/i.test(k); });
+        ETAT.cache = f.length ? f.join(', ') : 'aucun';
+        ETAT.cacheOk = !!(m && keys.indexOf(m[1]) >= 0) ? true : (f.length ? false : null);
+        if (ETAT.cacheOk === true) ETAT.cache += ' · à jour'; else if (ETAT.cacheOk === false) ETAT.cache += ' · obsolète';
+        schedulePublish();
+      });
+    }).catch(function(){ ETAT.swVersion = 'illisible'; schedulePublish(); });
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if (!reg) { ETAT.sw = 'aucun'; ETAT.swOk = false; }
+        else { ETAT.sw = reg.waiting ? 'mise à jour en attente' : (reg.active ? 'actif' : 'en installation'); ETAT.swOk = !!reg.active && !reg.waiting; }
+        schedulePublish();
+      }).catch(function(){ ETAT.sw = 'erreur'; schedulePublish(); });
+    } else ETAT.sw = 'non pris en charge';
+    if (PERSONA) { ETAT.health = 'non testé (mode persona : réseau bloqué)'; ETAT.healthOk = null; schedulePublish(); return; }
+    try {
+      var t0 = performance.now();
+      fetch(FINEA_CONFIG.SUPABASE_URL.replace(/\/$/, '') + '/auth/v1/health', { headers: { apikey: FINEA_CONFIG.SUPABASE_ANON_KEY }, cache:'no-store' })
+        .then(function(r){ ETAT.healthOk = r.ok; ETAT.health = (r.ok ? 'Supabase répond · ' : 'Supabase HTTP ' + r.status + ' · ') + Math.round(performance.now() - t0) + ' ms'; schedulePublish(); })
+        .catch(function(){ ETAT.healthOk = false; ETAT.health = 'injoignable'; schedulePublish(); });
+    } catch(e){ ETAT.health = 'non configuré'; }
   }
 
   function setTier(v){
+    var val = (v === 'off' || v == null) ? null : String(v);
+    sset(localStorage, PERSONA ? P_TIER : TIER_KEY, val);
+    window.__FINEA_DEV_TIER = val;
+    reloadClean();   // chaque surface relit getEffectiveNiveauId au boot → gating recalculé partout
+  }
+  function purge(){
+    var jobs = [];
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }));
+    if (window.caches) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }));
+    Promise.all(jobs).catch(function(){}).then(function(){ location.replace(location.pathname + '?v=' + Date.now()); });
+  }
+  function needUser(){ if (cu()) return true; notify('Connecte-toi d’abord, ou entre dans un persona.'); return false; }
+  function openScreen(id){
+    var kind = id.slice(0, 2), x = id.slice(2);
     try {
-      if (v===null) localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, v);
-    } catch(e){}
-    window.__FINEA_DEV_TIER = v;
-    // Recharge : chaque surface re-lit getEffectiveNiveauId au boot → gating recalculé partout.
-    location.reload();
+      if (kind === 'd:') {
+        if (!needUser()) return;
+        var useIndex = (x === 'monscore' || x === 'studio' || x === 'dashbase');
+        if (useIndex && typeof dashOpenIndex === 'function') dashOpenIndex(x); else if (typeof modnavGo === 'function') modnavGo(x);
+      } else if (kind === 'n:') {
+        if (!needUser()) return;
+        if (typeof modnavGo === 'function') modnavGo(x);
+      } else if (id === 'w:invite') {
+        showInvitePrompt({ token:'demo', from_prenom:'Camille', scope_type:'duo', kind:'adult' });
+        _fineaActiveInvite = null;   // démo : « Rejoindre » ferme la fenêtre sans appeler le serveur ni stocker de jeton
+      } else if (id === 'w:invited') {
+        if (!needUser()) return;
+        openInvitedWelcome({ scope:{ type:'duo' }, invite:{ from_prenom:'Camille' } });
+      } else if (id === 'w:paywall') showPaywall({});
+      else if (id === 'w:resiliation') openResiliation();
+      else if (id === 'w:changelog') showChangelog();
+      else if (id === 'w:rattrapage') { var ov = document.getElementById('rattrapageOverlay'); if (ov) ov.classList.add('active'); }
+      else if (id === 'w:diag') openDiag();
+      else if (id === 'r:welcome') { if (!needUser()) return; spaceStorage.remove(getCurrentSpaceId(), 'welcome_seen'); openWelcome(); }
+      else if (id === 'r:dashwelcome') { if (!needUser()) return; spaceStorage.remove(getCurrentSpaceId(), 'dashboard_welcome_seen'); openDashboard(); }
+      else if (id === 'r:changelog') { sset(localStorage, 'finea_changelog_seen_version', null); showChangelog(); }
+      else if (id === 'r:rattrapage') {
+        sset(sessionStorage, 'finea_rattrapage_shown', null);
+        if (typeof _rattrapageResetTimer === 'function') _rattrapageResetTimer();
+        notify('« Tu hésites ? » réarmé : il s’ouvrira après 30 s d’inactivité, déconnecté, sur l’accueil.');
+      }
+    } catch(e){ pushErr('Poste développeur — ' + id + ' : ' + (e && e.message || e)); notify('Cet écran n’a pas pu s’ouvrir (voir État › Erreurs).'); }
+  }
+  function enterPersona(id){
+    if (!PERSONAS[id] || PERSONA) return;
+    sset(sessionStorage, P_PENDING, id);   // l'échange se fait au prochain chargement, avant le boot de l'app
+    reloadClean();
+  }
+  function exitPersona(){ sset(sessionStorage, P_RESTORE, '1'); reloadClean(); }
+  function setClock(arg){
+    if (!(PERSONA && PERSONA_DEV_OK)) return;
+    var Real = window.__FINEA_REAL_DATE || Date, now = Real.now(), off = 0;
+    if (arg === 'reset') off = 0;
+    else if (arg === 'month') { var d = new Real(now); off = new Real(d.getFullYear(), d.getMonth() + 1, 1, 9, 0, 0).getTime() - now; }
+    else if (/^date:\d{4}-\d{2}-\d{2}$/.test(arg)) { var p = arg.slice(5).split('-'); off = new Real(+p[0], +p[1] - 1, +p[2], 9, 0, 0).getTime() - now; }
+    else { var n = parseInt(arg, 10); if (isNaN(n)) return; off = n * DAY; }
+    sset(localStorage, CLOCK_KEY, off ? String(off) : null);
+    reloadClean();
+  }
+  function inDevUi(el){ return !!(el.closest && el.closest('#fineaDevPanel,#fineaDevChip,#fdpPersonaBar,#fdpScrim,#fdpGrid')); }
+  function qClear(){ ['fdp-q-tap','fdp-q-ovf','fdp-q-emo'].forEach(function(c){ document.querySelectorAll('.' + c).forEach(function(el){ el.classList.remove(c); }); }); }
+  function onScreen(r){ return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; }
+  function visible(el){
+    if (el.checkVisibility) return el.checkVisibility({ checkOpacity:true, checkVisibilityCSS:true });
+    var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+  }
+  // Élément réellement au premier plan à son centre (pas caché sous une fenêtre ouverte).
+  function topmost(el, r){
+    var x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1);
+    var t = document.elementFromPoint(x, y);
+    return !!t && (t === el || el.contains(t) || t.contains(el));
+  }
+  function label(el){ var t = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.getAttribute('name') || el.tagName).replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 33) + '…' : t; }
+  function quality(arg){
+    if (arg === 'grid') {
+      QUAL.grid = !QUAL.grid; var g = document.getElementById('fdpGrid');
+      if (QUAL.grid && !g) { g = document.createElement('div'); g.id = 'fdpGrid'; document.body.appendChild(g); }
+      if (!QUAL.grid && g) g.remove();
+    } else if (arg === 'outlines') {
+      QUAL.outlines = !QUAL.outlines; document.body.classList.toggle('fdp-outlines', QUAL.outlines);
+    } else if (arg === 'clear') { qClear(); QUAL.ran = false; QUAL.samples = []; }
+    else if (arg === 'run') {
+      qClear(); var tap = 0, ovf = 0, emo = 0, samples = [];
+      // Le panneau s'efface le temps de l'analyse : il ne doit ni masquer l'app ni être compté.
+      var devEls = ['fineaDevPanel','fineaDevChip','fdpScrim','fdpPersonaBar','fdpGrid'].map(function(i){ return document.getElementById(i); }).filter(Boolean);
+      devEls.forEach(function(el){ el.style.visibility = 'hidden'; });
+      document.querySelectorAll('a[href],button,[onclick],[role="button"],input:not([type="hidden"]),select,textarea').forEach(function(el){
+        if (inDevUi(el)) return; var r = el.getBoundingClientRect(); if (!onScreen(r) || !visible(el) || !topmost(el, r)) return;
+        if (r.width < 44 || r.height < 44) { tap++; el.classList.add('fdp-q-tap'); if (samples.length < 12) samples.push('Tap ' + Math.round(r.width) + '×' + Math.round(r.height) + ' · ' + label(el)); }
+      });
+      document.querySelectorAll('body *').forEach(function(el){
+        if (el.clientWidth === 0 || el.scrollWidth <= el.clientWidth + 1 || inDevUi(el)) return;
+        var cs = getComputedStyle(el);
+        if (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.textOverflow === 'ellipsis') return;   // défilement / coupe voulus
+        var r = el.getBoundingClientRect(); if (!onScreen(r) || !visible(el) || !topmost(el, r)) return;
+        ovf++; el.classList.add('fdp-q-ovf'); if (samples.length < 12) samples.push('Déborde +' + (el.scrollWidth - el.clientWidth) + ' px · ' + label(el));
+      });
+      var EMO = /(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}/u;
+      var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = tw.nextNode())) {
+        if (!EMO.test(n.nodeValue)) continue;
+        var pe = n.parentElement; if (!pe || inDevUi(pe) || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(pe.tagName)) continue;
+        var r2 = pe.getBoundingClientRect(); if (!onScreen(r2) || !visible(pe) || !topmost(pe, r2)) continue;
+        emo++; pe.classList.add('fdp-q-emo'); if (samples.length < 12) samples.push('Emoji · ' + n.nodeValue.trim().slice(0, 34));
+      }
+      devEls.forEach(function(el){ el.style.visibility = ''; });
+      QUAL.ran = true; QUAL.tap = tap; QUAL.ovf = ovf; QUAL.emo = emo; QUAL.samples = samples;
+      QUAL.page = Math.max(0, document.documentElement.scrollWidth - innerWidth);
+      if (isMobile() && prefs.mode === 'docked') { prefs.mini = true; savePrefs(); applyMode(); }
+    }
+    publish();
+  }
+  function toggleFlag(name){
+    var f = jget(localStorage, FLAGS_KEY, {}) || {}; f[name] = !f[name]; if (!f[name]) delete f[name];
+    sset(localStorage, FLAGS_KEY, Object.keys(f).length ? JSON.stringify(f) : null); publish();
   }
 
-  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
+  function exec(cmd, arg){
+    if (!devAllowed()) return;   // re-vérifié à chaque commande (fenêtre détachée comprise)
+    switch (cmd) {
+      case 'tab': prefs.tab = arg; savePrefs(); publish(); break;
+      case 'mode': setMode(arg); break;
+      case 'setTier': setTier(arg); break;
+      case 'refresh': refreshEtat(); publish(); break;
+      case 'purge': purge(); break;
+      case 'liveDoor': if (typeof _fineaSetLiveDoor === 'function') _fineaSetLiveDoor(arg === '1'); publish(); break;
+      case 'open': openScreen(arg); if (isMobile() && prefs.mode === 'docked') { prefs.mini = true; savePrefs(); applyMode(); } break;
+      case 'persona': enterPersona(arg); break;
+      case 'personaExit': exitPersona(); break;
+      case 'clock': setClock(arg); break;
+      case 'quality': quality(arg); break;
+      case 'flag': toggleFlag(arg); break;
+      case 'reload': reloadClean(); break;
+    }
+  }
+
+  function writePopup(w){
+    var html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<title>FINEA · Poste développeur</title>'
+      + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600;700&display=swap">'
+      + '<style>html,body{margin:0;height:100%;background:#0A1F44}' + FDP_CSS + '</style></head>'
+      + '<body class="fdp-detached"><div id="fdpRoot" style="height:100%"></div>'
+      + '<script>(' + popupMain.toString() + ')(' + FDP_UI.toString() + ');<\/script></body></html>';
+    w.document.open(); w.document.write(html); w.document.close();
+  }
+  // Tourne DANS la fenêtre détachée (injectée par toString).
+  function popupMain(FDP_UI){
+    var bc = new BroadcastChannel('finea-dev');
+    var ui = FDP_UI(document, function(cmd, arg){ bc.postMessage({ type:'cmd', cmd:cmd, arg:arg }); }, { detached:true });
+    document.getElementById('fdpRoot').appendChild(ui.root);
+    ui.root.innerHTML = '<p style="padding:16px;opacity:.7">En attente de l’app…</p>';
+    bc.onmessage = function(e){
+      var d = e.data || {};
+      if (d.type === 'state') ui.update(d.state);
+      else if (d.type === 'ping') bc.postMessage({ type:'pong' });
+      else if (d.type === 'close') window.close();
+    };
+    bc.postMessage({ type:'hello' });
+    window.addEventListener('pagehide', function(){ bc.postMessage({ type:'bye' }); });
+  }
+  function openDetached(){
+    var w = window.open('', 'fineaDevPanel', 'width=380,height=860');
+    if (!w) { notify('La fenêtre a été bloquée par le navigateur : autorise les fenêtres pour ce site.'); return false; }
+    var alive = false; try { alive = !!w.document.getElementById('fdpRoot'); } catch(e){}
+    if (!alive) writePopup(w);
+    try { w.focus(); } catch(e){}
+    return true;
+  }
+  function setMode(m){
+    var was = prefs.mode;
+    if (m === 'mini') { prefs.mode = 'docked'; prefs.mini = true; }
+    else if (m === 'detached') { if (!openDetached()) return; prefs.mode = 'detached'; prefs.mini = false; }
+    else { prefs.mode = (m === 'docked') ? 'docked' : 'closed'; prefs.mini = false; }
+    if (was === 'detached' && prefs.mode !== 'detached' && bc) try { bc.postMessage({ type:'close' }); } catch(e){}
+    savePrefs(); applyMode();
+    if (prefs.mode !== 'closed') refreshEtat();
+  }
+  function effMode(){ return (prefs.mode === 'detached' && isMobile()) ? 'docked' : prefs.mode; }   // pas de fenêtre séparée sur téléphone
+  function applyMode(){
+    if (!built) return;
+    var m = effMode(), mob = isMobile();
+    chip.style.display = (m === 'closed') ? '' : 'none';
+    panel.classList.toggle('is-open', m === 'docked');
+    document.body.classList.toggle('fdp-docked', m === 'docked' && !mob);
+    panel.classList.toggle('is-mini', m === 'docked' && mob && !!prefs.mini);
+    scrim.classList.toggle('is-on', m === 'docked' && mob && !prefs.mini);
+    publish();
+  }
+
+  function personaBar(){
+    if (!PERSONA || document.getElementById('fdpPersonaBar')) return;
+    var b = document.createElement('div'); b.id = 'fdpPersonaBar';
+    b.innerHTML = '<span>Mode persona · ' + PERSONA.prenom + (PERSONA.desc ? ' (' + PERSONA.desc + ')' : '') + ' — rien n’est envoyé au serveur</span>';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Revenir à mon compte';
+    x.onclick = exitPersona; b.appendChild(x); document.body.appendChild(b);
+  }
+  // Données fictives du persona (score) : posées une fois que l'app a chargé le compte fictif.
+  function seedPersona(){
+    if (!PERSONA || !PERSONA_DEV_OK || sget(localStorage, P_SEEDED)) return;
+    var tries = 0, iv = setInterval(function(){
+      var u = cu();
+      if (++tries > 40) { clearInterval(iv); return; }
+      if (!u || u.email !== personaEmail(PERSONA_ID) || typeof getCurrentSpaceId !== 'function' || !getCurrentSpaceId()) return;
+      clearInterval(iv);
+      try {
+        var sid = getCurrentSpaceId();
+        if (PERSONA.score) {
+          spaceStorage.set(sid, 'score', null, { global: PERSONA.score.global, axes: PERSONA.score.axes, savedAt: new Date(Date.now() - 20*DAY).toISOString(), apprendreBonus: 0 });
+          userScoreData = getCurrentScoreData();
+          if (typeof updateDdScore === 'function') updateDdScore();
+        }
+        if (PERSONA_ID !== 'lea') spaceStorage.rawSet(sid, 'welcome_seen', null, '1');
+        sset(localStorage, P_SEEDED, '1');
+        if (typeof openDashboard === 'function' && document.querySelector('#dashboardOverlay.active')) openDashboard();
+      } catch(e){ pushErr('Persona : données fictives non posées — ' + (e && e.message || e)); }
+    }, 250);
+  }
+
+  function build(){
+    if (built || !devAllowed() || !document.body) return;
+    built = true;
+    var style = document.createElement('style'); style.id = 'fdpStyle'; style.textContent = FDP_CSS; document.head.appendChild(style);
+    chip = document.createElement('button'); chip.type = 'button'; chip.id = 'fineaDevChip';
+    chip.setAttribute('aria-label', 'Ouvrir le poste développeur');
+    chip.onclick = function(){ setMode('docked'); };
+    scrim = document.createElement('div'); scrim.id = 'fdpScrim';
+    scrim.onclick = function(){ setMode('mini'); };   // toucher la zone sombre RÉDUIT, ne ferme pas
+    panel = document.createElement('div'); panel.id = 'fineaDevPanel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Poste développeur');
+    ui = FDP_UI(document, exec, { detached:false });
+    panel.appendChild(ui.root);
+    document.body.appendChild(scrim); document.body.appendChild(panel); document.body.appendChild(chip);
+    // Glisser l'en-tête de la feuille vers le bas (téléphone) = réduire.
+    var y0 = null;
+    panel.addEventListener('touchstart', function(e){ y0 = (e.target.closest('.fdp-head') && e.touches[0]) ? e.touches[0].clientY : null; }, { passive:true });
+    panel.addEventListener('touchend', function(e){
+      if (y0 == null) return; var dy = (e.changedTouches[0] ? e.changedTouches[0].clientY : y0) - y0; y0 = null;
+      if (dy > 50 && isMobile()) setMode('mini');
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape' || prefs.mode !== 'docked' || isMobile()) return;
+      var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.closest('#fineaDevPanel')) return;
+      setMode('closed');
+    });
+    if (mq.addEventListener) mq.addEventListener('change', applyMode);
+    window.addEventListener('resize', schedulePublish);
+    // Fenêtre détachée : canal dans les deux sens.
+    if (window.BroadcastChannel) {
+      bc = new BroadcastChannel('finea-dev');
+      var alive = false;
+      bc.onmessage = function(e){
+        var d = e.data || {};
+        if (d.type === 'cmd') exec(d.cmd, d.arg);
+        else if (d.type === 'hello' || d.type === 'pong') { alive = true; publish(); }
+        else if (d.type === 'bye' && prefs.mode === 'detached') { prefs.mode = 'closed'; savePrefs(); applyMode(); }
+      };
+      if (prefs.mode === 'detached') {
+        bc.postMessage({ type:'ping' });
+        setTimeout(function(){ if (!alive && prefs.mode === 'detached') { prefs.mode = 'closed'; savePrefs(); applyMode(); } }, 1500);
+      }
+    }
+    personaBar(); seedPersona();
+    if (window.__FINEA_DEV_PERSONA_ERROR) { pushErr(window.__FINEA_DEV_PERSONA_ERROR); notify(window.__FINEA_DEV_PERSONA_ERROR); }
+    applyMode();
+    if (prefs.mode !== 'closed') refreshEtat();
+  }
+
+  // Le bandeau persona s'affiche même si le compte dev n'est pas (encore) reconnu : c'est une sécurité.
+  function boot(){ build(); if (PERSONA) personaBar(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   // Le compte dev peut se connecter après coup → re-test quelques secondes.
-  var tries=0, iv=setInterval(function(){ build(); if(++tries>20||document.getElementById('fineaDevTier')) clearInterval(iv); }, 1000);
+  var tries = 0, iv = setInterval(function(){ build(); if (++tries > 20 || built) clearInterval(iv); }, 1000);
 })();
 </script>
 </body>
