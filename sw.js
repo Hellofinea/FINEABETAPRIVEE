@@ -1,7 +1,7 @@
 /* FINEA — service worker (PWA : lancement hors-ligne + mise à jour contrôlée).
    ⚠️ Bump CACHE_VERSION à CHAQUE déploiement de FINEA.html, sinon les utilisateurs
    restent sur l'ancienne version en cache. Le changement de ce fichier déclenche la MAJ. */
-const CACHE_VERSION = 'finea-VF1.0-diagV2-dev-2026-12-20d';
+const CACHE_VERSION = 'finea-VF1.0-diagV2-dev-2026-12-24f';
 const CACHE = CACHE_VERSION;
 const CORE = [
   '/',
@@ -42,6 +42,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;                 // POST (auth, data Supabase) → jamais touché
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;  // Supabase / Stripe / Cloudflare / CDN → réseau direct
+  if (url.pathname.startsWith('/__dev/')) return;    // pont local du poste développeur : jamais en cache (23/12)
 
   // Le DOCUMENT (FINEA.html / navigation) : RÉSEAU D'ABORD, cache en secours.
   // ⚠️ Avant, la coquille était servie depuis le cache (stale-while-revalidate) : le
