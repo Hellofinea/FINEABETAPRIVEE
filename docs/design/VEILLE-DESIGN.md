@@ -42,6 +42,15 @@ palettes. La vidéo coupe sur la musique (1,9 à 3 s) ; le composant utilise la 
 | [lamina](https://github.com/pmndrs/lamina) | MIT | Écarté | Archivé par son auteur, qui le juge lent et peu fiable. |
 | [cinematic-scroll](https://github.com/Motionsites-AI/cinematic-scroll) (lien t.co) | MIT | **Récupéré** | `ressources/cinematic-scroll/` : règles de scroll narratif, et brief « Energy Fibres » (fibres dorées sur fond sombre qui finissent en tableau de bord), le plus proche de FINEA. |
 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (lien t.co) | MIT | Inspiration | Fiches `DESIGN.md` de Stripe, Wise, Revolut, Mercury. Le format est à reprendre pour FINEA, pas les identités. |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | MIT | **Récupéré** | `ressources/cinetic-studio/` (v3, commit 3f7836b) : skill de motion design pour films de lancement, démos et explications. Pour les vidéos FINEA, pas pour l'app. Le kit Remotion v2 du même dépôt est laissé de côté (remplacé par Studio, contient des logos de marques tierces). |
 | [saaspo.com](https://www.saaspo.com/) (lien t.co) | — | Non analysé | Galerie de sites SaaS, hors du réseau autorisé pendant l'analyse. |
 
 `el.seek(secondes)` permet de piloter le dégradé au scroll, selon les règles de `craft.md`.
+
+### Utiliser Cinetic Studio
+
+- Dans Claude Code : `/plugin marketplace add Leonxlnx/cinetic`, puis `/plugin install cinetic@cinetic`.
+- Scripts : Python 3.10+, FFmpeg, et `numpy scipy skia-python uharfbuzz opencv-python-headless`.
+- Statut : code relu par recherche ciblée (aucun appel réseau), **scripts non exécutés**.
+- Musiques de `catalog.json` : chaque titre a sa propre licence ; créditer les CC BY 4.0.
+- À adapter pour FINEA : le skill impose des polices sans empattement, alors que FINEA titre en Cormorant Garamond. Le préciser dans le brief.
