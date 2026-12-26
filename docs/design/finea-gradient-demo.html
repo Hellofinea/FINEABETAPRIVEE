@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dégradés pellicule FINEA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap');
+  :root{--navy:#0A1F44;--navy-deep:#061533;--gold:#C9A961;--gold-soft:#e0c989;--cream:#FAF7F2;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy-deep);color:var(--cream);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  h1,h2,.t{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
+  .top{padding:56px 20px 72px}
+  .in{max-width:1080px;margin:0 auto}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02}
+  .lead{max-width:56ch;margin:14px 0 36px;color:#d6d9e2}
+  .hero{border-radius:32px;min-height:300px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:36px;box-shadow:0 0 0 1px #ffffff2e,0 30px 80px #0007}
+  .hero .t{font-size:clamp(34px,5vw,58px);line-height:1;color:var(--navy-deep)}
+  .num{font-family:var(--serif);font-size:clamp(46px,7vw,84px);line-height:1;color:#fff;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 1px 3px #061533a6,0 2px 22px #061533b3}
+  .num sup{font-size:.45em;vertical-align:top;margin-left:2px}
+  .ctl{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:22px}
+  .ctl label{display:flex;align-items:center;gap:10px;font-size:14px}
+  input[type=range]{accent-color:var(--gold);width:180px}
+  button{font:600 14px var(--sans);color:var(--navy-deep);background:var(--gold);border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+  button:hover{background:var(--gold-soft)} :focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  section{padding:64px 20px}
+  h2{font-size:34px;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:32px 24px}
+  .card{border-radius:24px;height:168px;display:flex;align-items:center;padding:0 26px;box-shadow:0 0 0 1px #ffffff26}
+  .card .t{font-size:32px;color:#141414}
+  .hex{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font:12px/1.4 ui-monospace,Menlo,monospace;color:#c9cedb}
+  .hex i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #fff5}
+  .uses{background:var(--cream);color:#1a1a1a}
+  .uses h2{color:var(--navy)}
+  .auth{border-radius:24px;min-height:340px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream)}
+  .auth .t{font-size:34px;line-height:1.08;max-width:14ch}
+  .score{border-radius:24px;min-height:340px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+  .score .t{font-size:30px;color:var(--navy-deep)} .score .num{align-self:flex-end}
+  pre{background:var(--navy-deep);color:var(--cream);border-radius:16px;padding:20px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,monospace;margin:28px 0 0}
+</style>
+</head>
+<body>
+<finea-gradient class="top" id="bg" variant="ambient" preset="finea">
+  <div class="in">
+    <h1>Dégradés pellicule FINEA</h1>
+    <p class="lead">Les 10 dégradés de la vidéo, recréés en temps réel, et un onzième aux couleurs de FINEA. Un seul composant, sans dépendance.</p>
+    <finea-gradient class="hero" id="hero" preset="finea">
+      <div class="t" id="name">FINEA <em>Souveraineté</em></div>
+      <div class="num"><span id="pct">0</span><sup>%</sup></div>
+    </finea-gradient>
+    <div class="ctl">
+      <button id="reel">Lancer l'enchaînement des 10</button>
+      <button id="replay">Rejouer FINEA</button>
+      <label>Progression <input id="prog" type="range" min="0" max="100" value="100"></label>
+      <label>Grain <input id="grain" type="range" min="0" max="200" value="100"></label>
+    </div>
+  </div>
+</finea-gradient>
+<section><div class="in"><h2>Les 10 dégradés de référence</h2><div class="grid" id="grid"></div></div></section>
+<section class="uses"><div class="in"><h2>Exemples d'usage dans FINEA</h2>
+  <div class="grid">
+    <finea-gradient class="auth" variant="ambient" preset="finea"><strong>FINEA</strong><div class="t">Comprends ton argent. Prends tes décisions.</div></finea-gradient>
+    <finea-gradient class="score" preset="finea" progress="0.64"><div class="t">Score FINEA</div><div class="num">64</div></finea-gradient>
+  </div>
+<pre>&lt;script src="/finea-gradient.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- fond de section --&gt;
+&lt;finea-gradient variant="ambient" preset="finea"&gt;…&lt;/finea-gradient&gt;
+
+&lt;!-- jauge de score --&gt;
+&lt;finea-gradient preset="finea" progress="0.64"&gt;…&lt;/finea-gradient&gt;
+
+&lt;!-- palette libre : clair, médium, profond, noir, accent --&gt;
+&lt;finea-gradient colors="#FAF7F2,#C9A961,#142D5E,#061533,#2EC4B6"&gt;…&lt;/finea-gradient&gt;</pre>
+</div></section>
+<script src="../../finea-gradient.js"></script>
+<script>
+(function(){
+  var P=FineaGradient.presets,$=function(i){return document.getElementById(i)},hero=$('hero'),bg=$('bg');
+  function title(l){var w=l.split(' '),last=w.pop();$('name').textContent=w.join(' ')+' ';var e=document.createElement('em');e.textContent=last;$('name').appendChild(e);}
+  FineaGradient.reference.forEach(function(k){
+    var d=document.createElement('div'),w=P[k].label.split(' '),last=w.pop();
+    d.innerHTML='<finea-gradient class="card" preset="'+k+'"><div class="t">'+w.join(' ')+' <em>'+last+'</em></div></finea-gradient><ul class="hex">'+
+      P[k].colors.map(function(c){return '<li><i style="background:'+c+'"></i>'+c+'</li>'}).join('')+'</ul>';
+    $('grid').appendChild(d);
+  });
+  hero.addEventListener('gradientprogress',function(e){$('pct').textContent=Math.round(e.detail.progress*100)});
+  hero.addEventListener('gradientchange',function(e){title(e.detail.label)});
+  function set(preset){[hero,bg].forEach(function(el){el.setAttribute('preset',preset);el.removeAttribute('progress');el.seek(0)});}
+  $('reel').onclick=function(){set('all')};
+  $('replay').onclick=function(){set('finea')};
+  $('prog').oninput=function(){hero.setAttribute('progress',this.value/100)};
+  $('grain').oninput=function(){var v=this.value/100;document.querySelectorAll('finea-gradient').forEach(function(e){e.setAttribute('grain',v)})};
+})();
+</script>
+</body></html>
