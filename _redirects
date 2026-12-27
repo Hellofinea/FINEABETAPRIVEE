@@ -8,5 +8,8 @@
 /mentions-legales   /mentions-legales.html  200
 /mentions           /mentions-legales.html  200
 
+# Fichiers internes : jamais servis. Le "!" force la règle même si le fichier existe.
+/CODE_MAP.md        /FINEA.html             200!
+
 # L'app (FINEA.html) sur toutes les autres routes. 200 = rewrite (l'URL reste propre).
 /*                  /FINEA.html             200
