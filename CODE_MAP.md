@@ -143,6 +143,11 @@ apparence peut l'être dynamiquement. **Ne jamais supprimer sans vérifier ces t
 | T6 — Projet de vie | 27249 | `T6 — PROJET` |
 | T7 — Transition pro | 35379 | `T7 — TRANSITION` |
 
+### Page d'accueil (depuis le 28/12/2026) et page du Cercle
+- HTML : `<div class="lf" id="accueil">` · styles : `<style id="finea-accueil">` (classes `lf-`, tout est sous `.lf`) · mouvement et dégradé `<finea-gradient>` : derniers `<script>` du fichier.
+- Prix et portées : toujours `PRICING_SCOPE_DEF` + `renderPricingScope`. L'ancien CSS de landing est encore là, sans effet : à retirer après le 13/01.
+- Cercle : états de candidature `_archActualiserEtat` (Edge Function `cercle`, action `mine`), achat `_archRejoindre`. Candidatures côté fondateur : onglet de `cockpit.html`.
+
 ### ⚠️ Architecte / Cockpit (dispersés)
 | Module | Ligne | Cmd-F |
 |---|---:|---|

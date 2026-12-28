@@ -144,6 +144,23 @@
   .tester details{margin-top:7px;font-size:12.5px;color:var(--ink-soft)}
   .tester summary{cursor:pointer;color:var(--ink-faint)}
   .tester ul{margin:6px 0 0 18px}
+  /* ---------- Candidatures au Cercle (maquette validée le 28/12/2026) ---------- */
+  .onglets{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .onglets button{font:600 14px 'DM Sans',sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-soft);padding:12px 14px;min-height:44px;cursor:pointer}
+  .onglets button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+  .onglets button:focus-visible,#cands .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .cand-nom{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink)}
+  .st{margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a12}
+  .st.accepted{background:var(--green-soft);color:#2f6340} .st.refused{background:var(--line-soft);color:var(--ink-soft)}
+  #cands .who-line{color:var(--ink-soft);overflow-wrap:anywhere}
+  #cands .btn{min-height:44px;font-size:14px}
+  #cands .btn:disabled{opacity:.5;cursor:default}
+  .btn-ok{background:var(--ink);color:#fff}
+  #cands .btn-ghost{padding:0 14px;text-decoration:none}
+  .avert{font-size:13.5px;color:var(--ink-soft);flex:1 1 240px}
+  #cands .ctrls{gap:9px} .num{font-feature-settings:"lnum"}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#1a1a1c;color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;width:max-content;max-width:min(92vw,460px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  @media(max-width:560px){#cands .ctrls .btn{flex:1 1 auto}}
   @media(max-width:560px){ .top h1{font-size:25px} .tiles{width:100%} .tile{flex:1;min-width:0} }
 </style>
 </head>
@@ -170,16 +187,27 @@
     <header class="top">
       <div>
         <div class="mark">▲ FINEA · Beta</div>
-        <h1>Retours & corrections</h1>
+        <h1 id="titre">Retours & corrections</h1>
         <div class="who" id="who"></div>
       </div>
-      <div class="tiles">
+      <div class="tiles" id="tuilesRetours">
         <div class="tile red"><div class="n num" id="tCorriger">0</div><div class="l">À corriger</div></div>
         <div class="tile amber"><div class="n num" id="tEnCours">0</div><div class="l">En cours</div></div>
         <div class="tile green"><div class="n num" id="tCorrige">0</div><div class="l">Corrigés</div></div>
         <div class="tile"><div class="n num" id="tTotal">0</div><div class="l">Retours</div></div>
       </div>
+      <div class="tiles hidden" id="tuilesCands">
+        <div class="tile amber"><div class="n num" id="nP">–</div><div class="l">À lire</div></div>
+        <div class="tile green"><div class="n num" id="nA">–</div><div class="l">Acceptées</div></div>
+      </div>
     </header>
+
+    <div class="onglets" role="tablist" aria-label="Rubriques du cockpit">
+      <button type="button" role="tab" id="ongRetours" aria-controls="vueRetours" aria-selected="true">Retours</button>
+      <button type="button" role="tab" id="ongCands" aria-controls="vueCands" aria-selected="false" tabindex="-1">Candidatures</button>
+    </div>
+
+    <div id="vueRetours" role="tabpanel" aria-labelledby="ongRetours">
 
     <div class="filters">
       <input type="text" id="q" placeholder="Rechercher (écran, message, testeur)…">
@@ -204,6 +232,9 @@
     <div id="errs" class="prog hidden"></div>
     <div id="prog" class="prog hidden"></div>
     <div id="list"></div>
+    </div>
+
+    <div id="vueCands" class="hidden" role="tabpanel" aria-labelledby="ongCands"><div id="cands"></div></div>
   </section>
 
 </div>
@@ -239,12 +270,12 @@ async function refreshToken(){
   saveSess({access_token:d.access_token,refresh_token:d.refresh_token,email:(d.user&&d.user.email)||session.email});
   return true;
 }
-/* Appel get-feedback avec retry sur token expiré */
-async function call(payload,retry=true){
-  const r=await fetch(SB_URL+'/functions/v1/get-feedback',{
+/* Appel authentifié (get-feedback par défaut, cercle pour les candidatures) avec retry sur token expiré */
+async function call(payload,retry=true,fn='get-feedback'){
+  const r=await fetch(SB_URL+'/functions/v1/'+fn,{
     method:'POST',headers:{'Content-Type':'application/json','apikey':SB_ANON,'Authorization':'Bearer '+session.access_token},
     body:JSON.stringify(payload)});
-  if(r.status===401 && retry){ if(await refreshToken()) return call(payload,false); throw {code:401}; }
+  if(r.status===401 && retry){ if(await refreshToken()) return call(payload,false,fn); throw {code:401}; }
   const d=await r.json().catch(()=>({}));
   if(!r.ok) throw {code:r.status,body:d};
   return d;
@@ -457,14 +488,80 @@ async function loadRows(){
   render();
 }
 
-function showLogin(){ document.getElementById('app').classList.add('hidden'); document.getElementById('login').classList.remove('hidden'); }
+function showLogin(){ cands=null; candConf=null; document.getElementById('cands').replaceChildren(); showTab('retours'); document.getElementById('app').classList.add('hidden'); document.getElementById('login').classList.remove('hidden'); }
 function showApp(){
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('who').textContent='Connecté · '+(session.email||'');
 }
 
+/* ---------- Candidatures au Cercle (Edge Function cercle, fondateurs seulement) ----------
+   Rien n'est gardé dans le navigateur. Tout texte venu d'un candidat passe par textContent. */
+let cands=null, candConf=null, candOccupe=false, toastT=null;
+const CAND_ETAT={pending:'À lire',accepted:'Acceptée',refused:'Refusée'};
+function el2(t,c,x){ const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
+function toast(m){ document.querySelector('.toast')?.remove(); const d=el2('div','toast',m); d.setAttribute('role','status');
+  document.body.append(d); clearTimeout(toastT); toastT=setTimeout(()=>d.remove(),5000); }
+function candBtn(c,x,f){ const b=el2('button','btn '+c,x); b.type='button'; b.disabled=candOccupe; b.onclick=f; return b; }
+
+function showTab(quoi){
+  const c=quoi==='cands';
+  document.getElementById('titre').textContent=c?'Candidatures au Cercle':'Retours & corrections';
+  document.getElementById('tuilesRetours').classList.toggle('hidden',c); document.getElementById('tuilesCands').classList.toggle('hidden',!c);
+  document.getElementById('vueRetours').classList.toggle('hidden',c); document.getElementById('vueCands').classList.toggle('hidden',!c);
+  [['ongRetours',!c],['ongCands',c]].forEach(([id,on])=>{ const b=document.getElementById(id); b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; });
+  if(c) loadCands();
+}
+async function loadCands(){
+  const z=document.getElementById('cands');
+  if(!cands) z.replaceChildren(el2('div','empty','Chargement…'));
+  try{ cands=(await call({action:'list'},true,'cercle')).rows||[]; candConf=null; renderCands(); }
+  catch(e){
+    if(e&&e.code===401){ handleAuthErr(e); return; }
+    cands=null; ['nP','nA'].forEach(id=>document.getElementById(id).textContent='–');
+    const b=el2('div','empty',e&&e.code===403?'Ce compte n’a pas accès aux candidatures.':'Candidatures indisponibles pour le moment.');
+    const k=el2('div','ctrls'); k.style.justifyContent='center'; k.append(candBtn('btn-ghost','Réessayer',loadCands)); z.replaceChildren(b,k);
+  }
+}
+function renderCands(){
+  const z=document.getElementById('cands'), n=s=>cands.filter(c=>c.status===s).length;
+  document.getElementById('nP').textContent=n('pending'); document.getElementById('nA').textContent=n('accepted');
+  if(!cands.length){ z.replaceChildren(el2('div','empty','Aucune candidature pour le moment.')); return; }
+  z.replaceChildren(...cands.map(c=>{
+    const nom=c.prenom||'Sans prénom', st=CAND_ETAT[c.status]?c.status:'pending';
+    const r=el2('article','row'), h=el2('div','row-top'); h.append(el2('span','cand-nom',nom),el2('span','st '+st,CAND_ETAT[st]));
+    const jour=c.created_at?new Date(c.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(' ','\u00a0'):'';
+    r.append(h,el2('p','who-line',[c.email,c.score==null?'Score non indiqué':'Score '+c.score,jour].filter(Boolean).join(' · ')),el2('p','msg',c.motivation||'Aucun message.'));
+    const k=el2('div','ctrls'), rep=el2('a','btn btn-ghost','Lui répondre');
+    rep.href='mailto:'+encodeURIComponent(c.email||'').replace(/%40/g,'@')+'?subject='+encodeURIComponent('Ta candidature au Cercle Architecte');
+    if(candConf===c.id) k.append(el2('p','avert',nom+' recevra un e-mail et pourra payer.'),
+      candBtn('btn-ghost','Annuler',()=>{ candConf=null; renderCands(); }), candBtn('btn-ok','Confirmer et prévenir',()=>decideCand(c,'accepted')));
+    else if(st==='pending') k.append(candBtn('btn-ok','Accepter',()=>{ candConf=c.id; renderCands(); }), candBtn('btn-ghost','Refuser',()=>decideCand(c,'refused')), rep);
+    else if(st==='refused') k.append(rep,candBtn('btn-ghost','Accepter finalement',()=>{ candConf=c.id; renderCands(); }));
+    else k.append(rep,candBtn('btn-ghost','Retirer l’acceptation',()=>decideCand(c,'refused')));
+    r.append(k); return r;
+  }));
+}
+async function decideCand(c,decision){
+  if(candOccupe) return;
+  const avant=c.status, nom=c.prenom||'cette personne'; candOccupe=true; renderCands();
+  try{
+    const d=await call({action:'decide',id:c.id,decision},true,'cercle');
+    c.status=decision;
+    toast(decision==='refused' ? (avant==='accepted'?'Acceptation retirée. Le paiement est refermé.':'Refus enregistré. Aucun e-mail envoyé.')
+      : d.email_sent ? 'Acceptation enregistrée. E-mail envoyé à '+nom+'.'
+      : d.unchanged ? 'Candidature déjà acceptée. Aucun nouvel e-mail.'
+      : 'Acceptation enregistrée, mais l’e-mail n’est pas parti : écris à '+nom+'.');
+  }catch(e){ if(e&&e.code===401){ candOccupe=false; handleAuthErr(e); return; } toast('La décision n’a pas été enregistrée. Réessaie.'); }
+  candOccupe=false; candConf=null; renderCands();
+}
+
 /* ---------- Événements ---------- */
+document.getElementById('ongRetours').onclick=()=>showTab('retours');
+document.getElementById('ongCands').onclick=()=>showTab('cands');
+document.querySelector('.onglets').addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+  const v=document.getElementById('ongCands').getAttribute('aria-selected')==='true'; showTab(v?'retours':'cands');
+  document.getElementById(v?'ongRetours':'ongCands').focus(); });
 document.getElementById('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('loginBtn'), err=document.getElementById('loginErr');
