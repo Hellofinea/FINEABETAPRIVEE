@@ -22960,14 +22960,14 @@ function _openLeadCaptureModal(profile, score) {
   const _lcPilote = (typeof FineaPilote !== 'undefined' && typeof computeAxisScore === 'function')
     ? FineaPilote.map([0, 1, 2, 3, 4].map(i => computeAxisScore(i))) : null;
   const _lcIntro = _lcPilote
-    ? `En tant que pilote <strong>${_lcPilote.name}</strong>, ton plan d'action est prêt. Indique ton email pour le recevoir au format PDF.`
-    : `Ton diagnostic et ton plan d'action sont prêts. Indique ton email pour les recevoir au format PDF.`;
+    ? `En tant que pilote <strong>${_lcPilote.name}</strong>, ton rapport est prêt. Indique ton email pour recevoir ton Score et le détail de tes 5 axes.`
+    : `Ton rapport est prêt. Indique ton email pour recevoir ton Score et le détail de tes 5 axes.`;
   const html = `
     <div class="lead-capture-overlay" id="leadCaptureOverlay">
       <div class="lead-capture-modal">
         <button class="lead-capture-close" aria-label="Fermer">✕</button>
-        <div class="lead-capture-eyebrow">📩 Rapport personnalisé</div>
-        <h2>Recevoir ton plan par email</h2>
+        <div class="lead-capture-eyebrow">Rapport personnalisé</div>
+        <h2>Recevoir ton rapport par email</h2>
         <p class="lead-capture-intro">${_lcIntro}</p>
         <div class="lead-capture-fields">
           <input type="text" id="lcPrenom" placeholder="Prénom" autocomplete="given-name">
@@ -22983,7 +22983,7 @@ function _openLeadCaptureModal(profile, score) {
   const closeLC = () => { try { ov.remove(); } catch (_) {} };
   ov.querySelector('.lead-capture-close').addEventListener('click', closeLC);
   ov.addEventListener('click', e => { if (e.target === ov) closeLC(); });
-  document.getElementById('lcSubmit').addEventListener('click', () => {
+  document.getElementById('lcSubmit').addEventListener('click', async () => {
     const prenom = (document.getElementById('lcPrenom').value || '').trim();
     const email  = (document.getElementById('lcEmail').value || '').trim();
     const err = document.getElementById('lcError');
@@ -22993,17 +22993,31 @@ function _openLeadCaptureModal(profile, score) {
       err.classList.add('visible');
       return;
     }
+    // Avant le 31/12 l'adresse restait sur l'appareil : aucun rapport ne partait malgré le message.
+    // Le rapport part maintenant vers l'adresse SAISIE, et « envoyé » ne s'affiche que s'il l'est.
+    const btn = document.getElementById('lcSubmit');
+    if (btn.disabled) return;
+    const libelle = btn.textContent;
+    err.classList.remove('visible');
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    let rep = null;
     try {
-      localStorage.setItem('finea_lead', JSON.stringify({
-        email, prenom,
-        source: 'diag_results',
-        profileKey: profile.key, score,
-        capturedAt: new Date().toISOString(),
-      }));
+      const axes = AXES.map((a, i) => ({ key: a.id, label: a.label, score: computeAxisScore(i) }));
+      rep = await FineaSubmit.diagnostic({ email, prenom, score, profileKey: profile.key, axes });
     } catch (_) {}
+    btn.disabled = false; btn.textContent = libelle;
+    const envoi = (rep && rep.ok && rep.data && rep.data.email) || {};
+    if (!envoi.ok) {
+      err.textContent = envoi.limited
+        ? 'Ton rapport est déjà parti plusieurs fois vers cette adresse aujourd\'hui. Regarde aussi tes courriers indésirables.'
+        : 'Ton rapport n\'a pas pu partir. Vérifie ta connexion et réessaie.';
+      err.classList.add('visible');
+      return;
+    }
+    FineaSubmit.lead({ email, prenom, source: 'diag_results', profileKey: profile.key, score });
     closeLC();
     if (typeof showNotification === 'function') {
-      showNotification('✓ Email enregistré · ton rapport sera envoyé sous peu.', 'success');
+      showNotification('Rapport envoyé à ' + email.replace(/[<>&"]/g, '') + '.', 'success');
     }
   });
 }
