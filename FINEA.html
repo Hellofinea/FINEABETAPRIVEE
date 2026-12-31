@@ -16693,6 +16693,7 @@ button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035)
 .ctr-hero h2{ font:500 32px/1.1 'Cormorant Garamond',serif; color:#fff; margin:0 0 8px; text-wrap:balance; }
 .ctr-hero p{ font-size:16px; line-height:1.5; margin:0 auto; max-width:27em; text-wrap:balance; }
 .ctr-hero .ctr-btn{ margin-top:16px; }
+.ctr-sous{ display:block; font-size:13px; line-height:1.4; color:#5b6170; }
 .ctr-ok{ display:grid; place-items:center; width:48px; height:48px; margin:0 auto 12px; border-radius:50%; background:rgba(232,213,163,.18); color:#e8d5a3; font-size:21px; }
 .ctr-btn{ display:block; width:100%; max-width:360px; min-height:48px; margin:0 auto; padding:0 24px; border:0; border-radius:999px; background:#C9A961; color:#050d1f; font:600 16px 'DM Sans',sans-serif; cursor:pointer; }
 .ctr-btn:disabled{ opacity:.6; cursor:default; }
@@ -20817,15 +20818,15 @@ function _contratARafraichir() {
 }
 /* Lignes « Mon contrat » dans Réglages › Abonnement, quand le serveur sait répondre. */
 function _contratLignes(body) {
-  const li = (fn, ic, lb, id, cache) => '<button type="button" class="rgx-li"' + (id ? ' id="' + id + '"' : '') + (cache ? ' hidden' : '') + ' onclick="' + fn + '()"><span class="rgx-ic"><svg viewBox="0 0 24 24">' + ic + '</svg></span><span class="rgx-lb">' + lb + '</span><span class="rgx-ch">›</span></button>';
+  const li = (fn, ic, lb, sous, id, cache) => '<button type="button" class="rgx-li"' + (id ? ' id="' + id + '"' : '') + (cache ? ' hidden' : '') + ' onclick="' + fn + '()"><span class="rgx-ic"><svg viewBox="0 0 24 24">' + ic + '</svg></span><span class="rgx-lb">' + lb + '<small class="ctr-sous">' + sous + '</small></span><span class="rgx-ch">›</span></button>';
   const old = body.querySelector('.rgx-red'); if (!old) return;
   old.closest('.rgx-grp').outerHTML = '<div class="rgx-gh">Mon contrat</div><div class="rgx-grp">'
-    + li('openRetractation', '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>', 'Renoncer au contrat ici', 'ctrLigneRen', true)
-    + li('openResiliation', '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', 'Résilier l\'abonnement') + '</div>';
+    + li('openRetractation', '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>', 'Renoncer au contrat ici', 'Remboursé', 'ctrLigneRen', true)
+    + li('openResiliation', '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', 'Résilier l\'abonnement', 'Quand tu veux, sans frais') + '</div>';
   const legal = body.querySelector('.rgx-legal'); if (legal) legal.remove();
   _postAuthed('submit-retractation', { action: 'apercu' }).then((r) => {
     const d = (r && r.data) || {}, l = document.getElementById('ctrLigneRen');
-    if (l && d.ok && d.eligible) l.hidden = false;
+    if (l && d.ok && d.eligible) { l.querySelector('.ctr-sous').textContent = 'Remboursé, jusqu\'au ' + d.jusquau; l.hidden = false; }
   });
 }
 if (FINEA_CONFIG.CONTRAT_SERVEUR) {
