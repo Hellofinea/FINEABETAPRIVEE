@@ -16688,6 +16688,24 @@ button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035)
 .rgx-vl.ok{ color:#2E6B57; font-weight:600; }
 .rgx-ch{ color:#C4BFB5; font-size:20px; line-height:1; margin-left:2px; }
 .rgx-center{ justify-content:center; text-align:center; }
+/* écrans du contrat et de « Mes données » */
+.ctr-hero{ background:linear-gradient(100deg,#0b1a38,#050d1f); color:rgba(255,255,255,.86); border-radius:24px; padding:24px 16px; text-align:center; margin-bottom:16px; }
+.ctr-hero h2{ font:500 32px/1.1 'Cormorant Garamond',serif; color:#fff; margin:0 0 8px; text-wrap:balance; }
+.ctr-hero p{ font-size:16px; line-height:1.5; margin:0 auto; max-width:27em; text-wrap:balance; }
+.ctr-hero .ctr-btn{ margin-top:16px; }
+.ctr-ok{ display:grid; place-items:center; width:48px; height:48px; margin:0 auto 12px; border-radius:50%; background:rgba(232,213,163,.18); color:#e8d5a3; font-size:21px; }
+.ctr-btn{ display:block; width:100%; max-width:360px; min-height:48px; margin:0 auto; padding:0 24px; border:0; border-radius:999px; background:#C9A961; color:#050d1f; font:600 16px 'DM Sans',sans-serif; cursor:pointer; }
+.ctr-btn:disabled{ opacity:.6; cursor:default; }
+.ctr-note{ font-size:13px; line-height:1.5; color:#5b6170; text-align:center; margin:16px 8px 0; text-wrap:balance; }
+.ctr-note a, .ctr-err a{ color:#806528; }
+.ctr-err{ font-size:14px; line-height:1.5; color:#8a2f2f; background:#fdf1f1; border-radius:12px; padding:12px; margin:0 0 12px; }
+.ctr-gain{ font:600 28px 'Cormorant Garamond',serif !important; color:var(--navy) !important; font-variant-numeric:lining-nums; }
+.ctr-choix{ display:grid; gap:12px; margin-bottom:16px; }
+.ctr-op{ display:flex; align-items:center; gap:16px; width:100%; min-height:72px; padding:12px 16px; background:#fff; border:0; border-radius:24px; text-align:left; font:inherit; color:var(--navy); cursor:pointer; box-shadow:inset 0 0 0 1px rgba(10,31,68,.08); }
+.ctr-op i{ width:24px; height:24px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 2px rgba(10,31,68,.35); }
+.ctr-op[aria-checked=true]{ box-shadow:inset 0 0 0 2px #C9A961; }
+.ctr-op[aria-checked=true] i{ box-shadow:inset 0 0 0 7px #806528; }
+.ctr-op b{ display:block; font-size:17px; } .ctr-op span span{ font-size:14px; color:#5b6170; line-height:1.45; }
 .rgx-red{ color:#C0392B; font-weight:500; }
 .rgx-gold{ color:var(--gold-ink,#8a6d2b); font-weight:600; }
 .rgx-link{ background:none; border:0; padding:8px 0; font:600 14.5px 'DM Sans',sans-serif; color:var(--gold-ink,#8a6d2b); cursor:pointer; }
@@ -18022,7 +18040,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
     <div class="lf-fbrand"><div class="logo lf-logo">FINEA<span>.</span></div><p>L'application de souveraineté financière. On ne vend pas du conseil — on transmet de la lucidité. Sans CGP, sans produit à vendre, sans commission.</p><h5>Nous suivre</h5><a class="lf-suivre" href="https://www.instagram.com/hellofinea/" target="_blank" rel="noopener noreferrer" aria-label="FINEA sur Instagram, @hellofinea (nouvel onglet)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r="1" fill="currentColor" stroke="none"/></svg><span>@hellofinea</span></a></div>
     <div><h5>Produit</h5><a href="#voyage">Le voyage</a><a href="#pricing">Tarifs</a><a href="#difference">Pourquoi FINEA</a><a href="#compare">Comparatif</a><a href="#faq">FAQ</a><a class="lf-g" href="#" onclick="event.preventDefault(); if(typeof openAuth==='function')openAuth('register');">✦ Rejoindre FINEA</a></div>
     <div><h5>Offres</h5><a href="#pricing" data-go="declic">◐ Déclic · gratuit</a><a href="#pricing" data-go="fondation">▲ Fondation · 19 €/m</a><a href="#pricing" data-go="maitrise">◆ Maîtrise · 29 €/m</a><a href="#architecte" onclick="goToArchitecte(event)">✦ Architecte · 49 €/m</a><a class="lf-g" href="#architecte" onclick="goToArchitecte(event)">→ Cercle Architecte</a></div>
-    <div><h5>Légal</h5><a href="/mentions-legales" onclick="event.preventDefault(); openLegal('mentions')">Mentions légales</a><a href="/cgu" onclick="event.preventDefault(); openLegal('cgu')">CGU</a><a href="/cgv" onclick="event.preventDefault(); openLegal('cgv')">CGV</a><a href="/confidentialite" onclick="event.preventDefault(); openLegal('privacy')">Confidentialité</a><a href="#" onclick="event.preventDefault(); openLegal('cif')" id="footerNonCif">Posture non-CIF</a><a href="#" onclick="event.preventDefault(); if(typeof openResiliation==='function')openResiliation()">Résilier mon abonnement</a><a href="#" onclick="event.preventDefault(); if(typeof _fineaOpenCookiePrefs==='function')_fineaOpenCookiePrefs()">Gérer mes cookies</a></div>
+    <div><h5>Légal</h5><a href="/mentions-legales" onclick="event.preventDefault(); openLegal('mentions')">Mentions légales</a><a href="/cgu" onclick="event.preventDefault(); openLegal('cgu')">CGU</a><a href="/cgv" onclick="event.preventDefault(); openLegal('cgv')">CGV</a><a href="/confidentialite" onclick="event.preventDefault(); openLegal('privacy')">Confidentialité</a><a href="#" onclick="event.preventDefault(); openLegal('cif')" id="footerNonCif">Posture non-CIF</a><a href="#" onclick="event.preventDefault(); if(typeof openResiliation==='function')openResiliation()">Résilier mon abonnement</a><a href="#" id="footerRenoncer" hidden onclick="event.preventDefault(); if(typeof openRetractation==='function')openRetractation()">Renoncer au contrat ici</a><a href="#" onclick="event.preventDefault(); if(typeof _fineaOpenCookiePrefs==='function')_fineaOpenCookiePrefs()">Gérer mes cookies</a></div>
   </div>
   <p class="lf-legal"><b>Firewall non-CIF assumé.</b> FINEA n'est pas un conseiller en investissement financier (CIF) au sens de l'article L.541-1 du Code Monétaire et Financier, ni un courtier d'assurance, ni une banque, ni un gestionnaire de patrimoine. Nous ne recommandons aucun produit financier nominatif, ne percevons aucune commission de tiers, et ne réalisons aucun acte de gestion pour le compte de nos utilisateurs. Notre service relève exclusivement de l'éducation et du pilotage financiers personnels. Pour toute décision d'investissement, consulte un Conseiller en Investissements Financiers (CIF) agréé AMF, un Conseiller en Gestion de Patrimoine ou ton conseiller bancaire.</p>
   <div class="lf-copy"><span>© 2027 FINEA · opéré par BEL HOLDING · Tous droits réservés</span><span>Made with intent in Paris</span></div>
@@ -18466,6 +18484,17 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <div class="rgx-gh">Abonnement</div>
           <div id="dashBillingBody"></div>
         </div>
+      </section>
+
+      <!-- 5 · Renoncer au contrat ici (C. conso L221-21) -->
+      <section class="rgx-pane" id="rgPane-renoncer" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgPush('offre','dashBillingCard')">‹ Abonnement</button><span class="rgx-t">Renoncer</span><span></span></div>
+        <div id="rgRenBody" aria-live="polite"></div>
+      </section>
+      <!-- 6 · Résilier l'abonnement -->
+      <section class="rgx-pane" id="rgPane-resilier" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgPush('offre','dashBillingCard')">‹ Abonnement</button><span class="rgx-t">Résilier</span><span></span></div>
+        <div id="rgResBody" aria-live="polite"></div>
       </section>
     </div>
     <!-- Catalogue complet (maquette mobile) : tous les outils, groupés par section, selon l'offre -->
@@ -19951,6 +19980,10 @@ const FINEA_CONFIG = {
   // (Déclic) sans paiement ; aucun passage par Stripe pour Déclic. Le niveau PAYÉ (getPaidNiveauId)
   // reste 0 pour ces comptes : ils ne sont jamais pris pour des abonnés (facturation, résiliation).
   DECLIC_FREE: true,
+  // Rétractation en ligne et résiliation à 10 jours. RESTE À false TANT QUE LE NOUVEAU SERVEUR N'EST PAS
+  // DÉPLOYÉ : la fonction submit-resiliation en ligne ignore le corps de la requête, un simple « aperçu »
+  // RÉSILIERAIT l'abonnement. Ordre de mise en ligne : finea-backend/retractation-2026-12-31/README.md.
+  CONTRAT_SERVEUR: false,
   BETA_FREE_ACCESS: false,                      // BRANCHE DE TEST (01/12) : false → paywall + tunnel Stripe EN MODE TEST actifs, pour valider le paiement. Les Payment Links sont tous test_ (aucun débit réel). Repasser true pour rétablir l'accès gratuit.
 
   // WhatsApp — « FINEA · chat 48h ». Numéro au format international SANS '+' ni espaces
@@ -20435,6 +20468,7 @@ function openResiliation() {
     if (typeof openAuth === 'function') openAuth('login');
     return;
   }
+  if (_contratActif()) { _ouvrirContrat('resilier'); return; }
   const prev = document.getElementById('resiliationOverlay');
   if (prev) prev.remove();
   const email = currentUser.email;
@@ -20507,6 +20541,151 @@ async function _submitResiliation(email, btn) {
   }
   if (s1) s1.style.display = 'none';
   if (s2) s2.style.display = 'block';
+}
+
+/* ─── Contrat en ligne : renoncer (14 jours) et résilier (10 jours ou fin de période) ───
+   Maquette « Réglages — changer d'avis et résilier » (31/12/2026). Actif seulement si
+   FINEA_CONFIG.CONTRAT_SERVEUR, ou en mode persona (réponses simulées, aucun réseau). */
+function _contratActif() { return !!(FINEA_CONFIG.CONTRAT_SERVEUR || window.__FINEA_PERSONA); }
+async function openRetractation() {
+  if (typeof currentUser === 'undefined' || !currentUser || !currentUser.email) {
+    if (typeof showNotification === 'function') showNotification('Connecte-toi pour renoncer à ton contrat.', 'info');
+    if (typeof openAuth === 'function') openAuth('login');
+    return;
+  }
+  _ouvrirContrat('renoncer');
+}
+async function _ouvrirContrat(quoi) {
+  const vue = document.getElementById('dashReglagesView');
+  if (!vue) return;
+  const dash = document.getElementById('dashboardOverlay');
+  if (dash && !dash.classList.contains('active') && typeof openDashboard === 'function') await openDashboard();
+  dashShowReglages();
+  _rgPush(quoi);
+  if (quoi === 'renoncer') _chargerRetractation(); else _chargerResiliation();
+}
+function _ctrHero(titre, texte, fait) {
+  return '<section class="ctr-hero"' + (fait ? ' role="status"' : '') + '>' + (fait ? '<span class="ctr-ok" aria-hidden="true">✓</span>' : '')
+    + '<h2>' + titre + '</h2>' + (texte ? '<p>' + texte + '</p>' : '') + '</section>';
+}
+function _ctrAide(msg) { return '<p class="ctr-note">' + msg + '</p>'; }
+
+async function _chargerRetractation() {
+  const box = document.getElementById('rgRenBody'); if (!box) return;
+  const e = _escapeHtml;
+  box.innerHTML = _ctrAide('Un instant…');
+  const r = await _postAuthed('submit-retractation', { action: 'apercu' });
+  const d = (r && r.data) || {};
+  if (!r || !r.ok || !d.ok) {
+    box.innerHTML = _ctrHero('Indisponible pour le moment', '') + _ctrAide('Réessaie, ou écris à <a href="mailto:contact@hellofinea.com">contact@hellofinea.com</a> : ta demande comptera à la date de ton message.');
+    return;
+  }
+  if (d.done) { _retractationFaite(d); return; }
+  if (!d.eligible) {
+    box.innerHTML = d.reason === 'delai_passe'
+      ? _ctrHero('Le délai de 14 jours est passé', 'Tu peux résilier quand tu veux.') + '<button type="button" class="ctr-btn" onclick="openResiliation()">Résilier l\'abonnement</button>'
+      : _ctrHero('Aucun contrat payant en cours', 'Il n\'y a rien à annuler.');
+    return;
+  }
+  box.innerHTML = _ctrHero('Tu as changé d\'avis ?', 'Jusqu\'au ' + e(d.jusquau) + ', sans donner de raison.')
+    + '<div class="rgx-grp">'
+    + '<div class="rgx-li"><span class="rgx-lb">Tu récupères</span><span class="rgx-vl ctr-gain">' + (d.a_la_main ? 'Calculé par nous' : e(d.rembourse)) + '</span></div>'
+    + '<div class="rgx-li"><span class="rgx-lb">Contrat</span><span class="rgx-vl">' + e(d.offre) + ', ' + e(d.souscrit_le) + '</span></div></div>'
+    + (d.a_la_main ? '' : '<p class="rgx-ft">' + e(d.paye) + ' moins ' + e(d.du) + ' pour ' + e(d.jours) + ' jour(s).</p>')
+    + '<div class="rgx-grp"><label class="rgx-fl"><span class="k">Nom</span><input type="text" id="ctrNom" autocomplete="name" value="' + e(d.nom || '') + '"></label>'
+    + '<label class="rgx-fl"><span class="k">E-mail</span><input type="email" id="ctrMail" autocomplete="email" value="' + e(d.email || '') + '"></label></div>'
+    + '<p class="ctr-err" id="ctrErr" role="alert" hidden></p>'
+    + '<button type="button" class="ctr-btn" id="ctrGo">Confirmer la rétractation</button>'
+    + _ctrAide('Ton accès payant s\'arrête. Tes données restent.');
+  document.getElementById('ctrGo').onclick = async (ev) => {
+    const btn = ev.currentTarget, err = document.getElementById('ctrErr');
+    const dire = (m) => { err.innerHTML = m; err.hidden = false; btn.disabled = false; btn.textContent = 'Confirmer la rétractation'; };
+    const nom = document.getElementById('ctrNom').value.trim(), mail = document.getElementById('ctrMail').value.trim();
+    if (!nom) return dire('Indique ton nom.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return dire('Vérifie l\'adresse e-mail.');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Enregistrement…';
+    const r2 = await _postAuthed('submit-retractation', { action: 'confirmer', nom, email: mail });
+    const d2 = (r2 && r2.data) || {};
+    if (!r2 || !r2.ok || !d2.done) return dire('Ta demande n\'a pas pu être enregistrée. Réessaie, ou écris à <a href="mailto:contact@hellofinea.com">contact@hellofinea.com</a> : elle comptera à la date de ton message.');
+    _retractationFaite(d2);
+  };
+}
+function _retractationFaite(d) {
+  const box = document.getElementById('rgRenBody'); if (!box) return;
+  const e = _escapeHtml;
+  const texte = d.rembourse ? e(d.rembourse) + ' reviennent sur ta carte sous 14 jours.'
+    : d.a_la_main ? 'Nous calculons ton remboursement et te l\'envoyons sous 14 jours.' : 'Ta rétractation est enregistrée.';
+  box.innerHTML = _ctrHero('C\'est fait.', texte, true)
+    + _ctrAide(d.email_sent ? 'La confirmation est envoyée à ' + e(d.email) + '. Garde-la : elle prouve ta demande.'
+      : 'Ta demande est enregistrée. Pour en recevoir la preuve, écris à <a href="mailto:contact@hellofinea.com">contact@hellofinea.com</a>.');
+  _contratARafraichir();
+}
+
+async function _chargerResiliation() {
+  const box = document.getElementById('rgResBody'); if (!box) return;
+  const e = _escapeHtml;
+  box.innerHTML = _ctrAide('Un instant…');
+  const r = await _postAuthed('submit-resiliation', { action: 'apercu' });
+  const d = (r && r.data) || {};
+  const panne = 'Rien n\'a été résilié. Réessaie, ou écris à <a href="mailto:support@hellofinea.com">support@hellofinea.com</a> : ta demande comptera à la date de ton message.';
+  if (!r || !r.ok || !d.ok) { box.innerHTML = _ctrHero('Indisponible pour le moment', '') + _ctrAide(panne); return; }
+  if (d.already) { _resiliationFaite(d); return; }
+  const an = d.periode === 'annual', dix = d.dix_jours;
+  const titre = !d.had_subscription ? 'Aucun abonnement payant' : dix ? 'Quand <span style="white-space:nowrap">veux-tu</span> arrêter ?' : an ? 'Arrêter après cette année ?' : 'Arrêter à la fin du mois ?';
+  const texte = !d.had_subscription ? 'Tu peux quand même nous notifier ta résiliation.' : dix ? 'Tu gardes l\'accès jusqu\'à la date choisie.' : 'Tu gardes l\'accès jusqu\'au ' + e(d.fin_periode) + '. Il n\'y aura plus aucun paiement.';
+  const op = (val, on, t, s) => '<button type="button" class="ctr-op" role="radio" aria-checked="' + on + '" data-c="' + val + '"><i></i><span><b>' + t + '</b><span>' + s + '</span></span></button>';
+  box.innerHTML = _ctrHero(titre, texte)
+    + (dix ? '<div class="ctr-choix" role="radiogroup" aria-label="Date d\'arrêt">'
+      + op('dix_jours', true, 'Le ' + e(dix.date), dix.rembourse ? 'Dans 10 jours, ' + e(dix.rembourse) + ' remboursés.' : 'Dans 10 jours, jours restants remboursés.')
+      + op('fin_periode', false, 'Le ' + e(d.fin_periode), 'À la fin du mois payé.') + '</div>' : '')
+    + '<p class="ctr-err" id="ctrErrR" role="alert" hidden></p>'
+    + '<button type="button" class="ctr-btn" id="ctrStop">Notification de la résiliation</button>'
+    + _ctrAide('Tes données restent. Si tu reviens, tout est encore là.');
+  const ops = [...box.querySelectorAll('.ctr-op')];
+  const prendre = (b) => ops.forEach((o) => { o.setAttribute('aria-checked', o === b); o.tabIndex = o === b ? 0 : -1; });
+  ops.forEach((b, i) => {
+    b.onclick = () => prendre(b);
+    b.onkeydown = (ev) => { if (/^Arrow/.test(ev.key)) { ev.preventDefault(); const n = ops[1 - i]; prendre(n); n.focus(); } };
+  });
+  if (ops[0]) prendre(ops[0]);
+  document.getElementById('ctrStop').onclick = async (ev) => {
+    const btn = ev.currentTarget, err = document.getElementById('ctrErrR');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Enregistrement…';
+    const sel = ops.find((o) => o.getAttribute('aria-checked') === 'true');
+    const r2 = await _postAuthed('submit-resiliation', { choix: sel ? sel.dataset.c : 'fin_periode' });
+    const d2 = (r2 && r2.data) || {};
+    if (!r2 || !r2.ok || !d2.ok) { err.innerHTML = panne; err.hidden = false; btn.disabled = false; btn.textContent = 'Notification de la résiliation'; return; }
+    _resiliationFaite(d2);
+  };
+}
+function _resiliationFaite(d) {
+  const box = document.getElementById('rgResBody'); if (!box) return;
+  const e = _escapeHtml;
+  const effet = d.date_effet_label || 'la fin de ta période facturée en cours';
+  box.innerHTML = _ctrHero(d.already ? 'C\'est déjà noté.' : 'C\'est noté.',
+      'Effet : ' + e(effet) + '. Ton accès reste ouvert jusque-là.' + (d.rembourse ? ' ' + e(d.rembourse) + ' reviennent ensuite sur ta carte, sous 14 jours.' : ''), true)
+    + _ctrAide(d.email_sent ? 'La confirmation est envoyée à ' + e((currentUser && currentUser.email) || '') + '.'
+      : 'Ta demande est enregistrée. Si tu ne reçois pas l\'e-mail, écris à <a href="mailto:support@hellofinea.com">support@hellofinea.com</a>.');
+}
+function _contratARafraichir() {
+  try { sessionStorage.removeItem('finea_access_cache'); } catch (_) {}
+  if (typeof renderDashOfferCard === 'function') try { renderDashOfferCard(); } catch (_) {}
+}
+/* Lignes « Mon contrat » dans Réglages › Abonnement, quand le serveur sait répondre. */
+function _contratLignes(body) {
+  const li = (fn, ic, lb, id, cache) => '<button type="button" class="rgx-li"' + (id ? ' id="' + id + '"' : '') + (cache ? ' hidden' : '') + ' onclick="' + fn + '()"><span class="rgx-ic"><svg viewBox="0 0 24 24">' + ic + '</svg></span><span class="rgx-lb">' + lb + '</span><span class="rgx-ch">›</span></button>';
+  const old = body.querySelector('.rgx-red'); if (!old) return;
+  old.closest('.rgx-grp').outerHTML = '<div class="rgx-gh">Mon contrat</div><div class="rgx-grp">'
+    + li('openRetractation', '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>', 'Renoncer au contrat ici', 'ctrLigneRen', true)
+    + li('openResiliation', '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>', 'Résilier l\'abonnement') + '</div>';
+  const legal = body.querySelector('.rgx-legal'); if (legal) legal.remove();
+  _postAuthed('submit-retractation', { action: 'apercu' }).then((r) => {
+    const d = (r && r.data) || {}, l = document.getElementById('ctrLigneRen');
+    if (l && d.ok && d.eligible) l.hidden = false;
+  });
+}
+if (FINEA_CONFIG.CONTRAT_SERVEUR) {
+  const f = document.getElementById('footerRenoncer'); if (f) f.hidden = false;
 }
 
 async function openBillingPortal(btn) {
@@ -36909,6 +37088,7 @@ function renderDashOfferCard() {
       + '<p class="rgx-ft">Paiement sécurisé par Stripe.</p>'
       + '<div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li rgx-center rgx-red" onclick="if(typeof openResiliation===\'function\')openResiliation()">Résilier l\'abonnement</button></div>'
       + '<p class="rgx-ft rgx-legal">Accès conservé jusqu\'à la fin de la période déjà payée.</p>';
+    if (_contratActif()) _contratLignes(bBody);
     return;
   }
   let billingWrap = document.getElementById('dashBillingPortalWrap');
@@ -54175,10 +54355,16 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   if (PERSONA) {
     window.__FINEA_PERSONA = { id: PERSONA_ID, prenom: PERSONA.prenom, desc: PERSONA.desc };
     // (a) Edge Functions : réponses simulées, rien ne part.
-    window._postAuthed = async function(fn){
-      var fx = null;
+    window._postAuthed = async function(fn, payload){
+      var fx = null, pl = payload || {};
       if (fn === 'list-scope') fx = personaScopeFixture(PERSONA_ID);
       else if (fn === 'check-payment') { var t = PERSONA.tier || 0; fx = { ok:true, paid: t >= 1, offer: OFFER_KEYS[t], scope: PERSONA.scope || 'solo' }; }
+      else if (fn === 'submit-retractation') fx = pl.action === 'confirmer'
+        ? { ok:true, done:true, rembourse:'24,33 €', email:pl.email, email_sent:true }
+        : { ok:true, eligible:true, offre:'Maîtrise', souscrit_le:'13 janvier 2027', jusquau:'27 janvier', paye:'29,00 €', du:'4,67 €', rembourse:'24,33 €', jours:5, nom:PERSONA.prenom, email:'demo@exemple.fr' };
+      else if (fn === 'submit-resiliation') fx = pl.action === 'apercu'
+        ? { ok:true, had_subscription:true, periode:'monthly', fin_periode:'13 février', dix_jours:{ date:'28 janvier', rembourse:'14,97 €' } }
+        : { ok:true, date_effet_label: pl.choix === 'dix_jours' ? '28 janvier 2027' : '13 février 2027', rembourse: pl.choix === 'dix_jours' ? '14,97 €' : null, email_sent:true };
       if (fx) { NET.simulated++; netLog(fn + ' (simulé)'); schedulePublish(); return { ok:true, status:200, data:fx }; }
       NET.blocked++; netLog(fn + ' (bloqué)'); schedulePublish();
       return { ok:false, status:0, error:'persona_mode', data:{ ok:false, persona:true } };
