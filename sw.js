@@ -1,7 +1,7 @@
 /* FINEA — service worker (PWA : lancement hors-ligne + mise à jour contrôlée).
    ⚠️ Bump CACHE_VERSION à CHAQUE déploiement de FINEA.html, sinon les utilisateurs
    restent sur l'ancienne version en cache. Le changement de ce fichier déclenche la MAJ. */
-const CACHE_VERSION = 'finea-VF1.0-diagV2-dev-2026-12-31c';
+const CACHE_VERSION = 'finea-VF1.0-diagV2-dev-2026-12-31d';
 const CACHE = CACHE_VERSION;
 const CORE = [
   '/',

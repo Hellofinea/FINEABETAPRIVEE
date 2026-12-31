@@ -16697,7 +16697,7 @@ button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035)
 .ctr-btn{ display:block; width:100%; max-width:360px; min-height:48px; margin:0 auto; padding:0 24px; border:0; border-radius:999px; background:#C9A961; color:#050d1f; font:600 16px 'DM Sans',sans-serif; cursor:pointer; }
 .ctr-btn:disabled{ opacity:.6; cursor:default; }
 .ctr-note{ font-size:13px; line-height:1.5; color:#5b6170; text-align:center; margin:16px 8px 0; text-wrap:balance; }
-.ctr-note a, .ctr-err a{ color:#806528; }
+.ctr-note a, .ctr-err a, #rgPane-donnees .rgx-ft a{ color:#806528; }
 .ctr-err{ font-size:14px; line-height:1.5; color:#8a2f2f; background:#fdf1f1; border-radius:12px; padding:12px; margin:0 0 12px; }
 .ctr-gain{ font:600 28px 'Cormorant Garamond',serif !important; color:var(--navy) !important; font-variant-numeric:lining-nums; }
 .ctr-choix{ display:grid; gap:12px; margin-bottom:16px; }
@@ -18408,6 +18408,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <div class="rgx-grp">
           <button type="button" class="rgx-li" onclick="_rgPush('profil')"><span class="rgx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="rgx-lb">Informations personnelles</span><span class="rgx-ch">›</span></button>
           <button type="button" class="rgx-li" onclick="_rgPush('securite')"><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="rgx-lb">Mot de passe et sécurité</span><span class="rgx-ch">›</span></button>
+          <button type="button" class="rgx-li" onclick="openMesDonnees()"><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg></span><span class="rgx-lb">Télécharger mes données</span><span class="rgx-ch">›</span></button>
         </div>
 
         <div class="rgx-gh">Offre</div>
@@ -18484,6 +18485,23 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <div class="rgx-gh">Abonnement</div>
           <div id="dashBillingBody"></div>
         </div>
+      </section>
+
+      <!-- Télécharger mes données (RGPD art. 15 et 20) -->
+      <section class="rgx-pane" id="rgPane-donnees" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgBack()">‹ Réglages</button><span class="rgx-t">Mes données</span><span></span></div>
+        <section class="ctr-hero"><h2 id="dnTitre">Tes données sont à toi.</h2><p id="dnSous">Un fichier lisible sur tous tes appareils.</p>
+          <button type="button" class="ctr-btn" id="dnBtn" disabled>Préparation…</button></section>
+        <p class="ctr-err" id="dnErr" role="alert" hidden>Le fichier n'a pas pu être créé. Réessaie, ou écris à <a href="mailto:rgpd@hellofinea.com">rgpd@hellofinea.com</a>.</p>
+        <p class="ctr-note" id="dnGarde" hidden role="status" style="margin-bottom:24px"><b>C'est enregistré.</b><br>Ce fichier contient tes chiffres : garde-le en lieu sûr.</p>
+        <div class="rgx-gh">Dans le fichier</div>
+        <div class="rgx-grp">
+          <div class="rgx-li"><span class="rgx-lb">Ton profil</span></div>
+          <div class="rgx-li"><span class="rgx-lb">Ton Score</span></div>
+          <div class="rgx-li"><span class="rgx-lb">Ton budget et ton patrimoine</span></div>
+          <div class="rgx-li"><span class="rgx-lb">Tes leçons et tes gestes</span></div>
+        </div>
+        <p class="rgx-ft">Pas dans le fichier : tes paiements et ton parrainage. Pour les recevoir, écris à <a href="mailto:rgpd@hellofinea.com">rgpd@hellofinea.com</a>.</p>
       </section>
 
       <!-- 5 · Renoncer au contrat ici (C. conso L221-21) -->
@@ -20541,6 +20559,124 @@ async function _submitResiliation(email, btn) {
   }
   if (s1) s1.style.display = 'none';
   if (s2) s2.style.display = 'block';
+}
+
+/* ─── Télécharger mes données (maquette du 31/12/2026) ───
+   Un seul fichier HTML, fabriqué dans le navigateur, sans script actif. Liste BLANCHE : seules les
+   données saisies ou produites par la personne, dans SON espace. Jamais de jeton, de journal
+   d'accès ni d'indicateur technique. Le texte saisi est toujours échappé. */
+const DONNEES_ENTITES = ['profile','score','score_history','studio','m1','rituel','per','gestes','apprendre_progress',
+  'bilan_patrimonial','bilan','t1','t1report','t1imp','t1rules','t1prefs','s1_envelopes','s2_immo','s4_fiscal',
+  's5_stress','s6_holding','a2_strategie','a3_transmission','a4_decision_os','d3_foyer'];
+function _donneesBrutes(spaceId) {
+  const out = {};
+  _fineaStateKeysForSpace(spaceId).forEach((k) => {
+    const ent = DONNEES_ENTITES.find((x) => k === 'finea_' + x + '_' + spaceId || k.indexOf('finea_' + x + '_' + spaceId + '_') === 0);
+    if (!ent) return;
+    const nom = k.replace('_' + spaceId, '').replace(/^finea_/, '');
+    try { out[nom] = JSON.parse(localStorage.getItem(k)); } catch (_) { out[nom] = localStorage.getItem(k); }
+  });
+  return out;
+}
+function _dnLibelle(k) {
+  const s = String(k).replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function _dnListe(v) {
+  const e = _escapeHtml;
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v !== 'object') return e(v === true ? 'Oui' : v === false ? 'Non' : v);
+  const lignes = Object.keys(v).filter((k) => !/^_|^(id|emoji|icon|version|ts)$/i.test(k)).map((k) => {
+    const x = _dnListe(v[k]);
+    return x ? '<li>' + (Array.isArray(v) ? '' : '<b>' + e(_dnLibelle(k)) + '</b> : ') + x + '</li>' : '';
+  }).join('');
+  return lignes ? '<ul>' + lignes + '</ul>' : '';
+}
+function _donneesFichier() {
+  const e = _escapeHtml, u = currentUser, sid = getCurrentSpaceId();
+  const brut = _donneesBrutes(sid);
+  const profil = { prenom: u.prenom || '', nom: u.nom || '', email: u.email || '', naissance: u.dob || '', telephone: u.phone || '',
+    offre: ['Découverte','Déclic','Fondation','Maîtrise','Architecte'][u.niveauId || 0] || '' };
+  const AXES = { liquidite:'Liquidité', structure:'Structure', dette:'Dette', croissance:'Croissance', protection:'Protection' };
+  const tableau = (tetes, lignes) => lignes.length ? '<table>' + (tetes.some(Boolean) ? '<tr>' + tetes.map((h) => '<th>' + h + '</th>').join('') + '</tr>' : '')
+    + lignes.map((l) => '<tr>' + l.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</table>' : '';
+  const section = (titre, corps) => '<h2>' + titre + '</h2>' + (corps || '<p>Rien d\'enregistré pour le moment.</p>');
+
+  const sc = brut.score;
+  let score = sc && sc.global !== undefined ? '<p class="g">' + e(sc.global) + ' / 100</p>'
+    + tableau(['Axe','Points'], Object.keys(sc.axes || {}).map((k) => [e(AXES[k] || k), e(sc.axes[k])])) : '';
+  score += tableau(['Mois','Score'], (brut.score_history || []).map((h) => [e(h.month), e(h.score)]));
+
+  let budget = '';
+  Object.keys(brut).filter((k) => /^t1_\d{4}_\d+$/.test(k))
+    .sort((a, b) => { const x = a.split('_'), y = b.split('_'); return (x[1] - y[1]) || (x[2] - y[2]); })
+    .forEach((k) => {
+      const [, an, mois] = k.split('_'), data = brut[k] || {};
+      const noms = {}; Object.values(BUDGET_DEF).forEach((rows) => rows.forEach((r) => { noms[r.key] = r.label; }));
+      const lignes = Object.keys(data).map((c) => { const d = data[c] || {};
+        return [e(d.label || noms[c] || _dnLibelle(c)), e(d.prevu === undefined ? '' : d.prevu), e(d.reel === undefined ? '' : d.reel)]; })
+        .filter((l) => l[1] !== '' || l[2] !== '');
+      if (lignes.length) budget += '<h3>' + e(MONTHS[mois] + ' ' + an) + '</h3>' + tableau(['Ligne','Prévu (€)','Réel (€)'], lignes);
+    });
+
+  const patrimoine = _dnListe(brut.bilan_patrimonial)
+    + Object.keys(brut).filter((k) => /^bilan_(?!patrimonial)/.test(k)).map((k) => '<h3>' + e(_dnLibelle(k)) + '</h3>' + _dnListe(brut[k])).join('');
+
+  let lecons = '';
+  Object.keys(brut.apprendre_progress || {}).forEach((pid) => {
+    const pr = brut.apprendre_progress[pid] || {}, parc = APP_PARCOURS.find((x) => x.id === pid);
+    const faites = (pr.lessons_completed || []).map((id) => { const l = parc && (parc.lessons || []).find((x) => x.id === id); return '<li>' + e(l ? (l.titre || l.title || id) : id) + '</li>'; });
+    if (faites.length) lecons += '<h3>' + e(parc ? parc.titre : pid) + (pr.certificat_obtenu ? ' (certifié)' : '') + '</h3><ul>' + faites.join('') + '</ul>';
+  });
+
+  const deja = /^(profile|score|score_history|apprendre_progress|gestes|bilan|t1)(_|$)/;
+  const outils = Object.keys(brut).filter((k) => !deja.test(k)).map((k) => { const c = _dnListe(brut[k]); return c ? '<h3>' + e(_dnLibelle(k)) + '</h3>' + c : ''; }).join('');
+
+  const json = JSON.stringify({ profil, donnees: brut }, null, 1).replace(/</g, '\\u003c');
+  const jour = new Date(), iso = jour.getFullYear() + '-' + String(jour.getMonth() + 1).padStart(2, '0') + '-' + String(jour.getDate()).padStart(2, '0');
+  const html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
+    + '<title>Mes données FINEA</title><style>body{font:15px/1.55 -apple-system,system-ui,sans-serif;color:#0A1F44;background:#FAF7F2;max-width:720px;margin:0 auto;padding:24px 16px 64px;overflow-wrap:break-word}'
+    + 'h1,h2,.g{font-family:Georgia,serif;font-weight:600}h1{font-size:32px;margin:0}h2{font-size:24px;border-bottom:2px solid #C9A961;padding-bottom:4px;margin:32px 0 12px}h3{font-size:15px;margin:20px 0 6px}'
+    + '.g{font-size:40px;margin:0 0 8px}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:8px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #eee7da;font-size:14px}ul{padding-left:18px;margin:4px 0}@media print{body{background:#fff}}</style></head><body>'
+    + '<h1>Mes données FINEA</h1><p>Créé le ' + e(jour.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' })) + '. Ce fichier contient tes chiffres : garde-le en lieu sûr.</p>'
+    + section('Ton profil', tableau(['',''], [['Prénom', e(profil.prenom)], ['Nom', e(profil.nom)], ['E-mail', e(profil.email)], ['Naissance', e(profil.naissance)], ['Téléphone', e(profil.telephone)], ['Offre', e(profil.offre)]].filter((l) => l[1])))
+    + section('Ton Score', score) + section('Ton budget', budget) + section('Ton patrimoine', patrimoine)
+    + section('Tes outils', outils) + section('Tes leçons', lecons) + section('Tes gestes', _dnListe(brut.gestes))
+    + '<script type="application/json" id="donnees">' + json + '<\/script></body></html>';
+  return new File([html], 'Mes données FINEA - ' + iso + '.html', { type: 'text/html' });
+}
+async function openMesDonnees() {
+  if (!currentUser) { openAuth('login'); return; }
+  _rgPush('donnees');
+  const btn = document.getElementById('dnBtn'), err = document.getElementById('dnErr'), garde = document.getElementById('dnGarde');
+  const partage = document.getElementById('rgScopeRow');
+  document.getElementById('dnSous').textContent = partage && !partage.hidden ? 'Les tiennes seulement, pas celles des autres.' : 'Un fichier lisible sur tous tes appareils.';
+  err.hidden = true; garde.hidden = true; btn.disabled = true; btn.textContent = 'Préparation…';
+  // Le fichier est fabriqué AVANT le clic : sur iPhone, le partage doit partir du geste lui-même.
+  try { await Promise.race([_fineaPullState(), new Promise((r) => setTimeout(r, 5000))]); } catch (_) {}
+  let fichier = null;
+  const fabriquer = () => { try { fichier = _donneesFichier(); } catch (ex) { console.error('[donnees]', ex); fichier = null; err.hidden = false; } };
+  fabriquer();
+  btn.disabled = false; btn.textContent = 'Télécharger mes données';
+  const reussi = () => { garde.hidden = false; btn.textContent = 'Télécharger à nouveau'; };
+  const lien = () => {
+    const url = URL.createObjectURL(fichier), a = document.createElement('a');
+    a.href = url; a.download = fichier.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    reussi();
+  };
+  btn.onclick = () => {
+    err.hidden = true;
+    if (!fichier) fabriquer();
+    if (!fichier) return;
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    try {
+      if (ios && navigator.canShare && navigator.canShare({ files: [fichier] })) {
+        navigator.share({ files: [fichier] }).then(reussi).catch((ex) => { if (!ex || ex.name !== 'AbortError') lien(); });
+      } else lien();
+    } catch (ex) { console.error('[donnees]', ex); err.hidden = false; }
+  };
 }
 
 /* ─── Contrat en ligne : renoncer (14 jours) et résilier (10 jours ou fin de période) ───
