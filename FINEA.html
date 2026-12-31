@@ -20696,6 +20696,7 @@ async function openRetractation() {
     if (typeof openAuth === 'function') openAuth('login');
     return;
   }
+  if (!_contratActif()) return;   // serveur pas encore déployé : aucun appel
   _ouvrirContrat('renoncer');
 }
 async function _ouvrirContrat(quoi) {
@@ -54170,7 +54171,7 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
 .fi-etapes li+li{border-top:1px solid rgba(10,31,68,.08)}
 .fi-etapes li:only-child::before{display:none}
 .fi-etapes li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(201,169,97,.16);color:#806528;display:grid;place-items:center;font-weight:600;font-size:14px}
-#rgInstallRow[hidden]{display:none}
+#rgInstallRow[hidden], #footerInstall[hidden], #footerRenoncer[hidden]{display:none!important}
 </style>
 <script>
 /* PWA — invite à l'installation. Android/desktop : capte beforeinstallprompt et
