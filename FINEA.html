@@ -18038,7 +18038,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
 <footer class="lf-foot lf-f lf-dark-s lf-has-film"><finea-gradient class="lf-film lf-soft" variant="ambient" preset="finea" aria-hidden="true"></finea-gradient><div class="lf-w">
   <div class="lf-fgrid">
     <div class="lf-fbrand"><div class="logo lf-logo">FINEA<span>.</span></div><p>L'application de souveraineté financière. On ne vend pas du conseil — on transmet de la lucidité. Sans CGP, sans produit à vendre, sans commission.</p><h5>Nous suivre</h5><a class="lf-suivre" href="https://www.instagram.com/hellofinea/" target="_blank" rel="noopener noreferrer" aria-label="FINEA sur Instagram, @hellofinea (nouvel onglet)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r="1" fill="currentColor" stroke="none"/></svg><span>@hellofinea</span></a></div>
-    <div><h5>Produit</h5><a href="#voyage">Le voyage</a><a href="#pricing">Tarifs</a><a href="#difference">Pourquoi FINEA</a><a href="#compare">Comparatif</a><a href="#faq">FAQ</a><a class="lf-g" href="#" onclick="event.preventDefault(); if(typeof openAuth==='function')openAuth('register');">✦ Rejoindre FINEA</a></div>
+    <div><h5>Produit</h5><a href="#voyage">Le voyage</a><a href="#pricing">Tarifs</a><a href="#difference">Pourquoi FINEA</a><a href="#compare">Comparatif</a><a href="#faq">FAQ</a><a href="#" id="footerInstall" onclick="event.preventDefault(); if(typeof openInstaller==='function')openInstaller()">Installer l'application</a><a class="lf-g" href="#" onclick="event.preventDefault(); if(typeof openAuth==='function')openAuth('register');">✦ Rejoindre FINEA</a></div>
     <div><h5>Offres</h5><a href="#pricing" data-go="declic">◐ Déclic · gratuit</a><a href="#pricing" data-go="fondation">▲ Fondation · 19 €/m</a><a href="#pricing" data-go="maitrise">◆ Maîtrise · 29 €/m</a><a href="#architecte" onclick="goToArchitecte(event)">✦ Architecte · 49 €/m</a><a class="lf-g" href="#architecte" onclick="goToArchitecte(event)">→ Cercle Architecte</a></div>
     <div><h5>Légal</h5><a href="/mentions-legales" onclick="event.preventDefault(); openLegal('mentions')">Mentions légales</a><a href="/cgu" onclick="event.preventDefault(); openLegal('cgu')">CGU</a><a href="/cgv" onclick="event.preventDefault(); openLegal('cgv')">CGV</a><a href="/confidentialite" onclick="event.preventDefault(); openLegal('privacy')">Confidentialité</a><a href="#" onclick="event.preventDefault(); openLegal('cif')" id="footerNonCif">Posture non-CIF</a><a href="#" onclick="event.preventDefault(); if(typeof openResiliation==='function')openResiliation()">Résilier mon abonnement</a><a href="#" id="footerRenoncer" hidden onclick="event.preventDefault(); if(typeof openRetractation==='function')openRetractation()">Renoncer au contrat ici</a><a href="#" onclick="event.preventDefault(); if(typeof _fineaOpenCookiePrefs==='function')_fineaOpenCookiePrefs()">Gérer mes cookies</a></div>
   </div>
@@ -18423,6 +18423,8 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
         <div class="rgx-grp" id="dashSupportCard"><div id="dashSupportBody"><!-- injecté par renderDashSupportCard() --></div></div>
         <p class="rgx-ft" id="rgSupportFoot">Réponse pédagogique sous 48 h ouvrées · jamais de conseil personnalisé.</p>
 
+        <div class="rgx-grp rgx-grp--solo" id="rgInstallRow"><button type="button" class="rgx-li" onclick="openInstaller()"><span class="rgx-ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3l3 3 3-3"/></svg></span><span class="rgx-lb">Installer l'application</span><span class="rgx-ch">›</span></button></div>
+
         <div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li" onclick="showChangelog()"><span class="rgx-ic"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span class="rgx-lb">Journal de bord</span><span class="rgx-ch">›</span></button></div>
 
         <div class="rgx-grp rgx-grp--solo"><button type="button" class="rgx-li rgx-center rgx-red" onclick="_fineaDoLogout(event)">Se déconnecter</button></div>
@@ -18502,6 +18504,11 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <div class="rgx-li"><span class="rgx-lb">Tes leçons et tes gestes</span></div>
         </div>
         <p class="rgx-ft">Pas dans le fichier : tes paiements et ton parrainage. Pour les recevoir, écris à <a href="mailto:rgpd@hellofinea.com">rgpd@hellofinea.com</a>.</p>
+      </section>
+
+      <section class="rgx-pane" id="rgPane-installer" hidden>
+        <div class="rgx-bar"><button type="button" class="rgx-bk" onclick="_rgBack()">‹ Réglages</button><span class="rgx-t">Installer</span><span></span></div>
+        <div id="rgInstBody"></div>
       </section>
 
       <!-- 5 · Renoncer au contrat ici (C. conso L221-21) -->
@@ -54154,6 +54161,16 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   #finea-install-banner .fi-a:has(.fi-go) .fi-no{flex:1}
 }
 @media (prefers-reduced-motion:reduce){#finea-install-banner{animation:none}}
+#finea-install-banner .fi-bye{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5}
+.fi-fen{margin:auto;width:min(420px,calc(100vw - 32px));max-height:85dvh;padding:16px;border:0;border-radius:24px;background:#FAF7F2;color:#0A1F44;font-family:'DM Sans',sans-serif}
+.fi-fen::backdrop{background:rgba(5,13,31,.55)}
+.fi-fermer{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#806528;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.fi-etapes{list-style:none;counter-reset:e;margin:0 0 8px;padding:0;background:#fff;border-radius:16px}
+.fi-etapes li{counter-increment:e;display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 16px;font-size:16px;line-height:1.4}
+.fi-etapes li+li{border-top:1px solid rgba(10,31,68,.08)}
+.fi-etapes li:only-child::before{display:none}
+.fi-etapes li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(201,169,97,.16);color:#806528;display:grid;place-items:center;font-weight:600;font-size:14px}
+#rgInstallRow[hidden]{display:none}
 </style>
 <script>
 /* PWA — invite à l'installation. Android/desktop : capte beforeinstallprompt et
@@ -54167,9 +54184,11 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   function dismissed() { try { return localStorage.getItem(DKEY) === '1'; } catch (e) { return false; } }
   function dismiss() { try { localStorage.setItem(DKEY, '1'); } catch (e) {} }
   function cookieHandled() { try { return !!localStorage.getItem('finea_cookie_consent'); } catch (e) { return true; } }
-  if (standalone() || dismissed()) return;
-
-  var deferred = null;
+  var deferred = null, installee = false;
+  function cacher() {
+    ['rgInstallRow', 'footerInstall'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
+  }
+  if (standalone()) { installee = true; cacher(); return; }
   var ua = navigator.userAgent || '';
   var isIOS = /iphone|ipad|ipod/i.test(ua);
   var isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|chrome|android/i.test(ua);
@@ -54190,7 +54209,15 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
     ac.className = 'fi-a';
     var cl = document.createElement('button');
     cl.type = 'button'; cl.textContent = 'Plus tard'; cl.className = 'fi-no';
-    cl.onclick = function () { dismiss(); removeBanner(); };
+    cl.onclick = function () {
+      // La bannière s'en va en disant où la retrouver (5 secondes).
+      dismiss();
+      var ou = (typeof currentUser !== 'undefined' && currentUser) ? 'dans Réglages, « Installer l\'application ».' : 'en bas de la page, rubrique Produit.';
+      w.textContent = '';
+      var p = document.createElement('p'); p.className = 'fi-bye'; p.setAttribute('role', 'status'); p.textContent = 'Tu la retrouveras ' + ou;
+      w.appendChild(p);
+      setTimeout(function () { w.remove(); }, 5000);
+    };
     ac.appendChild(cl);
     if (ctaLabel) {
       var btn = document.createElement('button');
@@ -54208,18 +54235,64 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e;
+    e.preventDefault(); deferred = e; contenu();
     whenCookieHandled(function () {
       if (!deferred || standalone() || dismissed()) return;
       build(/android|mobile/i.test(ua)
         ? 'Accès direct depuis ton écran d\'accueil, et consultation hors ligne.'
         : 'Accès direct depuis ton ordinateur, et consultation hors ligne.', 'Installer', function () {
         removeBanner();
-        deferred.prompt();
-        deferred.userChoice.then(function () { dismiss(); deferred = null; });
+        lancer();
       });
     });
   });
+
+  // La fenêtre du navigateur ne s'ouvre qu'une fois par invite : ensuite on montre le chemin par le menu.
+  function lancer() {
+    if (!deferred) return;
+    var d = deferred; deferred = null;
+    d.prompt();
+    d.userChoice.then(function () { dismiss(); contenu(); });
+  }
+
+  /* « La retrouver » : même contenu dans les Réglages et, pour un visiteur, dans une fenêtre. */
+  function etapes() {
+    var mac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
+    var v = parseInt((ua.match(/Version\/(\d+)/) || [])[1], 10) || 0;
+    var iPad = /ipad/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if ((isIOS || iPad) && isSafari) return v >= 26
+      ? ['Touche •••', 'Puis « Partager »', 'Dans « En voir plus », choisis « Sur l\'écran d\'accueil »']
+      : ['Touche « Partager » (le carré avec une flèche)', 'Choisis « Sur l\'écran d\'accueil »'];
+    if (mac && isSafari && v >= 17) return ['Ouvre le menu « Fichier » de Safari', 'Choisis « Ajouter au Dock »'];
+    if (!isIOS && /chrome|edg/i.test(ua)) return ['Ouvre le menu du navigateur', 'Choisis « Installer » ou « Ajouter à l\'écran d\'accueil »'];
+    return ['Ouvre FINEA dans Chrome, Edge ou Safari.'];
+  }
+  function remplir(box) {
+    var fait = installee;
+    box.innerHTML = '<section class="ctr-hero"><h2>' + (fait ? 'C\'est installé.' : 'FINEA, à portée de main.') + '</h2><p>'
+      + (fait ? 'Tu la trouves avec tes autres applications.' : 'Accès direct, et consultation hors ligne.') + '</p>'
+      + (!fait && deferred ? '<button type="button" class="ctr-btn">Installer</button>' : '') + '</section>';
+    var b = box.querySelector('button'); if (b) b.onclick = lancer;
+    if (!fait && !deferred) {
+      var l = document.createElement('ol'); l.className = 'fi-etapes';
+      etapes().forEach(function (x) { var li = document.createElement('li'); li.textContent = x; l.appendChild(li); });
+      box.appendChild(l);
+    }
+  }
+  function contenu() {
+    var a = document.getElementById('rgInstBody'); if (a) remplir(a);
+    var b = document.getElementById('fiFenBody'); if (b) remplir(b);
+  }
+  window.openInstaller = function () {
+    removeBanner();
+    if (typeof currentUser !== 'undefined' && currentUser && typeof _rgPush === 'function') { _rgPush('installer'); contenu(); return; }
+    var f = document.createElement('dialog');
+    f.className = 'fi-fen'; f.setAttribute('aria-label', 'Installer FINEA');
+    f.innerHTML = '<div id="fiFenBody"></div><button type="button" class="fi-fermer">Fermer</button>';
+    f.querySelector('.fi-fermer').onclick = function () { f.close(); };
+    f.addEventListener('close', function () { f.remove(); });
+    document.body.appendChild(f); contenu(); f.showModal();
+  };
 
   if (isIOS && isSafari) {
     setTimeout(function () {
@@ -54234,7 +54307,7 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
     }, 3500);
   }
 
-  window.addEventListener('appinstalled', function () { dismiss(); removeBanner(); });
+  window.addEventListener('appinstalled', function () { installee = true; deferred = null; dismiss(); removeBanner(); contenu(); cacher(); });
 })();
 </script>
 <script>
