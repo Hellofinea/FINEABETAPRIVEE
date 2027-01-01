@@ -20392,6 +20392,9 @@ if (!FINEA_CONFIG.FUNCTIONS_BASE && FINEA_CONFIG.SUPABASE_URL) {
     || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)\d+\.\d+$/.test(h);   // Mac servi sur le Wi-Fi (serveur-dev.py --lan, 23/12)
   FINEA_CONFIG.IS_TEST_HOST = isTest;
   FINEA_CONFIG.IS_LAN_HOST = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)\d+\.\d+$/.test(h);
+  // Aperçus du second site Netlify (deploy-preview-1--fineaprive…) : même version de l'app, mais le serveur
+  // ne reconnaît que « --fineabetaprivee » comme adresse de test → il y encaisserait en RÉEL, sans bandeau.
+  FINEA_CONFIG.IS_OTHER_PREVIEW = !isTest && /--[a-z0-9-]+\.netlify\.app$/.test(h);
   FINEA_CONFIG.ENVIRONMENT = isTest ? 'beta' : 'prod';
   if (!isTest) { try { localStorage.removeItem('finea_live_door'); } catch (_) {} return; }
   try {
@@ -25755,6 +25758,9 @@ function _fineaHandlePaymentReturn() {
   // Nettoie l'URL (retire le paramètre).
   try { history.replaceState(null, '', location.href.split('?')[0].split('#')[0]); } catch (_) {}
   if (pay === 'cancel') {
+    // Plus de paiement en attente : sinon, au prochain retour sur l'onglet, un compte qui a déjà
+    // un accès verrait « Paiement confirmé » alors qu'il vient d'annuler.
+    try { localStorage.removeItem('finea_awaitingPayment'); } catch (_) {}
     if (typeof showNotification === 'function') showNotification('Paiement annulé. Tu peux réessayer quand tu veux.', 'info', 4000);
     return;
   }
@@ -25769,9 +25775,16 @@ function _fineaHandlePaymentReturn() {
     try { FineaAccess.clearCache(); niveau = await FineaAccess.syncPaidOffer(currentUser, {}); } catch (_) {}
     if (niveau >= 1 || tries > 12) {
       clearInterval(poll);
-      try { localStorage.removeItem('finea_awaitingPayment'); } catch (_) {}
       _fineaPaymentReturnPending = false;
-      if (niveau >= 1 && typeof showNotification === 'function') showNotification('✓ Bienvenue dans ton espace !', 'success', 5000);
+      if (niveau >= 1) {
+        try { localStorage.removeItem('finea_awaitingPayment'); } catch (_) {}
+        if (typeof showNotification === 'function') showNotification('✓ Bienvenue dans ton espace !', 'success', 5000);
+      } else {
+        // Payé, mais l'accès n'est pas encore enregistré : le dire, et continuer à vérifier
+        // (finea_awaitingPayment est gardé : nouvel essai à 30 s, 1 min, 2 min et à chaque retour sur l'onglet).
+        if (typeof showNotification === 'function') showNotification('Ton paiement est passé, mais ton accès met plus de temps que prévu à s’ouvrir. On continue de vérifier. S’il n’est pas ouvert dans quelques minutes, écris à contact@hellofinea.com.', 'info', 12000);
+        [30000, 60000, 120000].forEach((ms) => setTimeout(_fineaCheckPendingPayment, ms));
+      }
       if (typeof openDashboard === 'function') openDashboard();
     }
   }, 2000);
@@ -26122,8 +26135,11 @@ async function _postAuthed(fn, payload, opts) {
   if (!FINEA_CONFIG.FUNCTIONS_BASE) return { ok: false, error: 'no_backend' };
   // Adresse Wi-Fi du Mac (192.168…, test sur iPhone) : le serveur ne la reconnaît pas comme adresse
   // de test → il encaisserait en RÉEL dès que les clés réelles sont branchées. Paiement interdit ici.
-  if (FINEA_CONFIG.IS_LAN_HOST && /^(create-checkout-session|change-plan|create-portal-session)$/.test(fn)) {
-    const message = 'Paiement désactivé sur l’adresse Wi-Fi du Mac : teste le paiement sur localhost ou sur l’adresse de test.';
+  // Même risque sur un aperçu de l'autre site Netlify (IS_OTHER_PREVIEW).
+  if ((FINEA_CONFIG.IS_LAN_HOST || FINEA_CONFIG.IS_OTHER_PREVIEW) && /^(create-checkout-session|change-plan|create-portal-session)$/.test(fn)) {
+    const message = FINEA_CONFIG.IS_LAN_HOST
+      ? 'Paiement désactivé sur l’adresse Wi-Fi du Mac : teste le paiement sur localhost ou sur l’adresse de test.'
+      : 'Paiement désactivé sur cette adresse : ouvre deploy-preview-1--fineabetaprivee.netlify.app pour tester le paiement.';
     if (typeof showNotification === 'function') try { showNotification(message, 'error'); } catch (_) {}
     return { ok: false, status: 0, error: 'lan_payment_blocked', data: { error: 'lan_payment_blocked', message } };
   }
