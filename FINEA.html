@@ -1952,6 +1952,15 @@ window.FINEA_RELEASE = 'finea-VF1.0-diagV2-2026-12-15';
   }
   .diag-overlay.active { display: flex; }
 
+  /* Diagnostic (maquette v8) : plein écran, contenu dans un Shadow DOM (#dgHost) */
+  #diagOverlay { padding: 0; }
+  #diagOverlay #diagModal { max-width: none; width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; background: #fff; animation: none; }
+  #diagOverlay.dg-nuit #diagModal { background: #050d1f; }
+  #diagOverlay .diag-modal-head, #diagOverlay #diagBody, #diagOverlay #diagConfetti { display: none; }
+  #dgHost { height: 100%; }
+
+  body.dg-ouvert .guide-quick-btn, body.dg-ouvert .fb-fab, body.dg-ouvert #mtabBar { display: none !important; }
+
   .diag-modal {
     background: var(--cream);
     border-radius: 28px;
@@ -17943,7 +17952,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
             <tr><th scope="row">Historique Score · 12 mois</th><td >—</td><td class="lf-fo">—</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
             <tr class="lf-grp"><th colspan="5" scope="colgroup">L'ACADÉMIE · RAPPORTS & FICHES</th></tr>
             <tr><th scope="row">Relevé de situation (PDF · 3 pages)</th><td class="lf-y">✓</td><td class="lf-y lf-fo">✓</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
-            <tr><th scope="row">Dossier de pilotage (PDF · 5 pages + plan 90 jours)</th><td >—</td><td class="lf-y lf-fo">✓</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
+            <tr><th scope="row">Ton plan en entier + Dossier de pilotage (PDF · 5 pages)</th><td >—</td><td class="lf-y lf-fo">✓</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
             <tr><th scope="row">Leçons Clarifier & Structurer</th><td class="lf-y">✓</td><td class="lf-y lf-fo">✓</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
             <tr><th scope="row">Leçons Optimiser</th><td >—</td><td class="lf-fo">—</td><td class="lf-y">✓</td><td class="lf-y">✓</td></tr>
             <tr><th scope="row">Leçons Bâtir</th><td >—</td><td class="lf-fo">—</td><td >—</td><td class="lf-y">✓</td></tr>
@@ -18958,6 +18967,292 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
       <button class="diag-close" id="diagClose" aria-label="Fermer">✕</button>
     </div>
 
+    <div id="dgHost"></div>
+    <template id="dgTpl"><style>
+
+:host{--navy:#0A1F44;--night:#050d1f;--gold:#C9A961;--gold-l:#e8d5a3;--gold-ink:#806528;--cream:#FAF7F2;--warm:#F5EFE6;--ink:#111827;--soft:#5b6170;--tq:#2EC4B6;--spring:cubic-bezier(.16,1,.3,1);
+@media (min-width:1024px){.maq{column-gap:var(--s3)}.maq .sw button{padding-left:var(--s3);padding-right:var(--s3)}}
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:80px;
+--f-cap:13px;--f-body:17px;--f-lead:21px;--f-title:28px;--f-h3:clamp(32px,3.2vw,40px);--f-h1:clamp(40px,5vw,64px);--r-m:12px;--r-l:16px;--r-xl:24px;--r-pill:999px;--margin:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+
+.racine{font-family:'DM Sans',system-ui,sans-serif;font-size:var(--f-body);line-height:1.6;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100%;text-align:left}
+h1,h2,h3,.ser{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--navy);letter-spacing:-.015em;line-height:1.1;font-variant-numeric:lining-nums;text-wrap:balance}
+.num{font-family:'Cormorant Garamond',serif;font-weight:500;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+b,strong{font-weight:600;color:var(--navy)}
+.nb{white-space:nowrap}
+.cap{font-size:var(--f-cap);font-weight:600;color:var(--gold-ink);line-height:1.4}
+.btn{font:inherit;font-weight:500;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--navy);color:#fff;text-decoration:none;padding:0 var(--s6);border-radius:var(--r-pill);white-space:nowrap;transition:transform .5s var(--spring),box-shadow .5s var(--spring)}
+.btn:hover{transform:scale(1.02);box-shadow:0 12px 32px rgba(10,31,68,.22)}
+.btn.or{background:var(--gold);color:var(--night)}
+.btn.vide{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px rgba(10,31,68,.22)}
+.nuit .btn.vide{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.lien{font:inherit;font-size:16px;border:0;background:none;color:var(--gold-ink);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:0}
+.lien:hover{text-decoration:underline;text-underline-offset:4px}
+.nuit .lien{color:var(--gold-l)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sw{position:relative;display:inline-flex;padding:var(--s1);border-radius:var(--r-pill);background:rgba(10,31,68,.06);max-width:100%}
+.sw .ind{position:absolute;top:var(--s1);bottom:var(--s1);left:0;width:0;border-radius:var(--r-pill);background:#fff;box-shadow:0 2px 8px rgba(10,31,68,.12);transition:transform .5s var(--spring),width .5s var(--spring)}
+.sw button{position:relative;z-index:1;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 var(--s5);border:0;background:transparent;border-radius:var(--r-pill);color:var(--soft);cursor:pointer;transition:color .3s;white-space:nowrap}
+.sw button.on{color:var(--navy)}
+.nuit{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#0b1a38,var(--night));color:rgba(255,255,255,.86);border-radius:var(--r-xl)}
+.nuit>*{position:relative;z-index:1}
+.nuit>.film{position:absolute!important;inset:0;z-index:0;border-radius:inherit;pointer-events:none}
+.nuit h1,.nuit h2,.nuit h3,.nuit b,.nuit strong{color:#fff}
+.nuit .cap{color:var(--gold-l)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:767px){:host{--margin:16px;--f-lead:19px}.sw button{padding:0 var(--s4)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sw[hidden]{display:none}
+
+/* 7 tailles de texte : 13 · 15 · 17 · 21 · 28 · 40 · 64. Espacements : 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. Ruptures : 768 et 1024. */
+:host{--f-sm:15px;--f-h3:40px;--f-h1:64px}
+.barre{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px)}
+.barre .in{max-width:960px;margin:0 auto;padding:var(--s2) var(--margin);display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:var(--f-title);color:var(--navy)}.logo i{font-style:normal;color:var(--gold)}
+.ferme{width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,31,68,.06);color:var(--navy);display:grid;place-items:center;cursor:pointer;flex:none}.ferme .ic{width:16px;height:16px}
+.w{max-width:960px;margin:0 auto;padding:0 var(--margin) var(--s8)}
+.vue{display:none}.vue.on{display:block}
+#swP,.suivant,.mob,.partage,#espM{display:none}
+.carte{margin-top:var(--s5);padding:var(--s7);display:grid;grid-template-columns:224px minmax(0,1fr);gap:var(--s7);align-items:center}
+.score{text-align:center}
+.anneau{position:relative;width:192px;height:192px;margin:0 auto}
+.anneau svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anneau circle{fill:none;stroke-width:9}
+.anneau .f{stroke:rgba(255,255,255,.14)}.anneau .p{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s var(--spring)}
+.anneau div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.anneau .num{font-size:var(--f-h1);line-height:.85}.anneau small{font-size:var(--f-cap);color:rgba(255,255,255,.72);margin-top:var(--s2)}
+.etape{display:flex;gap:var(--s1);margin:var(--s4) auto 0;max-width:176px}.etape i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.2)}.etape i.on{background:var(--gold)}
+.score b{display:block;font-size:var(--f-lead);line-height:1.3}.score p{font-size:var(--f-sm);color:rgba(255,255,255,.76);margin-top:var(--s2)}
+.pil h1{font-size:var(--f-h3);line-height:1.12;margin-top:var(--s2)}.pil h1 span{display:block;text-wrap:balance}
+.axes{list-style:none;margin-top:var(--s5)}
+.axes li{display:grid;grid-template-columns:236px minmax(0,1fr) 40px;gap:var(--s4);align-items:center;min-height:48px;font-size:var(--f-sm);line-height:1.3}
+.axes small{display:block;font-size:var(--f-cap);font-weight:400;color:rgba(255,255,255,.72);text-wrap:balance}
+.axes .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
+.axes .bar i{display:block;height:100%;border-radius:8px;background:rgba(255,255,255,.72);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s var(--spring) .15s}
+.axes .num{font-size:var(--f-title);color:#fff;text-align:right}
+.axes .prem{color:var(--gold-l);font-weight:600}.axes .prem .num{color:var(--gold-l)}.axes .prem .bar i{background:var(--gold)}
+.bloc{margin-top:var(--s8)}
+h2{font-size:var(--f-h3)}
+.chapo{font-size:var(--f-lead);line-height:1.45;color:var(--soft);margin-top:var(--s2);max-width:28em;text-wrap:pretty}
+/* plan : un seul sujet ouvert à la fois */
+.plan{list-style:none;margin-top:var(--s6)}
+.mois{position:relative;padding:0 0 var(--s5) var(--s7)}
+.mois:last-child{padding-bottom:0}
+.mois::before{content:"";position:absolute;left:7px;top:16px;bottom:-8px;width:2px;background:rgba(10,31,68,.12)}
+.mois:last-child::before{display:none}
+.mois::after{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #b9c0cc;transition:background .3s,box-shadow .3s}
+.mois.ouvert::after{background:var(--gold);box-shadow:0 0 0 4px rgba(201,169,97,.2)}
+.tete{font:inherit;color:inherit;text-align:left;width:100%;border:0;background:none;padding:0;min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:0 var(--s4);align-items:center;cursor:pointer}
+.tete .cap,.tete .t{grid-column:1}.tete .ic{grid-column:2;grid-row:1/3;color:var(--gold-ink);transition:transform .3s}.ouvert .tete .ic{transform:rotate(180deg)}
+.tete .t{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--f-title);line-height:1.15;color:var(--navy);letter-spacing:-.015em;text-wrap:balance}
+.dedans{display:none;animation:arrive .35s var(--spring)}.ouvert .dedans{display:block}
+.obj{color:var(--soft);margin-top:var(--s1)}
+.rep{font-size:var(--f-sm);color:var(--soft);margin-top:var(--s2)}
+.rep q{quotes:none;color:var(--navy);font-weight:500}
+.etapes{list-style:none;counter-reset:e;margin-top:var(--s4);padding:var(--s5);border-radius:var(--r-xl);background:var(--cream);display:grid;gap:var(--s4)}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:24px minmax(0,30em);gap:var(--s3);line-height:1.5}
+.etapes li::before{content:counter(e);font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-size:var(--f-title);line-height:.9;color:var(--gold-ink)}
+.etapes span,.suite li span,.suite p{text-wrap:pretty}
+.tete.ferme-a .ic{width:20px;height:20px;color:var(--soft);grid-row:1/span 3}.tete .o{grid-column:1;font-size:var(--f-sm);color:var(--soft);line-height:1.4}
+.garde{margin-top:var(--s5);padding-left:var(--s7);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center}.note{font-size:var(--f-sm);color:var(--soft)}.suite+.suite{margin-top:var(--s5)}[hidden]{display:none!important}
+.verrou{margin-top:var(--s4);padding-left:var(--s7);font-size:var(--f-sm);color:var(--soft)}
+.fins{margin-top:var(--s8)}
+.suite{padding:var(--s7);border-radius:var(--r-xl);background:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4) var(--s6);align-items:start}
+.suite h2{margin-top:var(--s1)}
+.prix{text-align:right}.prix .num{font-size:var(--f-h3);color:var(--navy)}.prix small{display:block;font-size:var(--f-cap);color:var(--soft);margin-top:var(--s1)}
+.suite ul{list-style:none;grid-column:1/-1;display:grid;gap:var(--s2)}.suite li{display:flex;gap:var(--s3)}.suite li .ic{width:20px;height:20px;color:var(--gold-ink);margin-top:4px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center}
+.suite .fin{grid-column:1/-1;max-width:28em;font-size:var(--f-cap);color:var(--soft)}
+.ident{margin-top:var(--s5);display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px rgba(10,31,68,.1)}
+.ident .med{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center}.ident .med svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ident h3{font-size:var(--f-title)}.ident p{font-size:var(--f-sm);color:var(--soft);line-height:1.5;margin-top:var(--s1);max-width:32em;text-wrap:pretty}
+.pied{margin-top:var(--s5);display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--s6)}
+.espace{max-width:640px;margin:var(--s7) auto 0;padding:var(--s6);display:grid;grid-template-columns:128px minmax(0,1fr);gap:var(--s5);align-items:center}
+.espace .anneau{width:128px;height:128px}.espace .anneau .num{font-size:var(--f-h3)}
+.espace h2{margin:var(--s1) 0}
+.espace .quand{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 var(--s4);font-size:var(--f-sm);color:rgba(255,255,255,.76)}
+/* parcours : accueil, questions, fin. Un seul panneau sous 1024 px, deux au-delà. */
+.duo{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:var(--s5);max-width:704px;margin:0 auto;padding:var(--s5) var(--margin);min-height:100vh;min-height:100dvh}
+.duo .pan{padding:var(--s5);display:flex;flex-direction:column}
+.duo .logo{color:#fff;line-height:1}
+.croix,.retour{position:absolute;z-index:3;top:var(--s6);color:#fff;background:rgba(255,255,255,.14)}
+.croix{right:calc(var(--margin) + var(--s2))}.retour{left:calc(var(--margin) + var(--s2))}
+.col{width:100%;max-width:608px;margin:0 auto}
+/* accueil : le dégradé occupe tout l'écran, sans carte ni marge blanche */
+.duo.acc{grid-template-rows:1fr;max-width:none;border-radius:0}.acc .col{display:none}.acc .pan{width:100%;max-width:656px;margin:0 auto}
+
+.acc .milieu{margin:auto 0;padding:var(--s5) 0}
+.acc h1{font-size:var(--f-h3);line-height:1.04}
+.acc .milieu>p{line-height:1.5;margin-top:var(--s3);max-width:28em;text-wrap:pretty}
+.acc .go{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center;margin-top:var(--s5)}
+.acc .mentions{font-size:var(--f-sm);color:rgba(255,255,255,.76)}
+.sujets{list-style:none;display:grid;gap:var(--s4);margin-top:var(--s5)}
+.sujets li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s4);align-items:center}
+.rond{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--gold-ink)}
+.sujets b{display:block;line-height:1.3}.sujets span span{display:block;font-size:var(--f-sm);color:var(--soft);line-height:1.4}
+.pan .sujets{gap:var(--s2);margin-top:var(--s4)}.pan .sujets li{grid-template-columns:32px minmax(0,1fr);gap:var(--s3)}
+.pan .sujets .rond{width:32px;height:32px;background:rgba(255,255,255,.1);color:var(--gold-l)}.pan .sujets .ic{width:16px;height:16px}
+.pan .sujets b{font-size:var(--f-sm)}.pan .sujets span span{font-size:var(--f-cap);line-height:1.3;color:rgba(255,255,255,.76)}
+.aide{font-size:var(--f-sm);line-height:1.5;color:var(--soft);max-width:28em;margin-top:var(--s5);text-wrap:pretty}
+.pan details{font-size:var(--f-sm);color:rgba(255,255,255,.76)}.pan summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);min-height:44px;color:var(--gold-l)}.pan summary::-webkit-details-marker{display:none}.pan summary .ic{width:16px;height:16px;transition:transform .3s}.pan details[open] summary .ic{transform:rotate(180deg)}
+.pas,.pan .bas{display:none}
+#v-q .logo,#v-fin .logo{display:none}
+.bandeau .n{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 var(--s7)}
+.bandeau b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--f-title);line-height:1.1;color:#fff}
+.bandeau p{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--f-cap);line-height:1.4;color:rgba(255,255,255,.76);margin-top:var(--s3)}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);margin-top:var(--s2)}.prog i{height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}.prog i::after{content:"";display:block;height:100%;border-radius:4px;background:var(--gold);width:var(--p,0%);transition:width .5s var(--spring)}
+.question{animation:arrive .35s var(--spring)}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+#v-q .question .cap{display:none}
+.question h2{line-height:1.15;outline:0;text-wrap:pretty}
+.repere{margin-top:var(--s2);color:var(--soft);line-height:1.5;max-width:30em;text-wrap:pretty}
+.choix{display:grid;gap:var(--s2);margin-top:var(--s5)}
+.choix button{font:inherit;text-align:left;display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--s3);align-items:center;min-height:56px;padding:var(--s2) var(--s5) var(--s2) var(--s4);border:0;border-radius:24px;background:#fff;color:var(--navy);line-height:1.3;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(10,31,68,.16);transition:box-shadow .25s,background .25s,transform .5s var(--spring)}
+.choix button::before{content:"";width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(10,31,68,.36);transition:box-shadow .3s var(--spring)}
+.choix button:active{transform:scale(.99)}
+.choix button.on{background:var(--cream);box-shadow:inset 0 0 0 2px var(--navy)}.choix button.on::before{box-shadow:inset 0 0 0 7px var(--navy)}
+@media (hover:hover){.choix button:not(.on):hover{box-shadow:inset 0 0 0 1px rgba(10,31,68,.5);background:var(--cream)}}
+.nav{display:flex;justify-content:flex-end;align-items:center;margin-top:var(--s2)}.nav [data-prec]{display:none}
+.champs{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.champs label{font-size:var(--f-sm);font-weight:500;color:var(--navy)}
+.champs input{display:block;width:100%;font:inherit;font-size:var(--f-body);min-height:48px;margin-top:var(--s1);padding:0 var(--s4);border:0;border-radius:var(--r-l);background:var(--cream);color:var(--navy);box-shadow:inset 0 0 0 1px rgba(10,31,68,.16);-webkit-appearance:none;appearance:none}
+.champs input:focus{outline:2px solid var(--gold);outline-offset:2px}.champs input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #a33a2a}
+.err{color:#a33a2a;font-size:var(--f-sm);margin-top:var(--s2)}
+.envoi{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.pret{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 var(--s4);align-items:center;padding-right:var(--s7)}.pret .anneau{width:96px;height:96px;margin:0;grid-row:1/3}.pret .anneau .num{font-size:var(--f-h3)}.pret .anneau small{margin-top:var(--s1)}
+.pret .cap{display:none}.pret h2{font-size:var(--f-title);align-self:end}.pret p{font-size:var(--f-sm);line-height:1.4;margin-top:var(--s1);align-self:start;text-wrap:pretty}
+.hors{position:fixed;z-index:50;left:50%;bottom:var(--s5);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--night);color:#fff;font-size:var(--f-sm);padding:var(--s3) var(--s5);border-radius:var(--r-pill);white-space:nowrap;transition:opacity .3s,transform .5s var(--spring)}.hors.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (min-width:1024px){
+ .duo{grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto;max-width:none;padding:var(--s5)}
+ .duo .pan{padding:var(--s6);position:sticky;top:var(--s5);align-self:start;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px)}
+ #v-q .logo,#v-fin .logo{display:block}
+ .croix{top:var(--s5);right:var(--s5);color:var(--navy);background:rgba(10,31,68,.06)}.retour{display:none}
+ .col{padding-top:clamp(48px,12vh,128px)}
+ .duo.acc{grid-template-columns:minmax(0,640px) minmax(0,400px);justify-content:center;gap:var(--s8)}
+ .acc .pan{padding:var(--s2) 0 var(--s5)!important;max-width:none}.acc .croix{color:#fff;background:rgba(255,255,255,.14)}.acc .pan .sujets,.acc .pan details{display:none}
+ .acc h1{font-size:var(--f-h1)}.acc .milieu>p{font-size:var(--f-lead);margin-top:var(--s5)}.acc .go{margin-top:var(--s6)}
+ .acc .col{display:block;align-self:center;max-width:none;padding:var(--s6) 0}.acc .col .rond{background:rgba(255,255,255,.1);color:var(--gold-l)}.acc .col .sujets span span,.acc .col .aide{color:rgba(255,255,255,.76)}
+ .bandeau{display:none}.pan .bas{display:block;font-size:var(--f-sm);color:rgba(255,255,255,.76)}
+ .pas{display:block;list-style:none;margin:auto 0;position:relative}
+ .pas li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);align-items:start;padding-bottom:var(--s5);color:rgba(255,255,255,.66);transition:color .4s}
+ .pas li:last-child{padding-bottom:0}
+ .pas li:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;border-radius:2px;background:rgba(255,255,255,.18)}
+ .pas li.fait:not(:last-child)::before{background:rgba(201,169,97,.6)}
+ .pas .rond{width:40px;height:40px;background:rgba(255,255,255,.1);color:inherit;transition:background .4s,color .4s}.pas .rond .ic{width:20px;height:20px}
+ .pas .fait .rond{color:var(--gold-l)}.pas .ici .rond{background:var(--gold);color:var(--night)}
+ .pas .t{display:flex;flex-direction:column;justify-content:center;min-height:40px;font-size:var(--f-body);line-height:1.3}
+ .pas .ici .t{color:#fff;font-weight:600}
+ .pas small{display:block;font-size:var(--f-sm);font-weight:400;color:rgba(255,255,255,.76);line-height:1.4}
+ .etapes3{display:flex;gap:var(--s1);margin-top:var(--s2);max-width:120px}.etapes3 i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.22);transition:background .4s}.etapes3 i.on{background:var(--gold)}
+ #v-q .question .cap{display:block;margin-bottom:var(--s2)}
+ .repere{margin-top:var(--s3)}.nav{justify-content:space-between;margin-top:var(--s4)}.nav [data-prec]{display:inline-flex}
+ .champs{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s4);margin-top:var(--s5)}.envoi{margin-top:var(--s5);gap:var(--s3)}
+ .pret{display:block;margin:auto 0;text-align:center;padding:0}.pret .anneau{width:192px;height:192px;margin:0 auto var(--s5)}.pret .anneau .num{font-size:var(--f-h1)}.pret .anneau small{margin-top:var(--s2)}
+ .pret .cap{display:block}.pret p{text-wrap:balance;margin-top:var(--s2)}
+}
+@media (max-width:1023px){.carte{grid-template-columns:192px minmax(0,1fr);gap:var(--s6);padding:var(--s6)}.axes li{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 40px}}
+@media (max-width:767px){
+ :host{--f-h3:28px;--f-h1:40px;--f-lead:17px}
+ /* un écran = une idée : le résultat se lit en trois écrans, avec les bulles en haut */
+ .barre .in{padding:var(--s2) var(--margin)}.barre .logo{display:none}
+ #swP{display:inline-flex}#swP button{padding:0 var(--s4)}
+ .w{padding-bottom:var(--s4)}#v-res .w{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:flex;flex-direction:column}
+ #v-res [data-p]{display:none}#v-res[data-page=score] [data-p=score],#v-res[data-page=plan] [data-p=plan]{display:block}#v-res .fins{display:none}
+ #v-res[data-page=plan] .pied{display:flex}#espM:not([hidden]){display:inline-flex}.partage{display:grid;margin:0 var(--s2) 0 auto}.partage .ic{width:20px;height:20px}
+ #v-res[data-page=score] .carte{display:grid}
+ .suivant{display:block;position:sticky;bottom:0;margin-top:auto;padding:var(--s3) 0 max(var(--s2),env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 12px)}.suivant .btn{width:100%}.suivant p{text-align:center;font-size:var(--f-sm);line-height:1.4;color:var(--soft);margin-bottom:var(--s2)}.suivant b{color:var(--navy);font-weight:600}#v-res[data-page=plan] .suivant{display:none}
+ .mob{margin-top:var(--s3)}.mob>.btn{width:100%}.mob .note{text-align:center;font-size:var(--f-cap);margin-top:var(--s1)}.garde{display:none}.mob details{margin-bottom:var(--s2);border-radius:var(--r-xl);background:var(--cream);padding:0 var(--s4)}
+ .mob summary{list-style:none;min-height:56px;display:flex;align-items:center;gap:var(--s2);cursor:pointer;font-size:var(--f-sm);color:var(--navy)}.mob summary::-webkit-details-marker{display:none}.mob summary b{display:block;font-weight:600;line-height:1.4}.mob summary small{display:block;font-size:var(--f-cap);line-height:1.4;color:var(--soft)}.mob summary .ic{margin-left:auto;width:20px;height:20px;color:var(--gold-ink);transition:transform .3s}.mob details[open] .ic-c{transform:rotate(180deg)}
+ .mob ul{list-style:none;display:grid;gap:var(--s2);font-size:var(--f-sm);line-height:1.4}.mob li{display:flex;gap:var(--s2)}.mob li .ic{width:20px;height:20px;flex:none;color:var(--gold-ink)}.mob .acts{margin-top:var(--s3);padding-bottom:var(--s2)}.mob .fin{font-size:var(--f-cap);color:var(--soft);padding-bottom:var(--s4)}
+ .carte{margin-top:var(--s2);padding:var(--s4);grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+ .score{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 var(--s4);text-align:left;align-items:center}.score .etape{grid-row:1;grid-column:2;align-self:end;margin:0 0 var(--s2);width:120px}.score p,.score b{grid-column:2;margin:0}.score p{align-self:start}
+ .score .anneau{width:96px;height:96px;grid-row:1/5}.score .anneau .num{font-size:40px}.score .anneau small{margin-top:var(--s1)}
+ .pil h1{margin-top:var(--s1)}
+ /* la carte occupe la hauteur disponible : les cinq lignes se répartissent, sans vide dessous */
+ #v-res .carte{flex:1 0 auto;grid-template-rows:auto 1fr;align-items:stretch}.pil{display:flex;flex-direction:column}.axes{flex:1 0 auto;display:grid;align-content:space-between;max-height:320px}
+ .axes{margin-top:var(--s3)}.axes li{grid-template-columns:minmax(0,1fr) 40px 40px;gap:var(--s2);min-height:40px}
+ .bloc{margin-top:var(--s2)}.chapo{font-size:var(--f-sm);line-height:1.4;margin-top:0}
+ .plan{margin-top:var(--s3)}.mois{padding:0 0 var(--s3) var(--s6)}.tete .t{font-size:21px}
+ /* un mois fermé tient sur une ligne : « Mois 2  Donne un but à ton épargne » */
+ .mois{display:flow-root}.mois::after{top:0}.mois:not(.ouvert)::after{top:4px}
+ .mois:not(.ouvert) .tete{grid-template-columns:auto minmax(0,1fr) 24px;gap:0 var(--s2);min-height:24px}.mois:not(.ouvert) .cap{grid-column:1;min-width:48px}.mois:not(.ouvert) .ax{display:none}.mois:not(.ouvert) .t{grid-column:2;font:500 var(--f-sm)/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:0}.mois:not(.ouvert) .tete .ic{grid-column:3;grid-row:1}.mois:not(.ouvert) .o{grid-column:2;font-size:var(--f-cap)}.mois:not(.ouvert) .tete{align-content:center}
+ .mois:not(.ouvert):has(button.tete){padding-bottom:0}.mois:not(.ouvert) button.tete{min-height:44px}.mois:not(.ouvert):has(button.tete)::after{top:14px}.mois:not(.ouvert):has(button.tete)::before{top:30px;bottom:-14px}.mois:not(.ouvert):has(button.tete .o)::after{top:4px}.mois:not(.ouvert):has(button.tete .o)::before{top:20px;bottom:-4px}.mois.ouvert:has(+.mois button.tete)::before{bottom:-14px}
+ .obj{font-size:var(--f-sm)}.rep{margin-top:var(--s1)}
+ .etapes{padding:0;background:none;border-radius:0;margin-top:var(--s3);gap:var(--s3);font-size:var(--f-sm)}.etapes li{grid-template-columns:16px minmax(0,1fr);line-height:1.4}.etapes li::before{line-height:.75}
+ .verrou{padding-left:var(--s6);margin-top:var(--s1);font-size:var(--f-cap)}
+ 
+ .acts{gap:0}.acts .btn{width:100%}.acts .lien{width:100%;justify-content:center}
+ .pied{margin-top:auto;padding-top:var(--s2);gap:0;justify-content:space-between}
+ .espace{margin-top:var(--s4);padding:var(--s4);grid-template-columns:96px minmax(0,1fr);gap:var(--s4)}.espace .anneau{width:96px;height:96px}.espace .anneau .num,.pret .anneau .num{font-size:40px}.espace p{font-size:var(--f-sm);line-height:1.4}
+ .duo{padding:max(var(--s2),env(safe-area-inset-top)) var(--margin) max(var(--s2),env(safe-area-inset-bottom));gap:var(--s4)}
+ .duo .pan{padding:var(--s3) var(--s4)}.acc .pan{padding:var(--s2) 0}.acc .croix{right:var(--margin);top:max(var(--s2),env(safe-area-inset-top))}
+ .croix,.retour{top:calc(max(var(--s2),env(safe-area-inset-top)) + var(--s2));}
+ .bandeau p{margin-top:var(--s2)}
+ .acc .milieu{padding:var(--s3) 0 var(--s2)}.acc h1{font-size:40px}.acc .milieu>p{font-size:var(--f-sm);margin-top:var(--s2)}
+ .acc .go{margin-top:var(--s4);gap:0}.acc .go .btn{width:100%}.acc .go .lien{width:100%;justify-content:center}.acc .mentions{text-align:center;font-size:var(--f-cap)}.pan summary{justify-content:center}
+ .repere{font-size:var(--f-sm);line-height:1.45}
+ .choix{margin-top:var(--s4)}.choix button{min-height:48px;padding:var(--s2) var(--s4) var(--s2) var(--s3)}
+ .envoi .btn{width:100%}.pret{padding-right:var(--s6)}.aide{margin-top:var(--s4);font-size:var(--f-cap)}
+ 
+}
+@media (min-width:1024px) and (max-height:760px){.col{padding-top:var(--s6)}}
+@media (max-width:767px) and (min-height:740px){.carte{padding:var(--s5) var(--s4);gap:var(--s5)}.axes{margin-top:var(--s4)}.axes li{min-height:48px}.plan{margin-top:var(--s5)}.mois{padding-bottom:var(--s5)}.mois:not(.ouvert):has(button.tete){padding-bottom:var(--s1)}.duo{gap:var(--s5)}.pan .sujets{gap:var(--s3);margin-top:var(--s5)}.acc .go{margin-top:var(--s5)}}
+@media (max-width:767px) and (max-height:700px){
+ .axes{margin-top:var(--s2)}.axes li{min-height:36px}.carte{gap:var(--s3)}.pil h1{line-height:1.08}
+ .plan{margin-top:var(--s2)}.etapes{gap:var(--s2);margin-top:var(--s2)}.mois{padding-bottom:var(--s2)}.obj,.rep{margin-top:0}
+ .mob{margin-top:var(--s2)}.pied{padding-top:0}.mob .note,.chapo{display:none}
+ .choix{margin-top:var(--s3)}.champs{margin-top:var(--s3)}.envoi{margin-top:var(--s3)}.duo{gap:var(--s3)}.aide{margin-top:var(--s2)}
+}
+@media (max-width:767px) and (max-height:650px){.mob{margin-top:var(--s1)}.mob summary{min-height:48px}.pil h1{font-size:21px;line-height:1.2}.suivant{padding-top:var(--s2)}.chapo,.mois.ouvert .ax{display:none}.mois.ouvert .tete{grid-template-columns:auto minmax(0,1fr) 24px;gap:0 var(--s2);min-height:24px}.mois.ouvert .t{grid-column:2}.mois.ouvert .tete .ic{grid-column:3;grid-row:1}.mois.ouvert button.tete{min-height:44px;margin-top:-8px}.mois.ouvert::after{top:4px}}
+/* téléphones courts (iPhone SE) : mêmes contenus, plus serrés */
+@media (max-width:767px) and (max-height:620px){
+ .acc h1{font-size:28px}.acc .milieu{padding:var(--s2) 0 0}.pan .sujets{gap:var(--s1);margin-top:var(--s3)}.acc .go{margin-top:var(--s3)}
+ .pil .cap{display:none}.pil h1{margin:0}
+ .question h2,.pil h1{font-size:21px;line-height:1.2}.repere{line-height:1.4}.choix{margin-top:var(--s3)}.choix button{min-height:44px;font-size:var(--f-sm)}.duo{gap:var(--s3)}
+ .axes li{min-height:36px}.axes .num{font-size:21px}.carte{gap:var(--s3);padding:var(--s3) var(--s4)}.score .anneau{width:64px;height:64px}.score .anneau .num{font-size:28px}.score .anneau small{display:none}.score{grid-template-columns:64px minmax(0,1fr)}
+ .tete{min-height:44px}.mois{padding-bottom:var(--s2)}.etapes{gap:var(--s2);margin-top:var(--s2)}.champs{gap:var(--s2);margin-top:var(--s3)}.envoi{margin-top:var(--s3)}
+}
+
+:host{display:block;min-height:100%}
+@media (max-width:767px) and (max-height:600px){.axes small{display:none}.axes li{min-height:32px}}
+</style><div class="racine">
+<div class="vue" id="v-acc"><div class="duo acc nuit"><button type="button" class="ferme croix" aria-label="Fermer le diagnostic" data-fermer><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <section class="pan"><span class="logo">FINEA<i>.</i></span><div class="milieu"><h1 id="accT"></h1><p id="accP"></p><ul class="sujets" data-sujets></ul><div class="go" id="accGo"></div></div><details><summary>En couple ? Revenus irréguliers ? <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Réponds pour toi, ou pour le foyer si tout est en commun. Si tes revenus varient, raisonne sur une moyenne.</p></details><p class="mentions" id="accM"></p></section>
+ <section class="col"><h2>Cinq sujets, trois&nbsp;questions&nbsp;chacun</h2><ul class="sujets" data-sujets></ul><p class="aide">Réponds d'instinct : il n'y a pas de bonne réponse, seulement la tienne. En couple&nbsp;? Réponds pour toi, ou pour le foyer si tout est en commun. Revenus irréguliers&nbsp;? Raisonne sur une moyenne.</p></section>
+</div></div>
+
+<div class="vue" id="v-q"><div class="duo"><button type="button" class="ferme retour" aria-label="Question précédente" data-prec><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ferme croix" aria-label="Fermer le diagnostic" data-fermer><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <aside class="pan nuit"><span class="logo">FINEA<i>.</i></span><ol class="pas" id="pas"></ol><div class="bandeau" id="bandeau"></div><p class="bas" id="qBas"></p></aside>
+ <section class="col" id="qCol" aria-live="polite"></section>
+</div></div>
+
+<div class="vue" id="v-fin"><div class="duo"><button type="button" class="ferme croix" aria-label="Fermer le diagnostic" data-fermer><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <aside class="pan nuit"><span class="logo">FINEA<i>.</i></span><div class="pret"><div class="anneau"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="f" cx="60" cy="60" r="54"/><circle class="p" pathLength="100" cx="60" cy="60" r="54"/></svg><div><span class="num" data-s="score"></span><small>sur 100</small></div></div><div class="cap" style="margin-top:0">Ton diagnostic est prêt</div><h2 data-s="etape"></h2><p data-s="phrase"></p></div></aside>
+ <section class="col"><div class="question"><h2>Garde ton rapport sous&nbsp;la&nbsp;main</h2><p class="repere">Ton score et tes cinq axes, par email. Facultatif : ton résultat s'affiche dans tous les cas.</p>
+ <form id="form" novalidate><div class="champs"><label>Prénom<input type="text" id="prenom" autocomplete="given-name"></label><label>Email<input type="email" id="email" autocomplete="email" inputmode="email"></label></div><p class="err" id="err" role="alert" hidden></p>
+ <div class="envoi"><button type="submit" class="btn" id="envoyer">Recevoir et voir mon plan</button><button type="button" class="btn vide" id="sans">Voir mon plan sans email</button></div></form>
+ <p class="aide">Jamais revendu. Ton email est enregistré sur nos serveurs pour t'envoyer ton rapport.</p></div></section>
+</div></div>
+
+<div class="vue" id="v-res" data-page="score">
+<div class="barre"><div class="in"><span class="logo">FINEA<i>.</i></span><div class="sw" id="swP"><span class="ind"></span><button type="button" class="on" data-v="score">Score</button><button type="button" data-v="plan">Plan</button></div><button type="button" class="ferme partage" id="partage" data-carte><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg></button><button type="button" class="ferme" aria-label="Fermer le diagnostic" data-fermer><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>
+<div class="w">
+ <section class="carte nuit" data-p="score">
+  <div class="score"><div class="anneau"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="f" cx="60" cy="60" r="54"/><circle class="p" pathLength="100" cx="60" cy="60" r="54"/></svg><div><span class="num" data-s="score"></span><small>sur 100</small></div></div><div class="etape" aria-hidden="true"><i></i><i></i><i></i></div><p data-s="num"></p><b data-s="etape"></b></div>
+  <div class="pil"><div class="cap">Où tu en es</div><h1 data-s="phrase"></h1><ul class="axes" id="axes"></ul></div>
+ </section>
+ <section class="bloc" data-p="plan"><h2>Ton plan sur 90&nbsp;jours</h2><p class="chapo" data-s="chapo"></p><ol class="plan" id="plan"></ol><p class="verrou" id="verrou">Commence par là : rien à payer pour démarrer.</p><div class="garde" id="garde"></div></section>
+ <div class="mob" data-p="plan" id="offreM"></div>
+ <div class="fins"><section class="suite" id="geste"></section><section class="suite" id="offre"></section>
+ <section class="ident"><span class="med" id="med"></span><div><h3 data-s="carte"></h3><p data-s="pourquoi"></p></div><button type="button" class="btn vide" data-carte>Voir ma carte</button></section>
+ </div>
+ <div class="pied" data-p="plan"><button type="button" class="lien" id="mail">Recevoir par email</button><button type="button" class="lien" data-refaire>Refaire mon diagnostic</button><button type="button" class="lien" id="espM" data-espace hidden>Voir mon Espace</button></div>
+ <div class="suivant"><p>Commence par : <b data-s="premier"></b></p><button type="button" class="btn" id="suivant">Voir mon plan</button></div>
+</div></div>
+
+</div></template>
     <!-- BODY -->
     <div class="diag-modal-body" id="diagBody">
       <!-- Contenu injecté dynamiquement -->
@@ -21422,7 +21717,7 @@ const AXES = [
   {
     id: 'pro', label: 'Protection', emoji: '🛡️',
     color: '#0A1F44',
-    desc: 'Tenir en cas de coup dur',
+    desc: 'Protéger tes revenus et tes proches',
     questions: [
       {
         text: "Si tu ne pouvais plus travailler pendant 3 mois (maladie, accident), tes revenus seraient-ils maintenus ?",
@@ -21517,12 +21812,9 @@ function computeGlobalScore() {
 }
 
 function getScoreLabel(score) {
-  if (score < 25) return { label: 'À construire', sub: 'Des bases solides à poser en priorité.' };
-  if (score < 45) return { label: 'Fragile', sub: 'Quelques axes critiques à renforcer rapidement.' };
-  if (score < 60) return { label: 'En progression', sub: 'Tu as de bonnes bases, optimise les failles.' };
-  if (score < 75) return { label: 'Solide', sub: 'Bonne structure, il reste des leviers à activer.' };
-  if (score < 88) return { label: 'Avancé', sub: 'Tu pilotes bien. Optimise les derniers 20%.' };
-  return { label: 'Expert', sub: 'Patrimoine maîtrisé. Tu es au bon endroit.' };
+  if (score < 40) return { label: 'Poser tes bases', sub: 'Commence par un seul sujet, le reste suivra.' };
+  if (score < 65) return { label: 'Consolider', sub: 'Une partie tient déjà, il reste à renforcer le reste.' };
+  return { label: 'Aller plus loin', sub: 'Tes bases sont là, tu peux affiner.' };
 }
 
 /* ═══════════════════════════════════════════════
@@ -21551,177 +21843,8 @@ function renderDiagSteps() {
   }).join('');
 }
 
-function renderIntro() {
-  currentScreen = 'intro';
-  updateProgress();
-  document.getElementById('diagBody').innerHTML = `
-    <div class="diag-intro">
-      <div class="diag-intro-glyph" aria-hidden="true">◯</div>
-      <h2>Ton Score FINEA<br>en 3 minutes</h2>
-      <p>15 questions au plus, sur les 5 piliers de ta santé financière. Aucune inscription, aucun engagement — juste un diagnostic honnête.</p>
-      <p class="diag-intro-note" style="font-size:13px;opacity:.75;margin-top:-4px;">En couple ? Réponds pour toi, ou pour le foyer si tout est en commun. Revenus irréguliers ? Raisonne sur une moyenne.</p>
-      <div class="diag-intro-axes">
-        ${AXES.map(a => `<span class="diag-axis-pill">${a.label}</span>`).join('')}
-      </div>
-      <div class="diag-intro-meta">
-        <span>~3 minutes</span>
-        <span class="diag-intro-meta-sep">·</span>
-        <span>100 % confidentiel</span>
-        <span class="diag-intro-meta-sep">·</span>
-        <span>Gratuit</span>
-      </div>
-      <br>
-      <button class="diag-btn-start" id="diagStartBtn">Commencer le diagnostic →</button>
-    </div>
-  `;
-  document.getElementById('diagStartBtn').addEventListener('click', () => {
-    qAnswerOptions = {}; currentAxisIdx = 0; currentQIdx = 0; selectedOption = null; selectedOptionIdx = null;
-    renderQuestion();
-  });
-}
-
-function renderQuestion() {
-  currentScreen = 'question';
-  selectedOption = null;
-  selectedOptionIdx = null;
-  updateProgress();
-
-  const axis = AXES[currentAxisIdx];
-  const q = axis.questions[currentQIdx];
-  const key = `${currentAxisIdx}-${currentQIdx}`;
-  const globalIdx = getGlobalQuestionIndex();
-  const prevAnswer = qAnswers[key];
-  const prevOptionIdx = qAnswerOptions[key];
-
-  const badgeClass = axis.id;
-  const isFirst = (currentAxisIdx === 0 && currentQIdx === 0);
-  const isFirstOfAxis = currentQIdx === 0;
-
-  let html = `
-    <div class="diag-q-num">Étape ${currentAxisIdx + 1} sur ${AXES.length}${currentAxisIdx === AXES.length - 1 ? ' · dernière étape' : (AXES.length - 1 - currentAxisIdx <= 2 ? ` · encore ${AXES.length - 1 - currentAxisIdx} étape${AXES.length - 1 - currentAxisIdx > 1 ? 's' : ''}` : '')}</div>
-    <section class="diag-q-card">
-      <span class="diag-q-lab">${axis.label} · ${axis.desc}</span>
-      <div class="diag-question-row">
-        <div class="diag-question">${q.text}</div>
-        ${q.tooltip ? `
-          <button type="button" class="diag-info" aria-label="Explication pédagogique">
-            ℹ️
-            <span class="diag-info-tip">${q.tooltip}</span>
-          </button>
-        ` : ''}
-      </div>
-      <p class="diag-q-hint">Réponds d'instinct. Il n'y a pas de bonne réponse, seulement la tienne.</p>
-    </section>
-    <div class="diag-options">
-      ${q.options.map((opt, oi) => `
-        <button class="diag-option${(prevOptionIdx !== undefined ? prevOptionIdx === oi : prevAnswer === opt.score && prevAnswer !== undefined) ? ' selected' : ''}"
-                data-score="${opt.score}" data-oi="${oi}">
-          <span class="diag-opt-circle"></span>
-          ${opt.text}
-        </button>
-      `).join('')}
-    </div>
-    <div class="diag-nav">
-      <button class="diag-btn-back" id="diagBack"${isFirst ? ' style="visibility:hidden"' : ''}>← Précédent</button>
-      <button class="diag-btn-next${prevAnswer !== undefined ? ' enabled' : ''}" id="diagNext">
-        ${isLastQuestion() ? 'Voir mon Score →' : 'Suivant →'}
-      </button>
-    </div>
-  `;
-
-  document.getElementById('diagBody').innerHTML = html;
-
-  const infoBtn = document.querySelector('.diag-info');
-  if (infoBtn) {
-    infoBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      infoBtn.classList.toggle('open');
-    });
-    document.addEventListener('click', function closeDiagTip(ev) {
-      if (!infoBtn.contains(ev.target)) {
-        infoBtn.classList.remove('open');
-        document.removeEventListener('click', closeDiagTip);
-      }
-    });
-  }
-
-  // Pré-sélection si déjà répondu
-  if (prevAnswer !== undefined) {
-    selectedOption = prevAnswer;
-    selectedOptionIdx = prevOptionIdx !== undefined ? prevOptionIdx : null;
-    document.querySelectorAll('.diag-option').forEach(btn => {
-      if (prevOptionIdx !== undefined ? Number(btn.dataset.oi) === prevOptionIdx : Number(btn.dataset.score) === prevAnswer) btn.classList.add('selected');
-    });
-  }
-
-  // Options click
-  document.querySelectorAll('.diag-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.diag-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedOption = Number(btn.dataset.score);
-      selectedOptionIdx = Number(btn.dataset.oi);
-      document.getElementById('diagNext').classList.add('enabled');
-      // diagV2 — un seul appui : on avance tout seul après un court temps de confirmation.
-      const _qKey = key;
-      clearTimeout(window._diagAutoNextT);
-      window._diagAutoNextT = setTimeout(() => {
-        if (currentScreen !== 'question' || `${currentAxisIdx}-${currentQIdx}` !== _qKey) return;
-        const nb = document.getElementById('diagNext');
-        if (nb) nb.click();
-      }, 280);
-    });
-  });
-
-  // Back
-  document.getElementById('diagBack').addEventListener('click', () => {
-    clearTimeout(window._diagAutoNextT);
-    do {
-      if (currentQIdx > 0) {
-        currentQIdx--;
-      } else if (currentAxisIdx > 0) {
-        currentAxisIdx--;
-        currentQIdx = AXES[currentAxisIdx].questions.length - 1;
-      } else {
-        renderIntro(); return;
-      }
-    } while (_diagIsSkipped(currentAxisIdx, currentQIdx));
-    renderQuestion();
-  });
-
-  // Next
-  document.getElementById('diagNext').addEventListener('click', () => {
-    clearTimeout(window._diagAutoNextT);
-    if (currentScreen !== 'question') return;
-    if (selectedOption === null && qAnswers[`${currentAxisIdx}-${currentQIdx}`] === undefined) return;
-    const score = selectedOption !== null ? selectedOption : qAnswers[`${currentAxisIdx}-${currentQIdx}`];
-    qAnswers[`${currentAxisIdx}-${currentQIdx}`] = score;
-    if (selectedOptionIdx !== null) qAnswerOptions[`${currentAxisIdx}-${currentQIdx}`] = selectedOptionIdx;
-
-    if (isLastQuestion()) {
-      // LOT B — Email gate skippable AVANT les résultats détaillés.
-      // V3 C8 — On insère d'abord 2 questions scope optionnelles, puis email gate, puis résultats.
-      const _afterScope = () => _maybeShowEmailGate(renderResults);
-      if (typeof renderScopeQuestion === 'function') {
-        renderScopeQuestion(0, _afterScope);
-      } else {
-        _afterScope();
-      }
-    } else {
-      // Avance (en sautant les questions sans objet, ex. pas de crédit)
-      do {
-        if (currentQIdx < AXES[currentAxisIdx].questions.length - 1) {
-          currentQIdx++;
-        } else {
-          currentAxisIdx++;
-          currentQIdx = 0;
-        }
-      } while (_diagIsSkipped(currentAxisIdx, currentQIdx) && !isLastQuestion());
-      renderQuestion();
-    }
-  });
-}
+function renderIntro() { FineaDiag.accueil(); }
+function renderQuestion() { FineaDiag.question(); }
 
 function isLastQuestion() {
   return currentAxisIdx === AXES.length - 1 &&
@@ -22329,106 +22452,6 @@ function _recordDiagnosticCompletion(email) {
   } catch (_) {}
 }
 
-function _maybeShowEmailGate(onContinue) {
-  // Skip si déjà inscrit (currentUser) — on compte la complétion (sans re-mailer le membre)
-  if (typeof currentUser !== 'undefined' && currentUser) { _recordDiagnosticCompletion(null); onContinue(); return; }
-  // Skip si lead déjà capturé — on compte la complétion (email déjà connu, pas de re-mail)
-  if (_hasCapturedLead()) { _recordDiagnosticCompletion(null); onContinue(); return; }
-  // Skip si le user a déjà cliqué "Plus tard" dans la même session — on compte quand même
-  try { if (sessionStorage.getItem('finea_gate_skipped') === '1') { _recordDiagnosticCompletion(null); onContinue(); return; } } catch (_) {}
-  // Sinon : on affiche l'écran teaser
-  _renderEmailGate(onContinue);
-}
-
-function _renderEmailGate(onContinue) {
-  const globalScore = computeGlobalScore();
-  const profile = detectProfile(globalScore);
-  // Révélation d'identité : le Pilote (archétype), pas le palier commercial
-  const _gatePiloteScores = [0, 1, 2, 3, 4].map(i => computeAxisScore(i));
-  const _gatePilote = (typeof FineaPilote !== 'undefined') ? FineaPilote.map(_gatePiloteScores) : null;
-  // Persiste dès maintenant le profil (badges Recommandé pour toi)
-  try { _saveDetectedProfile(profile, globalScore); } catch (_) {}
-  try { _refreshRecommendedBadgesSoon(); } catch (_) {}
-
-  document.getElementById('diagBody').innerHTML = `
-    <div class="diag-gate">
-      <div class="diag-gate-tease">
-        <div class="diag-gate-eyebrow"><svg class="fico-inline" style="color:var(--gold);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg> Ton diagnostic est prêt</div>
-        <div class="diag-gate-profile-row">
-          <div class="diag-gate-emoji">${_gatePilote ? '<span style="color:var(--gold);font-size:30px;line-height:1;">✦</span>' : `<svg class="ficon ficon--gold" style="width:28px;height:28px;stroke-width:1.6;vertical-align:0;"><use href="#ficon-${profile.ic || 'compass'}"/></svg>`}</div>
-          <div class="diag-gate-profile-text">
-            <div class="diag-gate-profile-label">${_gatePilote && _gatePilote.rare ? 'Pilote rare' : 'Ton pilote FINEA'}</div>
-            <div class="diag-gate-profile-name">${_gatePilote ? _gatePilote.name : profile.label}</div>
-          </div>
-          <div class="diag-gate-score">
-            <strong>${globalScore}</strong><small>/ 100</small>
-          </div>
-        </div>
-        <p class="diag-gate-tagline">${_gatePilote ? '« ' + (_gatePilote.phraseInApp || _gatePilote.phrase) + ' »' : profile.tagline}</p>
-        <div class="diag-gate-blur-hint">
-          <div class="diag-gate-blur-row"></div>
-          <div class="diag-gate-blur-row"></div>
-          <div class="diag-gate-blur-row"></div>
-          <span class="diag-gate-blur-tag"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Détails axes · plan 90j · priorités</span>
-        </div>
-      </div>
-
-      <div class="diag-gate-form">
-        <h3 class="diag-gate-form-title">Débloque ton plan personnalisé</h3>
-        <p class="diag-gate-form-sub">Reçois ton rapport détaillé et ton plan d'action sur mesure.</p>
-        <div class="diag-gate-fields">
-          <input type="text" id="gatePrenom" placeholder="Prénom" autocomplete="given-name">
-          <input type="email" id="gateEmail" placeholder="ton@email.com" autocomplete="email">
-        </div>
-        <div class="diag-gate-error" id="gateError"></div>
-        <button class="diag-gate-cta" id="gateSubmit">Débloquer mon plan personnalisé →</button>
-        <button class="diag-gate-skip" id="gateSkip">○ Plus tard, voir mes résultats simples</button>
-      </div>
-
-      <p class="diag-gate-note">Confidentiel · Jamais revendu · Ton email est enregistré sur nos serveurs pour t'envoyer ton rapport.</p>
-    </div>
-  `;
-
-  document.getElementById('gateSubmit').addEventListener('click', () => {
-    const prenom = (document.getElementById('gatePrenom').value || '').trim();
-    const email  = (document.getElementById('gateEmail').value || '').trim();
-    const err = document.getElementById('gateError');
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!prenom || !okEmail) {
-      err.textContent = !okEmail ? 'Email invalide.' : 'Prénom requis.';
-      err.classList.add('visible');
-      return;
-    }
-    // Lead → FineaSubmit (localStorage + backend si activé)
-    FineaSubmit.lead({
-      email, prenom,
-      source: 'diag_gate',
-      profileKey: profile.key,
-      score: globalScore,
-    });
-    // Diagnostic complet → déclenche l'email rapport côté backend (si activé)
-    try {
-      const axesScores = (typeof AXES !== 'undefined')
-        ? AXES.map((a, i) => ({ key: a.id, label: a.label, score: (typeof computeAxisScore === 'function' ? computeAxisScore(i) : null) }))
-        : [];
-      FineaSubmit.diagnostic({ email, prenom, score: globalScore, profileKey: profile.key, axes: axesScores });
-    } catch (_) {}
-    if (typeof showNotification === 'function') {
-      showNotification('✓ Email enregistré · résultats débloqués.', 'success');
-    }
-    onContinue();
-  });
-
-  document.getElementById('gateSkip').addEventListener('click', () => {
-    // Skip sans capture d'email — on flag tout de même pour éviter de réafficher le gate au
-    // sein de la même session (sessionStorage uniquement, pas localStorage : on redemandera
-    // la prochaine fois pour maximiser la capture lead).
-    try { sessionStorage.setItem('finea_gate_skipped', '1'); } catch (_) {}
-    _recordDiagnosticCompletion(null);   // on compte la complétion même sans email
-    onContinue();
-  });
-}
-
 /* LOT C — Injecte/retire le badge "Recommandé pour toi" sur toutes les cards
    ayant data-offer-key === recommendedOffer. Couvre 3 contextes :
    - .pricing-card (homepage section pricing)
@@ -22648,378 +22671,361 @@ window._fineaShareMyPilote = function() {
   } catch (_) {}
 };
 
-function renderResults() {
-  currentScreen = 'results';
-  updateProgress();
-
-  const globalScore = computeGlobalScore();
-  const { label, sub } = getScoreLabel(globalScore);
-
-  // LOT A — Détection du profil + persistance pour les badges "Recommandé pour toi"
-  const profile = detectProfile(globalScore);
-  _saveDetectedProfile(profile, globalScore);
-  // LOT C — Rafraîchit les badges sur les cards de pricing dès que le profil change
-  _refreshRecommendedBadgesSoon();
-
-  const circumference = 2 * Math.PI * 60; // r=60
-  const dashOffset = circumference * (1 - globalScore / 100);
-
-  // Axes calculés + clés pour generateActionsPlan
-  const AXIS_KEYS = ['liquidite','structure','dette','croissance','protection'];
-  const axesArr = AXES.map((axis, i) => ({
-    ...axis,
-    key: AXIS_KEYS[i],
-    score: computeAxisScore(i),
-  }));
-  const sortedAxes = [...axesArr].sort((a, b) => b.score - a.score);
-  const pointFort   = sortedAxes[0];
-  const pointFaible = sortedAxes[sortedAxes.length - 1];
-  const angleMort   = sortedAxes[sortedAxes.length - 2] || pointFaible;
-
-  // ── PILOTE FINEA — archétype partageable (moteur viral) ──
-  const piloteScores = axesArr.map(a => a.score); // [Liquidité, Structure, Dette, Croissance, Protection]
-  const pilote = (typeof FineaPilote !== 'undefined') ? FineaPilote.map(piloteScores) : null;
-  const piloteBlockHTML = pilote ? `
-    <div class="diag-pilote-reveal" style="margin:24px 0;padding:24px 20px;background:#0A1F44;border:1px solid rgba(201,169,97,0.35);border-radius:14px;text-align:center;">
-      <div style="font-size:11px;letter-spacing:3px;color:#C9A961;text-transform:uppercase;font-family:'DM Sans',sans-serif;">${pilote.rare ? 'Pilote rare' : 'Ton pilote FINEA'}</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#C9A961;line-height:1.05;margin-top:8px;">${pilote.name}</div>
-      <div style="width:42px;height:1px;background:#C9A961;opacity:0.5;margin:14px auto;"></div>
-      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#FAF7F2;opacity:0.92;line-height:1.35;">« ${pilote.phraseInApp || pilote.phrase} »</div>
-      <button id="diagPiloteShare" style="margin-top:20px;background:#C9A961;color:#0A1F44;border:0;border-radius:9px;padding:14px 28px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;letter-spacing:0.3px;">Partager ma carte ↗</button>
-    </div>` : '';
-
-  const axesHTML = axesArr.map(axis => `
-      <div class="diag-axis-row">
-        <span class="diag-axis-row-name">${axis.label}</span>
-        <div class="diag-axis-mini-bar">
-          <div class="diag-axis-mini-fill" style="width:${axis.score}%" data-width="${axis.score}"></div>
-        </div>
-        <span class="diag-axis-row-score">${axis.score}</span>
-      </div>
-    `).join('');
-
-  // ── A) Insights (V3 — typographie + filet doré, plus d'émojis) ──
-  const insightsHTML = `
-    <div class="diag-insights diag-insights--v3">
-      <div class="diag-insight diag-insight--fort">
-        <span class="diag-insight-label">Point fort</span>
-        <span class="diag-insight-value">${pointFort.label} — ${pointFort.score}/100</span>
-      </div>
-      <div class="diag-insight diag-insight--faible">
-        <span class="diag-insight-label">Priorité</span>
-        <span class="diag-insight-value">${pointFaible.label} — ${pointFaible.score}/100</span>
-      </div>
-      <div class="diag-insight diag-insight--angle">
-        <span class="diag-insight-label">Angle mort</span>
-        <span class="diag-insight-value">${angleMort.label} — ${angleMort.score}/100</span>
-      </div>
-    </div>
-  `;
-
-  // ── B) Benchmark France — retiré (diagV2, 15/12/2026) : « Moyenne France 48 » et
-  //    « Top 10 % 78 » n'avaient pas de source établie (veto Pôle 8).
-  const benchmarkHTML = '';
-
-
-  // ── D) Teaser 3 priorités ──
-  const axesObj = {};
-  axesArr.forEach(a => { axesObj[a.key] = a.score; });
-  const actions = (typeof generateActionsPlan === 'function')
-    ? generateActionsPlan(axesObj).slice(0, 3)
-    : [];
-  const isAnon = !currentUser;
-  const prioritiesHTML = actions.length > 0 ? `
-    <div class="diag-priorities">
-      <div class="diag-priorities-title">Tes 3 priorités pour 90 jours</div>
-      <div class="diag-priorities-sub">${isAnon
-        ? 'Aperçu — débloque le détail en créant ton compte gratuit.'
-        : 'Détaillées dans ton rapport complet et ton plan d\'action.'}</div>
-      <div class="diag-priorities-list">
-        ${actions.map((a, i) => `
-          <div class="diag-prio-card ${isAnon ? 'locked' : ''}">
-            <div class="diag-prio-num">${i + 1}</div>
-            <div class="diag-prio-body">
-              <div class="diag-prio-meta">${a.priority} · ${a.delay} · ${axisIcon(a)} ${a.axis}</div>
-              <div class="diag-prio-title">${a.title}</div>
-              <div class="diag-prio-details">${a.objective || (a.steps && a.steps[0]) || '—'}</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  ` : '';
-
-  // ── CTA (dépend de l'état) ──
-  const ctaHTML = isAnon
-    ? `
-      <button class="diag-restart" id="diagCtaPrimary">Créer un compte gratuit, sans offre</button>
-      <br>
-      <button class="diag-restart" id="diagRestart">Refaire le diagnostic</button>
-    `
-    : `
-      <p>Ton plan personnalisé est prêt dans ton espace.</p>
-      <button class="diag-btn-start" id="diagCtaPrimary">Accéder à mon plan →</button>
-      <br>
-      <button class="diag-restart" id="diagRestart">Refaire le diagnostic</button>
-    `;
-
-  // VF1.0 (15/12/2026) — l'offre vient APRÈS la valeur (score → pilote → lecture → priorités),
-  // avec un seul bouton principal (celui de l'offre) ; le compte gratuit reste en lien discret.
-  // LOT D — Ruban "Vérifier si adapté" (si l'utilisateur arrive depuis une pricing card)
-  const diagOriginRibbon = (typeof _renderDiagOriginRibbon === 'function') ? _renderDiagOriginRibbon(profile) : '';
-  const featuresHTML = (profile.features || []).map(f =>
-    `<li style="font-size:13px;line-height:1.6;color:#4a4a4a;padding:4px 0;list-style:none;position:relative;padding-left:22px;">
-       <span style="position:absolute;left:0;top:5px;color:#C9A961;font-size:14px;">✓</span>${f}
-     </li>`
-  ).join('');
-  const primaryCtaLabel = profile.candidature
-    ? `<svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M14 4l6 6-9 9H5v-6z"/></svg> ${profile.cta} →`
-    : `<svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> ${profile.cta} — <span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;">${profile.price}</span> <span style="opacity:0.75;font-weight:400;font-size:12px;">${profile.priceSub}</span> →`;
-  const profileCardHTML = `
-    <div class="diag-profile-card">
-      ${diagOriginRibbon}
-      <div class="diag-profile-eyebrow"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Ton point de départ</div>
-      <div class="diag-profile-head">
-        <div class="diag-profile-emoji"><svg class="ficon ficon--gold" style="width:30px;height:30px;stroke-width:1.6;vertical-align:0;"><use href="#ficon-${profile.ic || 'compass'}"/></svg></div>
-        <div class="diag-profile-head-text">
-          <p class="diag-profile-tagline">${profile.tagline}</p>
-        </div>
-      </div>
-      ${pilote ? `<div class="diag-profile-bridge" style="margin:14px 0 0 0;padding:12px 14px;background:#FAF7F2;border-left:3px solid #C9A961;border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:#0A1F44;">En tant que pilote <strong>${pilote.name}</strong>, ta prochaine frontière est <strong>${pointFaible.label}</strong>. <span style="color:#4a4a4a;"><span style="color:var(--gold);">${profile.offerLabel.split(' ')[0]}</span> ${profile.offerLabel.split(' ').slice(1).join(' ')} t'outille pour la faire reculer.</span></div>` : ''}
-      <div class="diag-profile-offer-block">
-        <span class="diag-profile-offer-eyebrow"><svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>L'offre alignée avec ton diagnostic</span>
-        <div class="diag-profile-offer-row" style="align-items:baseline;">
-          <span class="diag-profile-offer-name"><span style="color:var(--gold);">${profile.offerLabel.split(' ')[0]}</span> ${profile.offerLabel.split(' ').slice(1).join(' ')}</span>
-          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#0A1F44;margin-left:auto;line-height:1;">${profile.price}</span>
-        </div>
-        <div style="font-size:12px;color:#999;margin-top:2px;">${profile.priceSub}</div>
-        <ul style="margin:14px 0 0 0;padding:0;">${featuresHTML}</ul>
-      </div>
-      <div class="diag-profile-ctas">
-        <button class="diag-profile-cta diag-profile-cta--primary" id="diagProfileCtaPrimary">${primaryCtaLabel}</button>
-        <button class="diag-profile-cta diag-profile-cta--secondary" id="diagProfileCtaSecondary">
-          Voir toutes les offres
-        </button>
-        <button class="diag-profile-cta diag-profile-cta--tertiary" id="diagProfileCtaTertiary">
-          <svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Recevoir mon rapport par email
-        </button>
-      </div>
-      <div style="margin-top:12px;font-size:11px;color:#999;text-align:center;line-height:1.5;">
-        <svg class="fico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé Stripe · Résiliation à tout moment depuis ton espace
-      </div>
-    </div>`;
-
-  document.getElementById('diagBody').innerHTML = `
-    <div class="diag-results">
-      <div class="diag-result-header">
-        <h2>Ton Score FINEA détaillé</h2>
-        <p>Basé sur tes ${_diagAnsweredCount()} réponses — analyse instantanée</p>
-      </div>
-      <section class="diag-score-card">
-        <span class="diag-score-card-lab">Ton score · 5 axes</span>
-        <div class="diag-score-big">
-          <div class="diag-score-ring-wrap">
-            <svg class="diag-score-ring-svg" viewBox="0 0 140 140">
-              <circle class="diag-score-ring-track" cx="70" cy="70" r="60"/>
-              <circle class="diag-score-ring-fill" cx="70" cy="70" r="60"
-                stroke-dasharray="${circumference}"
-                stroke-dashoffset="${circumference}"
-                id="diagRingFill"
-              />
-            </svg>
-            <div class="diag-score-inner">
-              <strong id="diagScoreNum">0</strong>
-              <small>/ 100</small>
-            </div>
-          </div>
-          <div class="diag-score-label">${label}</div>
-          <div class="diag-score-sublabel">${sub}</div>
-        </div>
-        <div class="diag-axes-grid">${axesHTML}</div>
-      </section>
-      ${piloteBlockHTML}
-      ${insightsHTML}
-      ${benchmarkHTML}
-      ${prioritiesHTML}
-      ${isAnon ? profileCardHTML : ''}
-      <div class="diag-result-cta">${ctaHTML}</div>
-    </div>
-  `;
-
-  // Anime le score ring
-  setTimeout(() => {
-    document.getElementById('diagRingFill').style.strokeDashoffset = dashOffset;
-    // Anime le chiffre
-    let current = 0;
-    const step = globalScore / 60;
-    const interval = setInterval(() => {
-      current = Math.min(current + step, globalScore);
-      const el = document.getElementById('diagScoreNum');
-      if (el) el.textContent = Math.round(current);
-      if (current >= globalScore) clearInterval(interval);
-    }, 20);
-    // Anime les barres
-    document.querySelectorAll('.diag-axis-mini-fill').forEach(bar => {
-      bar.style.width = '0%';
-      setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
-    });
-  }, 100);
-
-  // Confetti si score ≥ 65
-  if (globalScore >= 65) spawnConfetti();
-
-  // PILOTE FINEA — ouvre l'overlay de partage de la carte d'archétype
-  const piloteShareBtn = document.getElementById('diagPiloteShare');
-  if (piloteShareBtn && typeof FineaPilote !== 'undefined') {
-    piloteShareBtn.addEventListener('click', () => FineaPilote.open(piloteScores));
+/* ═══════════════════════════════════════════════
+   DIAGNOSTIC — accueil, questions, fin, profil et plan (maquette v8 validée le 30/12/2026)
+   Écrans dans un Shadow DOM (#dgHost, gabarit #dgTpl). Les questions (AXES), les points et le
+   calcul du Score ne changent pas. Aucun produit, aucun montant conseillé, aucun rendement.
+═══════════════════════════════════════════════ */
+const FineaDiag = (function () {
+  const N = '\u00a0';
+  const ins = t => String(t).replace(/(\d)-(\d)/g, '$1-\u2060$2').replace(/ ([;:!?»%€])/g, N + '$1').replace(/« /g, '«' + N).replace(/(\d) (ans|mois|jours)/g, '$1' + N + '$2');
+  const esc = t => ins(String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+  const CLES = ['liquidite', 'structure', 'dette', 'croissance', 'protection'];
+  const ICO = ['droplet', 'columns', 'scale', 'growth', 'shield-confidential'];
+  const SUJET=[['Tenir sans revenus','Payer un imprévu','Ton argent de côté'],['Tes dépenses du mois','Tes fins de mois','Mettre de côté'],['Tes mensualités','Petits crédits et découvert','Le coût de tes crédits'],['Ce que tu mets de côté','Argent pour le long terme','Tes projets à 5 ou 10 ans'],["Trois mois d'arrêt",'Ceux qui dépendent de toi','Tes contrats']];
+  /* PLAN[axe][niveau] = [titre, objectif, 3 étapes] */
+  const PLAN=[
+  [["Mets un premier coussin de côté","Qu'un imprévu ne vide plus ton compte",["Additionne tes dépenses obligatoires d'un mois : loyer, courses, transport, assurances","Choisis un premier montant qui te semble tenable, même petit, et une date","Garde cet argent à part, pour ne pas le dépenser sans t'en rendre compte"]],
+   ["Complète ta réserve","Tenir plusieurs mois si tes revenus s'arrêtent",["Calcule ce que tu dépenses en moyenne, sur les 3 derniers mois","Divise ta réserve par ce montant : c'est le nombre de mois que tu peux tenir. Un repère courant : environ 3 mois","Décide de ce que tu mets de côté à chaque paie pour combler l'écart"]],
+   ["Vérifie la taille de ta réserve","Ni trop juste, ni trop grande",["Recompte tes dépenses d'un mois : elles ont peut-être changé depuis un an","Regarde en combien de jours tu peux récupérer cet argent","Au-delà de ta réserve, note à quoi doit servir le reste, et quand"]]],
+  [["Regarde où part ton argent","Comprendre où va vraiment ton argent",["Note chaque dépense pendant 30 jours (app, carnet, peu importe)","Range-les en trois cases : besoins essentiels, envies, épargne","Repère tes trois plus gros postes"]],
+   ["Fixe un cadre à ton mois","Finir le mois sans surprise",["Fixe un montant pour tes trois plus gros postes","Choisis le jour où tu mets de l'argent de côté, juste après ta paie","Compare le prévu et le réel à la fin du mois"]],
+   ["Fais tourner ton budget sans y penser","Y passer dix minutes par mois",["Liste tes virements et prélèvements automatiques","Vérifie qu'ils tombent après ta paie, pas avant","Choisis une date fixe, chaque mois, pour relire tes chiffres"]]],
+  [["Fais la liste de tes crédits","Savoir ce que tu dois, et à qui",["Note pour chaque crédit : ce qu'il reste à payer, la mensualité, le taux","N'oublie pas les paiements en plusieurs fois et le découvert","Additionne tes mensualités et compare-les à tes revenus"]],
+   ["Regarde ce que tes crédits te coûtent","Comprendre dans quel ordre les rembourser",["Retrouve le coût total de chaque crédit, intérêts compris","Classe-les du taux le plus haut au plus bas","Découvre la méthode « avalanche » : elle commence par le taux le plus élevé"]],
+   ["Relis les conditions de tes crédits","Décider sans te précipiter",["Retrouve le taux, la durée restante et l'assurance de chaque crédit","Cherche dans le contrat ce que coûte un remboursement anticipé","Compare ce coût avec les intérêts qu'il te reste à payer"]]],
+  [["Donne un but à ton épargne","Savoir pourquoi tu mets de côté",["Écris trois projets : à 1 an, à 3 ans, à 10 ans","Mets un montant et une date en face de chacun","Regarde ce que tu as mis de côté ces 3 derniers mois, sans te juger"]],
+   ["Comprends les familles d'épargne","Comprendre avant d'agir",["Classe tes projets : moins de 3 ans, de 3 à 8 ans, plus de 8 ans","Compare les familles d'épargne sur trois points : durée, disponibilité, fiscalité","Note ce que tu ne comprends pas encore : c'est ta liste de lecture"]],
+   ["Relie ton épargne à tes projets","Savoir à quoi sert chaque euro",["En face de chaque placement, écris le projet auquel il sert","Regarde les frais que tu paies sur chacun, en euros par an","Repère ce qui ne sert plus aucun projet. Tu décides du reste"]]],
+  [["Vérifie ce qui te protège","Savoir ce que tu toucherais en cas d'arrêt",["Rassemble tes contrats importants au même endroit","Demande ce que tu toucherais en cas d'arrêt de 3 mois","Note les questions restées sans réponse"]],
+   ["Repère ce qui n'est pas couvert","Anticiper l'imprévu pour rester libre",["Relis ce que couvre chaque contrat, et ce qu'il exclut","Cherche les doublons : une même garantie payée deux fois",["Vérifie ce que toucheraient ceux qui dépendent de tes revenus","Vérifie ce que tu toucherais toi-même en cas d'arrêt long"]]],
+   ["Mets tes papiers à jour","Que les tiens s'y retrouvent",["Vérifie ta clause bénéficiaire d'assurance-vie, si tu en as une","Note par écrit ce que tu veux transmettre, à qui et quand","Dis à une personne de confiance où sont tes documents"]]]];
+  /* la phrase du profil : ce qui tient + ce qui manque */
+  const TIENT=['Tu peux encaisser un imprévu.','Tu sais où va ton argent.','Tes crédits sont sous contrôle.','Tu construis sur le long terme.','Tu sais ce qui te protège.'];
+  const MANQUE=[['Il te manque une réserve pour les imprévus.','Ta réserve est encore un peu juste.','Reste à ajuster ta réserve.'],['Il te manque une vue claire de tes dépenses.','Ton mois manque encore de cadre.','Reste à simplifier ton budget.'],['Tes crédits prennent trop de place.','Il te reste à savoir ce que tes crédits te coûtent.','Reste à relire tes crédits.'],['Ton épargne n\'a pas encore de but.','Ton épargne manque encore d\'un cap.','Reste à relier ton épargne à tes projets.'],['Tu ne sais pas encore ce qui te protège.','Il te reste à vérifier ce qui te protège.','Reste à mettre tes papiers à jour.']];
+  const ETAPE=['Poser tes bases','Consolider','Aller plus loin'];
+  const SYMBOLE=['M12 2l4 10-4 10-4-10zM12 2v20', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'M4 3h3v2h3V3h4v2h3V3h3l-3 8v5l3 5H4l3-5v-5z', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z', 'M2 20L9 4l4 8 3-4 6 12z'];
+  const OFFRE=["Ton plan en entier, étape par étape","Dossier de pilotage en PDF (5\u00a0pages)","Studio FINEA · la boîte à outils pédagogiques","Comparateur d'enveloppes (PEA\u00a0·\u00a0AV\u00a0·\u00a0PER\u00a0·\u00a0CTO)"];
+  const niv = v => v < 34 ? 0 : v < 67 ? 1 : 2;
+  const rang = s => s < 40 ? 0 : s < 65 ? 1 : 2;
+  /* Les trois sujets : les axes les plus bas ; la Croissance passe après la Liquidité tant que celle-ci est sous 67. */
+  function ordre(s, sansCredit) {
+    const o = s.map((v, i) => ({ v, i })).filter(x => !(x.i === 2 && sansCredit)).sort((a, b) => a.v - b.v);
+    const c = o.findIndex(x => x.i === 3), l = o.findIndex(x => x.i === 0);
+    if (s[0] < 67 && c < l) { const x = o.splice(c, 1)[0]; o.splice(o.findIndex(y => y.i === 0) + 1, 0, x); }
+    return o;
+  }
+  const etapes = (liste, seul) => liste.map(e => Array.isArray(e) ? e[seul ? 1 : 0] : e);
+  /* Pour le Dossier de pilotage (PDF) : mêmes textes, même ordre qu'à l'écran. */
+  function action(cle, score) {
+    const L = PLAN[CLES.indexOf(cle)][niv(score || 0)];
+    const seul = typeof qAnswers !== 'undefined' && qAnswers['4-1'] !== undefined && qAnswers['4-1'] !== DIAG_NC ? false : true;
+    return { title: L[0], objective: L[1], steps: etapes(L[2], seul) };
+  }
+  function ordreAxes(axes) {
+    const s = CLES.map(k => (axes && axes[k]) || 0), o = ordre(s, false).map(x => CLES[x.i]);
+    return o.concat(CLES.filter(k => o.indexOf(k) === -1));
   }
 
-  document.getElementById('diagRestart').addEventListener('click', () => {
-    qAnswers = {}; qAnswerOptions = {}; currentAxisIdx = 0; currentQIdx = 0; selectedOption = null; selectedOptionIdx = null;
-    renderIntro();
-  });
+  let R = null, ecran = 'acc', qui = null, refaire = false, page = 'score', minuteur = null, tete = null;
+  const $ = i => R.getElementById(i);
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const overlay = () => document.getElementById('diagOverlay');
+  const connecte = () => typeof currentUser !== 'undefined' && !!currentUser;
+  const fondation = () => { try { return connecte() && getEffectiveNiveauId(currentUser) >= 2; } catch (_) { return false; } };
+  const dejaRecu = () => { try { return !!_hasCapturedLead(); } catch (_) { return false; } };
+  const nbRep = () => Object.keys(qAnswers).length;
+  const complet = () => AXES.every((a, ai) => a.questions.every((_, qi) => _diagIsSkipped(ai, qi) || qAnswers[ai + '-' + qi] !== undefined));
+  const scores = () => AXES.map((_, i) => computeAxisScore(i));
+  const suivi = (e, d) => { try { _appAnalytics(e, d || null); } catch (_) {} };
 
-  // CTA principal — branché selon l'état
-  const ctaPrimary = document.getElementById('diagCtaPrimary');
-  if (ctaPrimary) {
-    ctaPrimary.addEventListener('click', () => {
-      if (isAnon) {
-        closeDiag();
-        if (typeof openAuth === 'function') openAuth('register');
-      } else {
-        closeDiag();
-        if (typeof openDashboard === 'function') openDashboard();
-      }
+  function monte() {
+    if (R) return;
+    R = document.getElementById('dgHost').attachShadow({ mode: 'open' });
+    R.appendChild(document.getElementById('dgTpl').content.cloneNode(true));
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute'; svg.setAttribute('aria-hidden', 'true');
+    ICO.concat(['check', 'lock', 'chevron-down']).forEach(n => {
+      const s = document.getElementById('ficon-' + n); if (!s) return;
+      const c = s.cloneNode(true); c.id = 'i-' + n; svg.appendChild(c);
     });
+    R.querySelector('.racine').prepend(svg);
+    R.querySelectorAll('[data-sujets]').forEach(u => { u.innerHTML = AXES.map((a, i) => `<li><span class="rond">${ic(ICO[i])}</span><span><b>${a.label}</b><span>${esc(a.desc)}</span></span></li>`).join(''); });
+    const w = document.createTreeWalker(R.querySelector('.racine'), NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) n.nodeValue = ins(n.nodeValue);   // pas de « : » seul en début de ligne
+    R.addEventListener('click', clic);
+    $('form').addEventListener('submit', envoyer);
+    $('suivant').onclick = () => { pageRes('plan'); haut(); };
+    $('sans').onclick = () => sansEmail();
+    $('mail').onclick = () => va('fin');
+    $('swP').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pageRes(b.dataset.v); haut(); } });
+    window.addEventListener('resize', placeSw);
+  }
+  function haut() { const m = document.getElementById('diagModal'); if (m) m.scrollTop = 0; }
+  function placeSw() {
+    if (!R) return;
+    const s = $('swP'), b = s.querySelector('.on'), i = s.querySelector('.ind');
+    if (b && b.offsetWidth) { i.style.width = b.offsetWidth + 'px'; i.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
+  }
+  function pageRes(p) {
+    page = p; $('v-res').dataset.page = p;
+    $('swP').querySelectorAll('button').forEach(x => { const o = x.dataset.v === p; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
+    placeSw();
+  }
+  function va(e, foc) {
+    monte();
+    if (e !== 'res' || ecran !== 'res') page = 'score';
+    ecran = e;
+    currentScreen = e === 'res' ? 'results' : e === 'acc' ? 'intro' : 'question';
+    R.querySelectorAll('.vue').forEach(x => x.classList.toggle('on', x.id === 'v-' + (e === 'qui' ? 'q' : e)));
+    overlay().classList.toggle('dg-nuit', e === 'acc');
+    if (e === 'acc') ecranAccueil(); else if (e === 'q' || e === 'qui') ecranQuestion(); else if (e === 'fin') ecranFin(); else ecranResultat();
+    if (e === 'res') pageRes(page);
+    haut();
+    if (foc) { const h = $('qCol').querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
   }
 
-  // CTA primaire : parcours "compte d'abord".
-  //  - Architecte → candidature (pas de paiement direct)
-  //  - Admin connecté → dashboard direct
-  //  - Connecté (non admin) → Stripe direct
-  //  - Anonyme → on mémorise l'offre + ouvre l'inscription ; après inscription,
-  //    _applyPendingOfferAfterRegister déclenche automatiquement Stripe.
-  const profileCtaPrimary = document.getElementById('diagProfileCtaPrimary');
-  if (profileCtaPrimary) {
-    profileCtaPrimary.addEventListener('click', () => {
-      closeDiag();
-      setTimeout(() => {
-        if (profile.candidature && typeof openArchitecteCandidature === 'function') {
-          openArchitecteCandidature(profile);
-          return;
-        }
-        if (typeof currentUser !== 'undefined' && currentUser) {
-          if (typeof FineaAccess !== 'undefined' && FineaAccess.isDev(currentUser)) {
-            if (typeof openDashboard === 'function') openDashboard();
-          } else if (typeof beginCheckout === 'function') {
-            beginCheckout(profile.offer);
-          }
-          return;
-        }
-        // Anonyme : mémorise l'offre puis ouvre l'inscription
-        try { localStorage.setItem('finea_pendingOffer', JSON.stringify({ offer: profile.offer, setAt: new Date().toISOString() })); } catch (_) {}
-        if (typeof showNotification === 'function') {
-          showNotification('Crée ton compte pour activer ton offre — 30 secondes.', 'info', 4000);
-        }
-        if (typeof openAuth === 'function') openAuth('register');
-      }, 80);
-    });
+  function ecranAccueil() {
+    const enCours = nbRep() > 0 && !complet();
+    let score = null; try { const d = getCurrentScoreData(); if (d) score = d.global; } catch (_) {}
+    $('accM').textContent = connecte() ? 'Tes réponses restent confidentielles' : 'Gratuit · Sans inscription · Confidentiel';
+    $('accT').textContent = enCours ? 'Tes réponses sont gardées' : refaire ? 'Refais le' + N + 'point' : ins('Ton Score FINEA en 3' + N + 'minutes');
+    $('accP').textContent = ins(enCours ? 'Tu peux reprendre là où tu t\'es arrêté, ou repartir de zéro.'
+      : refaire && score !== null ? `Ton score actuel est de ${score} sur 100. Il reste affiché tant que tu n'as pas terminé le nouveau diagnostic.`
+      : 'Quinze questions au plus, sur ta vie de tous les jours. Tu sauras ce qui tient, ce qui manque, et par quoi commencer.');
+    $('accGo').innerHTML = enCours
+      ? `<button type="button" class="btn or" data-reprend>Reprendre à l'étape ${currentAxisIdx + 1}</button><button type="button" class="lien" data-zero>Recommencer</button>`
+      : `<button type="button" class="btn or" data-zero>${refaire ? 'Refaire mon diagnostic' : 'Commencer'}</button>`;
   }
 
-  // CTA secondaire — voir toutes les offres (scroll vers la section pricing de la home)
-  const profileCtaSecondary = document.getElementById('diagProfileCtaSecondary');
-  if (profileCtaSecondary) {
-    profileCtaSecondary.addEventListener('click', () => {
-      closeDiag();
-      setTimeout(() => {
-        const target = document.getElementById('pricing')
-                    || document.querySelector('.lf-plans')
-                    || document.querySelector('.lf-ctl');
-        if (target && typeof target.scrollIntoView === 'function') {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 200);
-    });
+  function ecranQuestion() {
+    const der = ecran === 'qui', a = currentAxisIdx, q = currentQIdx, A = der ? 5 : a;
+    $('pas').innerHTML = AXES.map((x, i) => `<li class="${i < A ? 'fait' : i === A ? 'ici' : ''}"${i === A ? ' aria-current="step"' : ''}><span class="rond">${ic(i < A ? 'check' : ICO[i])}</span><span class="t">${x.label}${i === A ? `<small>${esc(x.desc)}</small><span class="etapes3" aria-hidden="true">${x.questions.map((_, j) => `<i class="${j <= q ? 'on' : ''}"></i>`).join('')}</span>` : ''}</span></li>`).join('');
+    $('qBas').textContent = der ? 'Tes cinq sujets sont faits' : ins(`Étape ${a + 1} sur 5`);
+    $('bandeau').innerHTML = `<div class="n"><b>${der ? 'Presque fini' : AXES[a].label}</b></div><p><span>${der ? 'Une dernière question' : esc(AXES[a].desc)}</span><span class="nb">${der ? 'Facultatif' : `Étape ${a + 1} sur 5`}</span></p><div class="prog" aria-hidden="true">${AXES.map((_, i) => `<i style="--p:${i < A ? 100 : i === A ? Math.round((q + 1) / 3 * 100) : 0}%"></i>`).join('')}</div>`;
+    const Q = der ? { text: 'Tu gères ton argent pour qui ?', tooltip: 'Pour te montrer la formule qui te correspond : Solo, Duo ou Foyer.', options: [{ text: 'Pour moi' }, { text: 'À deux (couple, parent, binôme)' }, { text: 'Pour toute la famille (jusqu\'à 5)' }] } : AXES[a].questions[q];
+    const c = der ? qui : qAnswerOptions[a + '-' + q], ici = c !== null && c !== undefined;
+    $('qCol').innerHTML = `<div class="question"><div class="cap">${der ? 'Dernière question, facultative' : `${AXES[a].label} · question ${q + 1} sur 3`}</div><h2 tabindex="-1">${esc(Q.text)}</h2>${Q.tooltip ? `<p class="repere">${esc(Q.tooltip)}</p>` : ''}<div class="choix">${Q.options.map((o, i) => `<button type="button" data-o="${i}" class="${ici && c === i ? 'on' : ''}" aria-pressed="${ici && c === i}"><span>${esc(o.text)}</span></button>`).join('')}</div><div class="nav"><button type="button" class="lien" data-prec>${!der && a + q === 0 ? 'Revenir à l\'accueil' : 'Précédent'}</button>${der && !ici ? '<button type="button" class="lien" data-suiv>Passer cette question</button>' : ici ? '<button type="button" class="btn" data-suiv>Suivant</button>' : ''}</div></div>`;
+    const ret = R.querySelector('.retour'); if (ret) ret.setAttribute('aria-label', !der && a + q === 0 ? 'Revenir à l\'accueil' : 'Question précédente');
   }
 
-  // CTA tertiaire — recevoir le rapport par email (capture lead simple en LOT A,
-  // l'email gate complet vient dans le LOT B)
-  const profileCtaTertiary = document.getElementById('diagProfileCtaTertiary');
-  if (profileCtaTertiary) {
-    profileCtaTertiary.addEventListener('click', () => {
-      _openLeadCaptureModal(profile, globalScore);
-    });
+  function premiereVide() {
+    for (let a = 0; a < 5; a++) for (let q = 0; q < 3; q++) if (!_diagIsSkipped(a, q) && qAnswers[a + '-' + q] === undefined) return [a, q];
+    return [4, 2];
   }
-}
+  function avance() {
+    clearTimeout(minuteur);
+    if (ecran === 'qui') return termine();
+    let a = currentAxisIdx, q = currentQIdx;
+    do { q++; if (q > 2) { q = 0; a++; } } while (a < 5 && _diagIsSkipped(a, q));
+    if (a > 4) { if (complet()) return va('qui', true); [a, q] = premiereVide(); }
+    currentAxisIdx = a; currentQIdx = q; va('q', true);
+  }
+  function recule() {
+    clearTimeout(minuteur);
+    if (ecran === 'qui') { currentAxisIdx = 4; currentQIdx = 2; return va('q', true); }
+    let a = currentAxisIdx, q = currentQIdx;
+    if (a + q === 0) return va('acc');
+    do { q--; if (q < 0) { q = 2; a--; } } while (_diagIsSkipped(a, q));
+    currentAxisIdx = a; currentQIdx = q; va('q', true);
+  }
 
-/* ─── Modal léger de capture lead (CTA tertiaire « Recevoir par email »).
-   LOT B reprendra ce composant pour l'email gate avant les résultats. ─── */
-function _openLeadCaptureModal(profile, score) {
-  const existing = document.getElementById('leadCaptureOverlay');
-  if (existing) existing.remove();
-  const _lcPilote = (typeof FineaPilote !== 'undefined' && typeof computeAxisScore === 'function')
-    ? FineaPilote.map([0, 1, 2, 3, 4].map(i => computeAxisScore(i))) : null;
-  const _lcIntro = _lcPilote
-    ? `En tant que pilote <strong>${_lcPilote.name}</strong>, ton rapport est prêt. Indique ton email pour recevoir ton Score et le détail de tes 5 axes.`
-    : `Ton rapport est prêt. Indique ton email pour recevoir ton Score et le détail de tes 5 axes.`;
-  const html = `
-    <div class="lead-capture-overlay" id="leadCaptureOverlay">
-      <div class="lead-capture-modal">
-        <button class="lead-capture-close" aria-label="Fermer">✕</button>
-        <div class="lead-capture-eyebrow">Rapport personnalisé</div>
-        <h2>Recevoir ton rapport par email</h2>
-        <p class="lead-capture-intro">${_lcIntro}</p>
-        <div class="lead-capture-fields">
-          <input type="text" id="lcPrenom" placeholder="Prénom" autocomplete="given-name">
-          <input type="email" id="lcEmail" placeholder="ton@email.com" autocomplete="email">
-        </div>
-        <div class="lead-capture-error" id="lcError"></div>
-        <button class="lead-capture-cta" id="lcSubmit">Recevoir mon rapport →</button>
-        <p class="lead-capture-note">Ton email est enregistré sur nos serveurs pour t'envoyer ton rapport — jamais revendu. Désinscription à tout moment.</p>
-      </div>
-    </div>`;
-  document.body.insertAdjacentHTML('beforeend', html);
-  const ov = document.getElementById('leadCaptureOverlay');
-  const closeLC = () => { try { ov.remove(); } catch (_) {} };
-  ov.querySelector('.lead-capture-close').addEventListener('click', closeLC);
-  ov.addEventListener('click', e => { if (e.target === ov) closeLC(); });
-  document.getElementById('lcSubmit').addEventListener('click', async () => {
-    const prenom = (document.getElementById('lcPrenom').value || '').trim();
-    const email  = (document.getElementById('lcEmail').value || '').trim();
-    const err = document.getElementById('lcError');
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!prenom || !okEmail) {
-      err.textContent = !okEmail ? 'Email invalide.' : 'Prénom requis.';
-      err.classList.add('visible');
-      return;
-    }
-    // Avant le 31/12 l'adresse restait sur l'appareil : aucun rapport ne partait malgré le message.
-    // Le rapport part maintenant vers l'adresse SAISIE, et « envoyé » ne s'affiche que s'il l'est.
-    const btn = document.getElementById('lcSubmit');
-    if (btn.disabled) return;
-    const libelle = btn.textContent;
-    err.classList.remove('visible');
-    btn.disabled = true; btn.textContent = 'Envoi…';
+  /* Fin du questionnaire : l'écran email est sauté pour un membre ou un email déjà donné. */
+  function termine() {
+    const choix = ['solo', 'duo', 'foyer'][qui === null ? 0 : qui];
+    try { _scopeAnswers.scope_q1 = choix; } catch (_) {}
+    refaire = false;
+    let passe = false; try { passe = sessionStorage.getItem('finea_gate_skipped') === '1'; } catch (_) {}
+    if (connecte() || dejaRecu() || passe) { _recordDiagnosticCompletion(null); return montreResultat(); }
+    va('fin');
+  }
+  let resultatFait = false;
+  function montreResultat() {
+    if (!resultatFait) { resultatFait = true; renderResults(); } else va('res');
+  }
+  function sansEmail() {
+    try { sessionStorage.setItem('finea_gate_skipped', '1'); } catch (_) {}
+    if (!resultatFait) _recordDiagnosticCompletion(null);
+    montreResultat();
+  }
+  function ecranFin() {
+    const s = computeGlobalScore();
+    remplit(valeurs());
+    const a = $('v-fin').querySelector('.anneau .p'); anime(a, s);
+    $('err').hidden = true;
+    $('sans').textContent = resultatFait ? 'Revenir à mon plan' : 'Voir mon plan sans email';
+    $('envoyer').textContent = resultatFait ? 'Recevoir mon rapport' : 'Recevoir et voir mon plan';
+  }
+  /* « Rapport envoyé » ne s'affiche que si l'email est parti. */
+  async function envoyer(ev) {
+    ev.preventDefault();
+    const p = $('prenom'), m = $('email'), x = $('err'), b = $('envoyer');
+    const prenom = p.value.trim(), email = m.value.trim(), okP = !!prenom, okM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    p.setAttribute('aria-invalid', !okP); m.setAttribute('aria-invalid', !okM);
+    x.hidden = okP && okM;
+    x.textContent = !okP && !okM ? 'Indique ton prénom et ton email.' : !okP ? 'Indique ton prénom.' : 'Vérifie ton adresse email.';
+    if (!okP) return p.focus(); if (!okM) return m.focus();
+    if (b.disabled) return;
+    const libelle = b.textContent; b.disabled = true; b.textContent = 'Envoi…';
+    const score = computeGlobalScore(), profil = detectProfile(score);
     let rep = null;
     try {
       const axes = AXES.map((a, i) => ({ key: a.id, label: a.label, score: computeAxisScore(i) }));
-      rep = await FineaSubmit.diagnostic({ email, prenom, score, profileKey: profile.key, axes });
+      rep = await FineaSubmit.diagnostic({ email, prenom, score, profileKey: profil.key, axes });
     } catch (_) {}
-    btn.disabled = false; btn.textContent = libelle;
+    b.disabled = false; b.textContent = libelle;
     const envoi = (rep && rep.ok && rep.data && rep.data.email) || {};
     if (!envoi.ok) {
-      err.textContent = envoi.limited
-        ? 'Ton rapport est déjà parti plusieurs fois vers cette adresse aujourd\'hui. Regarde aussi tes courriers indésirables.'
+      x.textContent = envoi.limited ? 'Ton rapport est déjà parti plusieurs fois vers cette adresse aujourd\'hui. Regarde aussi tes courriers indésirables.'
         : 'Ton rapport n\'a pas pu partir. Vérifie ta connexion et réessaie.';
-      err.classList.add('visible');
-      return;
+      x.hidden = false; return;
     }
-    FineaSubmit.lead({ email, prenom, source: 'diag_results', profileKey: profile.key, score });
-    closeLC();
-    if (typeof showNotification === 'function') {
-      showNotification('Rapport envoyé à ' + email.replace(/[<>&"]/g, '') + '.', 'success');
+    FineaSubmit.lead({ email, prenom, source: 'diag_gate', profileKey: profil.key, score });
+    if (typeof showNotification === 'function') showNotification('Rapport envoyé à ' + email.replace(/[<>&"]/g, '') + '.', 'success');
+    montreResultat();
+  }
+
+  function valeurs() {
+    const s = scores(), score = computeGlobalScore(), nc = _diagNoCredit(), o = ordre(s, nc).slice(0, 3), et = rang(score), p = o[0];
+    const fort = [0, 1, 4, 2, 3].filter(i => !(nc && i === 2)).reduce((b, i) => s[i] > s[b] ? i : b, 0);
+    const cap = Math.min(...s) >= 70 && Math.max(...s) - Math.min(...s) <= 20;
+    const seul = qAnswers['4-1'] === DIAG_NC;
+    const act = a => { const L = PLAN[a.i][niv(a.v)]; return [L[0], L[1], etapes(L[2], seul)]; };
+    let pilote = null; try { pilote = FineaPilote.map(s); } catch (_) {}
+    return { s, o, et, p, cap, fort, act, nc, score, num: `Étape ${et + 1} sur 3`, etape: ETAPE[et],
+      phrase: (s[fort] >= 60 ? TIENT[fort] : nc ? 'Tu n\'as aucun crédit à rembourser.' : 'Tu démarres, et c\'est normal.') + ' ' + MANQUE[p.i][niv(p.v)],
+      premier: act(p)[0], chapo: 'Trois sujets, choisis d\'après tes réponses.', pilote,
+      carte: 'Ta carte : ' + (pilote ? pilote.name : ''),
+      pourquoi: `Ce nom vient de ${cap ? 'tes cinq axes, tous solides' : 'ton axe le plus avancé, la ' + AXES[fort].label.toLowerCase()}. La carte montre tes cinq axes en barres, sans ton score ni tes réponses.` };
+  }
+  function remplit(V) {
+    R.querySelectorAll('[data-s]').forEach(e => { e.textContent = ins(V[e.dataset.s]); });
+  }
+  function anime(cercle, score) {
+    if (!cercle) return;
+    cercle.style.strokeDashoffset = 100;
+    requestAnimationFrame(() => requestAnimationFrame(() => { cercle.style.strokeDashoffset = 100 - score; }));
+  }
+  function ouvre(l) {
+    R.querySelectorAll('.mois').forEach(x => { const y = x === l; x.classList.toggle('ouvert', y); const h = x.querySelector('[data-mois]'); if (h) h.setAttribute('aria-expanded', y); });
+    const d = R.querySelector('#offreM details'); if (l && d) d.open = false;
+  }
+  const engage = cle => { try { return _gestesLoad().some(g => g.id === 'diag_' + cle && g.status !== 'reporté'); } catch (_) { return false; } };
+
+  function ecranResultat() {
+    const V = valeurs(), co = connecte(), fo = fondation(), { s, o, act, p } = V;
+    remplit(V);
+    R.querySelector('#v-res h1').innerHTML = V.phrase.split(/(?<=\.) /).map(x => `<span>${esc(x)}</span>`).join(' ');
+    $('med').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${V.cap ? 'M4 18h16M4 18L3 7l5 4 4-7 4 7 5-4-1 11' : SYMBOLE[V.fort]}"/></svg>`;
+    R.querySelectorAll('.etape i').forEach((e, i) => e.classList.toggle('on', i <= V.et));
+    $('axes').innerHTML = s.map((v, i) => `<li class="${i === p.i ? 'prem' : ''}"><span>${AXES[i].label}<small>${esc(AXES[i].desc)}</small></span><span class="bar"><i data-v="${v}"></i></span><span class="num">${v}</span></li>`).join('');
+    const M = ['D\'abord', 'Ensuite', 'Enfin'];
+    $('plan').innerHTML = o.map((a, k) => {
+      const L = act(a), rep = AXES[a.i].questions.map((q, i) => ({ i, o: q.options[qAnswerOptions[a.i + '-' + i]] }))
+        .filter(y => y.o && y.o.score !== DIAG_NC && !_diagIsSkipped(a.i, y.i)).sort((x, y) => x.o.score - y.o.score)[0];
+      const liste = `<ol class="etapes">${L[2].map(e => `<li><span>${esc(e)}</span></li>`).join('')}</ol>`;
+      const lib = k === 0 || fo, titre = `<span class="cap">${ins(M[k])}<span class="ax"> · ${AXES[a.i].label}</span></span><span class="t">${esc(L[0])}</span>`;
+      return `<li class="mois${k === 0 ? ' ouvert' : ''}">${lib
+        ? `<button type="button" class="tete" data-mois aria-expanded="${k === 0}">${titre}${ic('chevron-down')}</button><div class="dedans"><p class="obj">${esc(L[1])}</p>${rep ? `<p class="rep">${esc(SUJET[a.i][rep.i] + ' :')} <q>${esc('« ' + rep.o.text + ' »')}</q></p>` : ''}${liste}</div>`
+        : `<button type="button" class="tete ferme-a" data-cadenas aria-label="${esc(M[k] + ' : ' + L[0] + '. À lire avec Fondation')}">${titre}${co ? `<span class="o">${esc(L[1])}</span>` : ''}${ic('lock')}</button>`}</li>`;
+    }).join('');
+    $('verrou').hidden = V.et > 0 || fo;
+    $('espM').hidden = !co;
+    /* Une seule demande en évidence : garder son résultat, ou s'engager. */
+    const liste = OFFRE.map(x => `<li>${ic('check')}<span>${esc(x)}</span></li>`).join('');
+    const garder = '<button type="button" class="btn" data-garder>Garder mon plan gratuitement</button>';
+    const note = '<p class="note">Ton score et ton premier sujet restent dans ton espace.</p>';
+    const cle = CLES[p.i], fait = engage(cle);
+    const bEng = t => `<button type="button" class="btn" data-eng="${cle}"${fait ? ' disabled style="background:var(--gold);color:var(--night)"' : ''}>${fait ? 'Tu t\'es engagé' : t}</button>`;
+    $('garde').hidden = co; $('garde').innerHTML = garder + note;
+    $('geste').hidden = !co;
+    $('geste').innerHTML = `<div style="grid-column:1/-1"><div class="cap">À toi de jouer</div><h2>Ton premier geste</h2></div><p style="grid-column:1/-1;max-width:30em">${esc(act(p)[2][0])}.</p><div class="acts">${bEng('Je m\'engage sur ce geste')}<button type="button" class="lien" data-espace>Voir mon Espace</button></div>`;
+    $('offre').hidden = fo;
+    $('offre').innerHTML = `<div><div class="cap">Pour lire la suite de ton plan</div><h2>Fondation</h2></div><div class="prix"><span class="num">${ins('19 €')}</span><small>par mois · sans engagement</small></div><ul>${liste}</ul><div class="acts"><button type="button" class="btn vide" data-activer>Activer Fondation</button><button type="button" class="lien" data-offres>Voir toutes les offres</button></div><p class="fin">Paiement sécurisé Stripe · Résiliation à tout moment depuis ton espace</p>`;
+    $('offreM').innerHTML = (fo ? '' : `<details><summary><span><b>La suite de ton plan avec Fondation</b><small>${ins('19 €')} par mois, sans engagement</small></span>${ic('chevron-down').replace('"ic"', '"ic ic-c"')}</summary><ul>${liste}</ul><div class="acts"><button type="button" class="btn vide" data-activer>Activer Fondation</button><button type="button" class="lien" data-offres>Voir toutes les offres</button></div><p class="fin">Paiement sécurisé Stripe. Résiliation à tout moment depuis ton espace.</p></details>`)
+      + (co ? bEng('Je m\'engage sur le premier geste') : garder + note);
+    const dt = $('offreM').querySelector('details'); if (dt) dt.ontoggle = () => { if (dt.open) ouvre(null); };
+    $('partage').setAttribute('aria-label', V.carte + '. La voir et la partager');
+    $('mail').hidden = co || dejaRecu();
+    anime($('v-res').querySelector('.anneau .p'), V.score);
+    const barres = () => R.querySelectorAll('.axes i').forEach(b => { b.style.transform = `scaleX(${b.dataset.v / 100})`; });
+    requestAnimationFrame(() => requestAnimationFrame(barres));
+  }
+
+  /* Quitter le diagnostic puis agir. */
+  function puis(f) { closeDiag(); setTimeout(() => { try { f(); } catch (e) { console.warn('[diagnostic]', e); } }, 80); }
+  function activer() {
+    suivi('diag_offre_activer');
+    puis(() => {
+      if (connecte()) {
+        if (typeof FineaAccess !== 'undefined' && FineaAccess.isDev(currentUser)) openDashboard();
+        else beginCheckout('fondation');
+        return;
+      }
+      try { localStorage.setItem('finea_pendingOffer', JSON.stringify({ offer: 'fondation', setAt: new Date().toISOString() })); } catch (_) {}
+      if (typeof showNotification === 'function') showNotification('Crée ton compte pour activer ton offre — 30 secondes.', 'info', 4000);
+      openAuth('register');
+    });
+  }
+  function clic(e) {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if ('o' in d) {
+      const i = +d.o;
+      b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      if (ecran === 'qui') qui = i;
+      else {
+        const k = currentAxisIdx + '-' + currentQIdx;
+        qAnswers[k] = AXES[currentAxisIdx].questions[currentQIdx].options[i].score;
+        qAnswerOptions[k] = i;
+        if (k === '2-0' && _diagNoCredit()) ['2-1', '2-2'].forEach(x => { delete qAnswers[x]; delete qAnswerOptions[x]; });
+        resultatFait = false;
+      }
+      clearTimeout(minuteur); minuteur = setTimeout(() => { if (overlay().classList.contains('active')) avance(); }, 320);
     }
-  });
+    else if ('fermer' in d) { clearTimeout(minuteur); closeDiag(); }
+    else if ('cadenas' in d) {
+      suivi('diag_cadenas');
+      const x = $('offreM').querySelector('details');
+      if (x && $('offreM').offsetWidth) { if (x.open) ouvre(R.querySelector('.mois')); else x.open = true; }
+      else $('offre').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    else if ('mois' in d) { const l = b.parentNode; ouvre(l.classList.contains('ouvert') ? null : l); }
+    else if ('suiv' in d) avance();
+    else if ('prec' in d) recule();
+    else if ('zero' in d) { raz(); va('q', true); }
+    else if ('reprend' in d) va('q', true);
+    else if ('refaire' in d) { raz(); refaire = true; va('acc'); }
+    else if ('garder' in d) { suivi('diag_garder'); puis(() => { try { localStorage.removeItem('finea_pendingOffer'); } catch (_) {} openAuth('register'); }); }
+    else if ('espace' in d) puis(() => openDashboard());
+    else if ('activer' in d) activer();
+    else if ('offres' in d) puis(() => setTimeout(() => { const t = document.getElementById('pricing'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120));
+    else if ('carte' in d) { try { FineaPilote.open(scores()); } catch (_) {} }
+    else if (d.eng) {
+      const V = valeurs();
+      try { gesteEngage({ id: 'diag_' + d.eng, source: 'diagnostic', label: V.act(V.p)[2][0], axis: d.eng }); } catch (_) {}
+      R.querySelectorAll('[data-eng]').forEach(x => { x.textContent = 'Tu t\'es engagé'; x.disabled = true; x.style.background = 'var(--gold)'; x.style.color = 'var(--night)'; });
+    }
+  }
+  function raz() {
+    clearTimeout(minuteur);
+    qAnswers = {}; qAnswerOptions = {}; currentAxisIdx = 0; currentQIdx = 0; qui = null; resultatFait = false;
+    try { _scopeAnswers = {}; } catch (_) {}
+  }
+
+  return {
+    action, ordreAxes, etape: s => ETAPE[rang(Number(s) || 0)],
+    accueil() { if (nbRep() === 0) { qui = null; resultatFait = false; } va('acc'); },
+    question() { va('q'); },
+    resultat() { resultatFait = true; va('res'); },
+  };
+})();
+
+function renderResults() {
+  const score = computeGlobalScore();
+  _saveDetectedProfile(detectProfile(score), score);
+  _refreshRecommendedBadgesSoon();
+  FineaDiag.resultat();
 }
 
 /* ─── Modal de candidature au Cercle Architecte (CTA primaire si profil Architecte) ─── */
@@ -23176,15 +23182,17 @@ function openDiag() {
   if (currentScreen === 'intro' || currentScreen === 'results' || Object.keys(qAnswers).length === 0) {
     qAnswers = {}; qAnswerOptions = {}; currentAxisIdx = 0; currentQIdx = 0; selectedOption = null; selectedOptionIdx = null;
     if (typeof _scopeAnswers !== 'undefined') _scopeAnswers = {};
-    renderIntro();
   }
+  renderIntro();
   document.getElementById('diagOverlay').classList.add('active');
+  document.body.classList.add('dg-ouvert');
   if (typeof _afterQuickGuideOpen === 'function') _afterQuickGuideOpen('diag');
   document.body.style.overflow = 'hidden';
 }
 
 function closeDiag() {
   document.getElementById('diagOverlay').classList.remove('active');
+  document.body.classList.remove('dg-ouvert');
   _fineaSyncScrollLock();
   // Connecté : on revient TOUJOURS dans l'espace (jamais la landing). Si aucun overlay
   // d'espace n'est ouvert derrière, on rouvre le dashboard.
@@ -31893,54 +31901,6 @@ const PDF5P_AXES = [
    Aucune reco produit, aucun nom de placement,
    uniquement des gestes d'apprentissage et de pilotage.
 ─────────────────────────────────────────────── */
-const ACTION_LIBRARY = {
-  liquidite: {
-    title: 'Construis ton matelas de sécurité',
-    objective: 'Couvrir les imprévus sans paniquer',
-    steps: [
-      'Calcule ce que tu dépenses chaque mois en moyenne sur les 3 derniers mois',
-      'Une règle pédagogique courante consiste à viser environ 3 mois de charges comme épargne de précaution',
-      'Comprends comment un virement automatique régulier vers un support distinct peut aider à tenir cet objectif'
-    ]
-  },
-  structure: {
-    title: 'Pilote ton budget mois après mois',
-    objective: 'Comprendre où va vraiment ton argent',
-    steps: [
-      'Note chaque dépense pendant 30 jours (app, carnet, peu importe)',
-      'Range-les en trois cases : besoins essentiels, envies, épargne',
-      'Fixe-toi un objectif chiffré pour le mois suivant et compare'
-    ]
-  },
-  dette: {
-    title: 'Reprends la main sur tes crédits',
-    objective: 'Sortir de la dette dans le bon ordre',
-    steps: [
-      'Liste tous tes crédits : capital restant, mensualité, taux',
-      'Calcule ton taux d\'endettement (mensualités ÷ revenus nets × 100)',
-      'La méthode « avalanche » consiste, sur le plan pédagogique, à cibler en priorité le crédit au taux le plus élevé'
-    ]
-  },
-  croissance: {
-    title: 'Pose les bases de ton épargne de long terme',
-    objective: 'Comprendre avant d\'agir',
-    steps: [
-      'Apprends à distinguer les grandes catégories d\'épargne selon leur horizon et leur fiscalité',
-      'Définis ton horizon : court terme (< 3 ans), moyen (3-8 ans), long terme (> 8 ans)',
-      'Comprends comment un versement automatique régulier peut soutenir un objectif, et selon quels critères les catégories d\'épargne se distinguent (horizon, fiscalité, disponibilité)'
-    ]
-  },
-  protection: {
-    title: 'Sécurise les tiens avant tout',
-    objective: 'Anticiper l\'imprévu pour rester libre',
-    steps: [
-      'Vérifie ta clause bénéficiaire d\'assurance-vie (souvent oubliée)',
-      'Fais le point sur ta prévoyance : que touchent les tiens s\'il t\'arrive quelque chose ?',
-      'Note par écrit ce que tu veux transmettre, à qui et quand'
-    ]
-  }
-};
-
 /* Actions transversales pédagogiques (rituels d'éducation financière) */
 const TRANSVERSAL_ACTIONS = [
   {
@@ -32013,13 +31973,12 @@ function generateActionsPlan(axes) {
   const actions = [];
 
   // Tri des axes du plus faible au plus fort
-  const sortedAxes = PDF5P_AXES
-    .map(a => ({ ...a, score: axes[a.key] || 0 }))
-    .sort((a, b) => a.score - b.score);
+  const sortedAxes = FineaDiag.ordreAxes(axes)
+    .map(k => ({ ...PDF5P_AXES.find(a => a.key === k), score: axes[k] || 0 }));
 
   // Actions 1-5 : une par axe, séquencée par urgence
   sortedAxes.forEach((axis, idx) => {
-    const lib = ACTION_LIBRARY[axis.key];
+    const lib = FineaDiag.action(axis.key, axis.score);
     let priority, delay, gain;
     if (idx < 2) {
       priority = 'P0';
@@ -37066,7 +37025,7 @@ function _updateQuickGuideButton() {
 }
 function _afterQuickGuideOpen(key) {
   _updateQuickGuideButton();
-  if (key && !_quickGuideIsSeen(key)) {
+  if (key && key !== 'diag' && !_quickGuideIsSeen(key)) {
     // Affichage immédiat — pas de delay pour que le guide apparaisse "en premier"
     // avant que l'utilisateur n'interagisse avec le module.
     showQuickGuide(key, true);
@@ -52986,10 +52945,10 @@ function renderPricingGreeting() {
     const lead = JSON.parse(localStorage.getItem('finea_lead') || '{}');
     if (lead.prenom) prenom = lead.prenom;
   } catch (_) {}
-  const _identity = profile.piloteName || profile.label;
+  const _identity = FineaDiag.etape(profile.score);
   // Refonte Apple : plus d'emoji de profil — le symbole ✦ de la gamme pour tous.
   document.getElementById('pricingGreetingEmoji').textContent = '✦';
-  const _identityLabel = profile.piloteName ? 'Ton pilote' : 'Ton point de départ';
+  const _identityLabel = 'Ton étape';
   const line1 = prenom
     ? `${prenom} · ${_identityLabel} : <strong>${_identity}</strong>`
     : `${_identityLabel} : <strong>${_identity}</strong>`;
@@ -53029,42 +52988,6 @@ const SCOPE_QUESTIONS = [
     ],
   },
 ];
-function renderScopeQuestion(idx, onComplete) {
-  const q = SCOPE_QUESTIONS[idx];
-  if (!q) { onComplete(_scopeAnswers); return; }
-  if (q.conditional && !q.conditional(_scopeAnswers)) {
-    renderScopeQuestion(idx + 1, onComplete);
-    return;
-  }
-  const body = document.getElementById('diagBody');
-  if (!body) { onComplete(_scopeAnswers); return; }
-  body.innerHTML = `
-    <div class="diag-scope-question">
-      <div class="diag-scope-eyebrow">Dernière étape (optionnelle)</div>
-      <h2 class="diag-scope-title">${q.label}</h2>
-      <p class="diag-scope-tooltip">ℹ️ ${q.tooltip}</p>
-      <div class="diag-scope-options">
-        ${q.options.map(opt => `
-          <button type="button" class="diag-scope-option" data-value="${opt.value}">
-            <span class="diag-scope-option-emoji">${opt.emoji}</span>
-            <span class="diag-scope-option-label">${opt.label}</span>
-          </button>
-        `).join('')}
-      </div>
-      <button class="diag-scope-skip" id="diagScopeSkip" type="button">○ Passer cette étape</button>
-    </div>
-  `;
-  document.querySelectorAll('.diag-scope-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      _scopeAnswers[q.id] = btn.dataset.value;
-      renderScopeQuestion(idx + 1, onComplete);
-    });
-  });
-  document.getElementById('diagScopeSkip').addEventListener('click', () => {
-    if (!_scopeAnswers[q.id]) _scopeAnswers[q.id] = (q.id === 'scope_q1') ? 'solo' : null;
-    renderScopeQuestion(idx + 1, onComplete);
-  });
-}
 function applyProfileScopeToPricing() {
   const profile = (typeof getDetectedProfile === 'function') ? getDetectedProfile() : null;
   if (!profile || !profile.recommendedScope) return;
