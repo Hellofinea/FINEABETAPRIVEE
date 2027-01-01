@@ -15354,7 +15354,7 @@ button, [role="button"], a, label, input, select, textarea, .mtab-item, .lesson-
 .dweb-ring{ flex:0 0 auto; width:116px; height:116px; position:relative; }
 .dweb-ring svg{ transform:rotate(-90deg); }
 .dweb-ring-val{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.dweb-ring-val b{ font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:700; line-height:1; }
+.dweb-ring-val b{ font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:700; line-height:1; font-variant-numeric:lining-nums; }
 .dweb-ring-val small{ font-size:10px; color:rgba(255,255,255,.6); }
 .dweb-score-id{ flex:1; min-width:0; }
 .dweb-k{ font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; }
@@ -15624,7 +15624,7 @@ body.finea-in-app #pricingStickyBar, body.finea-in-app #scoreStickyBar{ display:
 
   /* ── Hero : UNE carte navy, « prochain pas » imbriqué (maquette) ── */
   .dweb-hero{ grid-template-columns:1fr; gap:0; background:linear-gradient(150deg,var(--navy),#12294F); border-radius:22px; padding:20px; margin-bottom:14px; }
-  .dweb-score{ background:none; border-radius:0; padding:0; gap:16px; flex-direction:row; align-items:center; }
+  .dweb-score{ background:none; box-shadow:none; border-radius:0; padding:0; gap:16px; flex-direction:row; align-items:center; }
   .dweb-ring, .dweb-ring svg{ width:84px; height:84px; }
   .dweb-ring-val b{ font-size:26px; }
   .dweb-ring-val small{ font-size:9px; }
@@ -16746,6 +16746,8 @@ button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035)
 .parc-card .top > div > .acad-new { margin: 0 0 6px; }
 .fiche-card { position: relative; }
 .fiche-card > .acad-new { position: absolute; top: 18px; right: 18px; margin: 0; }
+/* téléphone : la durée est au même endroit que le badge → le badge la remplace */
+@media (max-width: 768px) { .fiche-card > .acad-new ~ .fiche-foot { visibility: hidden; } }
 .parcours-card-top > .acad-new { margin-right: auto; }
 .lesson-title .acad-new { margin-left: 6px; }
 #appOverlay .app-tab.has-new::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--gold); vertical-align: 2px; }
@@ -18296,7 +18298,7 @@ body.finea-locked #comingSoon{ position:fixed; inset:0; z-index:2147483647; disp
           <div class="dweb-ring-val"><b id="dwebScoreNum">\u2014</b><small>/ 100</small></div>
         </div>
         <div class="dweb-score-id">
-          <div class="dweb-k">Ton pilote</div>
+          <div class="dweb-k">Ton étape</div>
           <h2 id="dwebPilote">\u2014</h2>
           <p class="dweb-pilote-sub" id="dwebPiloteSub"></p>
           <div class="dweb-axes" id="dwebAxes"></div>
@@ -22678,7 +22680,7 @@ window._fineaShareMyPilote = function() {
 ═══════════════════════════════════════════════ */
 const FineaDiag = (function () {
   const N = '\u00a0';
-  const ins = t => String(t).replace(/(\d)-(\d)/g, '$1-\u2060$2').replace(/ ([;:!?»%€])/g, N + '$1').replace(/« /g, '«' + N).replace(/(\d) (ans|mois|jours)/g, '$1' + N + '$2');
+  const ins = t => String(t).replace(/(\d)-(\d)/g, '$1-\u2060$2').replace(/-(t-il|t-elle|tu|je|il|elle|on)(?![A-Za-zÀ-ÿ])/g, '-\u2060$1').replace(/ ([;:!?»%€])/g, N + '$1').replace(/« /g, '«' + N).replace(/(\d) (ans|mois|jours)/g, '$1' + N + '$2');
   const esc = t => ins(String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
   const CLES = ['liquidite', 'structure', 'dette', 'croissance', 'protection'];
   const ICO = ['droplet', 'columns', 'scale', 'growth', 'shield-confidential'];
@@ -48199,7 +48201,7 @@ function renderDashHeroWeb() {
   if (!eff) {
     num.textContent = '\u2014';
     if (pil) pil.textContent = 'Non calculé';
-    if (pilSub) pilSub.textContent = 'Lance ton diagnostic pour obtenir ton Score et ton pilote.';
+    if (pilSub) pilSub.textContent = 'Lance ton diagnostic pour obtenir ton Score et ton plan.';
     if (ring) ring.style.strokeDashoffset = C;
     if (axesEl) axesEl.innerHTML = AXES.map((a) => '<div class="dweb-axis"><span>' + _escapeHtml(a.label) + '</span><span class="dweb-axis-bar"><i style="width:0%"></i></span></div>').join('');
   } else {
@@ -48240,7 +48242,7 @@ function renderDashNextWeb() {
     }
   }
   if (next) {
-    t.textContent = 'Reprends ta leçon : « ' + (next.titre || '') + ' »';
+    t.textContent = 'Reprends ta leçon\u00a0: «\u00a0' + (next.titre || '') + '\u00a0»';
     if (sub) sub.textContent = next.sous_titre || 'Quelques minutes aujourd\'hui font avancer ton Score.';
     // Route par SLUG (jamais l'id : _appFindParcours cherche par slug) ET
     // directement sur l'ordre de la leçon → « Reprendre ma leçon » ouvre bien
@@ -48248,7 +48250,7 @@ function renderDashNextWeb() {
     if (cta) { const _ps = parcSlug, _po = next.ordre; cta.textContent = 'Reprendre ma leçon →'; cta.onclick = function () { if (typeof openApprendre === 'function') openApprendre('parcours/' + _ps + '/' + _po); }; }
   } else {
     t.textContent = 'Lance ton diagnostic FINEA';
-    if (sub) sub.textContent = '3 minutes pour obtenir ton Score et ton pilote.';
+    if (sub) sub.textContent = '3 minutes pour obtenir ton Score et ton plan.';
     if (cta) { cta.textContent = 'Lancer le diagnostic →'; cta.onclick = function () { if (typeof openDiag === 'function') openDiag(); }; }
   }
 }
