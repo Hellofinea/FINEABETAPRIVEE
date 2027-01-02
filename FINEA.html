@@ -1959,7 +1959,12 @@ window.FINEA_RELEASE = 'finea-VF1.0-diagV2-2026-12-15';
   #diagOverlay .diag-modal-head, #diagOverlay #diagBody, #diagOverlay #diagConfetti { display: none; }
   #dgHost { height: 100%; }
 
-  body.dg-ouvert .guide-quick-btn, body.dg-ouvert .fb-fab, body.dg-ouvert #mtabBar { display: none !important; }
+  /* Rien ne se pose sur le diagnostic : cookies et bandeau « paiement réel » reviennent à sa fermeture. */
+  body.dg-ouvert .guide-quick-btn, body.dg-ouvert .fb-fab, body.dg-ouvert #mtabBar,
+  body.dg-ouvert #fineaCookieBanner, body.dg-ouvert #fineaLiveDoorBadge { display: none !important; }
+  /* La place réservée à la barre de défilement laissait une bande claire à droite du diagnostic. */
+  html.dg-plein { scrollbar-gutter: auto; }
+  #diagOverlay { backdrop-filter: none; }   /* écran opaque : le flou du fond ne servait qu'à ralentir */
 
   .diag-modal {
     background: var(--cream);
@@ -23217,14 +23222,14 @@ function openDiag() {
   }
   renderIntro();
   document.getElementById('diagOverlay').classList.add('active');
-  document.body.classList.add('dg-ouvert');
+  document.body.classList.add('dg-ouvert'); document.documentElement.classList.add('dg-plein');
   if (typeof _afterQuickGuideOpen === 'function') _afterQuickGuideOpen('diag');
   document.body.style.overflow = 'hidden';
 }
 
 function closeDiag() {
   document.getElementById('diagOverlay').classList.remove('active');
-  document.body.classList.remove('dg-ouvert');
+  document.body.classList.remove('dg-ouvert'); document.documentElement.classList.remove('dg-plein');
   _fineaSyncScrollLock();
   // Connecté : on revient TOUJOURS dans l'espace (jamais la landing). Si aucun overlay
   // d'espace n'est ouvert derrière, on rouvre le dashboard.
