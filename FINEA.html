@@ -16034,6 +16034,11 @@ body > nav:has(.nav-dropdown.open), body > nav:has(.mobile-nav-drawer.active) {
 .pricing-matrix-sym,
 .pricing-matrix-sym--gold { color: var(--gold); }
 </style>
+<style id="finea-apercu-netlify">
+/* Adresse de test seulement : Netlify y ajoute sa barre d'outils, que notre CSP bloque (frame-src 'self').
+   Il en restait un bandeau gris de 48px par-dessus le bas de l'écran. Absente de hellofinea.com. */
+div[data-netlify-deploy-id] { display: none !important; }
+</style>
 <style id="finea-lot-c-perf">
 /* Lot C (audit 12/12) : sections de la landing sous la ligne de flottaison rendues seulement à l'approche
    (content-visibility). « auto » + taille estimée (mesurée à 1280 px / 375 px) : la barre de défilement
