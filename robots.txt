@@ -1,0 +1,5 @@
+# FINEA — https://hellofinea.com
+User-agent: *
+Allow: /
+
+Sitemap: https://hellofinea.com/sitemap.xml

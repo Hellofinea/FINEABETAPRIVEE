@@ -1,0 +1,258 @@
+<title>Dashboard web FINEA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Typographie de base FINEA : Cormorant Garamond (titres), DM Sans (texte). */
+:root{
+  --f-disp:'Cormorant Garamond',Georgia,serif;
+  --f-body:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --page-bg:#E7E3DB; --page-fg:#2A2A2A; --page-soft:#6A6A6A; --panel:#FFFFFF; --line-pg:#D4CFC4;
+  --navy:#0A1F44; --navy-2:#12294F; --cream:#FAF7F2; --paper:#FFFFFF; --app-bg:#F3EFE7;
+  --gold:#C9A961; --gold-soft:#D8BE80; --ink:#1A2233; --ink-soft:#6B7380;
+  --line:#E7E0D4; --turq:#2EC4B6; --good:#2E9E6B; --warn:#C08A2E; --crit:#C0493F;
+  --p-clarifier:#2E7D9E; --p-structurer:#6B4FA0; --p-optimiser:#C08A2E; --p-batir:#2E9E6B;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --page-bg:#15181C; --page-fg:#ECECEC; --page-soft:#9AA0A6; --panel:#20242A; --line-pg:#2E343B; color-scheme:dark; }}
+:root[data-theme="dark"]{ --page-bg:#15181C; --page-fg:#ECECEC; --page-soft:#9AA0A6; --panel:#20242A; --line-pg:#2E343B; color-scheme:dark; }
+*{box-sizing:border-box}
+body{ background:var(--page-bg); color:var(--page-fg); font-family:var(--f-body); padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:24px; margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.intro{max-width:1180px; width:100%; text-align:center}
+.intro h1{font-family:var(--f-disp); font-weight:700; font-size:24px; margin:0 0 4px; letter-spacing:-.01em}
+.intro p{margin:0; font-size:13px; color:var(--page-soft); line-height:1.5}
+.win{width:100%; max-width:1180px; border-radius:16px; overflow:hidden; background:var(--cream); color:var(--ink); box-shadow:0 30px 80px rgba(10,31,68,.26), 0 0 0 1px rgba(10,31,68,.08)}
+.chrome{display:flex; align-items:center; gap:12px; background:#E4DFD4; padding:11px 16px; border-bottom:1px solid var(--line)}
+.dots{display:flex; gap:7px} .dots i{width:12px; height:12px; border-radius:50%; display:block}
+.dots i:nth-child(1){background:#E06C5A} .dots i:nth-child(2){background:#E6B24A} .dots i:nth-child(3){background:#5AB06A}
+.burger{background:var(--paper); border:1px solid var(--line); border-radius:8px; width:34px; height:30px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--ink); padding:0}
+.burger svg{width:17px; height:17px}
+.addr{flex:1; background:var(--paper); border-radius:8px; padding:7px 14px; font-size:12.5px; color:var(--ink-soft); text-align:center; max-width:420px; margin:0 auto} .addr b{color:var(--ink)}
+.app{display:grid; grid-template-columns:238px 1fr; min-height:640px}
+.app{transition:grid-template-columns .3s cubic-bezier(.4,0,.2,1)}
+.app.nav-hidden{grid-template-columns:0 1fr}
+.side{min-width:0; overflow-x:hidden; transition:opacity .22s ease}
+.app.nav-hidden .side{opacity:0; pointer-events:none}
+.side-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 6px 14px}
+.side-head .brand{padding:0 4px}
+.side-toggle{width:30px; height:30px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color .15s,border-color .15s; flex:0 0 auto}
+.side-toggle:hover{color:var(--navy); border-color:var(--ink-soft)}
+.side-toggle svg{width:16px; height:16px}
+.side-open{position:absolute; top:20px; left:16px; z-index:6; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--navy); cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(10,31,68,.12); transition:transform .12s,box-shadow .2s}
+.side-open:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(10,31,68,.16)}
+.side-open svg{width:18px; height:18px}
+.app.nav-hidden .side-open{display:flex}
+.app.nav-hidden .topbar{padding-left:48px}
+.app.nav-hidden{grid-template-columns:1fr} .app.nav-hidden .side{display:none}
+.side{background:var(--cream); border-right:1px solid var(--line); padding:20px 14px; display:flex; flex-direction:column; gap:6px; max-height:760px; overflow-y:auto}
+.brand{font-family:var(--f-disp); font-weight:700; font-size:21px; letter-spacing:.12em; color:var(--navy); padding:4px 10px 14px} .brand span{color:var(--gold)}
+.nav-grp{font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft); font-weight:700; padding:12px 10px 6px}
+.nav{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; cursor:pointer; font-size:13.5px; color:var(--ink); border:none; background:none; font-family:var(--f-body); width:100%; text-align:left; transition:background .15s}
+.nav:hover{background:rgba(10,31,68,.05)}
+.nav.active{background:var(--navy); color:#fff} .nav.active .nd{background:var(--gold)}
+.nav .nd{width:7px; height:7px; border-radius:50%; background:var(--ink-soft); flex:0 0 auto}
+.nav.lock{color:var(--ink-soft)} .nav .lk{margin-left:auto; font-size:11px; opacity:.7}
+.side-foot{margin-top:auto; padding-top:12px; border-top:1px solid var(--line)}
+.me{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; cursor:pointer; width:100%; border:none; background:none; font-family:var(--f-body); text-align:left}
+.me:hover{background:rgba(10,31,68,.05)}
+.me .av{width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--gold); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.me .mt b{display:block; font-size:13px; color:var(--navy)} .me .mt small{font-size:11px; color:var(--ink-soft)}
+.main{position:relative; background:var(--app-bg); padding:24px 28px 32px; overflow-y:auto; max-height:760px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px}
+.topbar .eye{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.greet-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:3px}
+.topbar h1{font-family:var(--f-disp); font-weight:700; font-size:28px; color:var(--navy); margin:0; letter-spacing:-.01em}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); background:rgba(201,169,97,.16); border:1px solid rgba(201,169,97,.55); padding:4px 10px; border-radius:100px}
+.topbar .right{display:flex; align-items:center; gap:12px}
+.pill-up{display:inline-flex; align-items:center; gap:7px; background:rgba(201,169,97,.14); border:1px solid rgba(201,169,97,.5); color:var(--navy); font-weight:600; font-size:12.5px; padding:8px 14px; border-radius:100px; cursor:pointer; font-family:var(--f-body)}
+.av-top{width:38px; height:38px; border-radius:50%; background:var(--navy); color:var(--gold); font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; font-family:var(--f-body)}
+.screen[hidden]{display:none!important}
+.hero-row{display:grid; grid-template-columns:1.15fr 1fr; gap:18px; margin-bottom:18px}
+.score-card{background:linear-gradient(150deg,var(--navy),var(--navy-2)); color:#fff; border-radius:20px; padding:24px; display:flex; gap:22px; align-items:center}
+.ring{flex:0 0 auto; width:116px; height:116px; position:relative} .ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.ring .val b{font-family:var(--f-disp); font-size:37px; font-weight:700; line-height:1; letter-spacing:-.01em} .ring .val small{font-size:10px; letter-spacing:.04em; color:rgba(255,255,255,.6)}
+.score-id{flex:1; min-width:0}
+.score-id .k{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.score-id h2{font-family:var(--f-disp); font-weight:700; font-size:23px; margin:3px 0 12px; letter-spacing:-.01em}
+.axes{display:flex; flex-direction:column; gap:7px}
+.axis{display:grid; grid-template-columns:72px 1fr; align-items:center; gap:10px; font-size:11px; color:rgba(255,255,255,.75)}
+.axis .ab{height:6px; border-radius:6px; background:rgba(255,255,255,.14); overflow:hidden} .axis .ab i{display:block; height:100%; background:var(--gold); border-radius:6px}
+.next-card{background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:22px; display:flex; flex-direction:column}
+.next-card .lab{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; display:flex; align-items:center; gap:6px}
+.next-card h3{font-family:var(--f-disp); font-weight:700; font-size:20px; color:var(--navy); margin:9px 0 6px; letter-spacing:-.01em}
+.next-card p{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0 0 auto}
+.cta{align-self:flex-start; margin-top:16px; background:var(--gold); color:var(--navy); border:none; cursor:pointer; font-family:var(--f-body); font-weight:700; font-size:14px; padding:12px 22px; border-radius:100px; transition:background .2s,transform .12s}
+.cta:hover{background:var(--gold-soft)} .cta:active{transform:scale(.98)}
+.upsell{display:flex; align-items:center; gap:12px; background:rgba(201,169,97,.1); border:1px solid rgba(201,169,97,.4); border-radius:14px; padding:12px 16px; margin-bottom:22px}
+.upsell .ic{width:30px; height:30px; border-radius:8px; background:var(--navy); color:var(--gold); display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.upsell .tx{flex:1; font-size:13px; color:var(--ink)} .upsell .tx b{color:var(--navy)}
+.upsell button{background:none; border:none; color:var(--navy); font-weight:700; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; font-family:var(--f-body)}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px}
+.sec-head h4{font-family:var(--f-disp); font-weight:700; font-size:18px; color:var(--navy); margin:0; letter-spacing:-.01em}
+.sec-head .ofr{font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); background:rgba(10,31,68,.05); padding:3px 10px; border-radius:100px}
+.tgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px}
+.tile{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:18px; cursor:pointer; text-align:left; font-family:var(--f-body); display:flex; gap:14px; align-items:flex-start; transition:transform .12s, box-shadow .2s}
+.tile:hover{box-shadow:0 10px 26px rgba(10,31,68,.09); transform:translateY(-1px)}
+.tile .em{width:40px; height:40px; border-radius:11px; background:rgba(10,31,68,.06); display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:19px}
+.tile b{display:block; font-size:14.5px; color:var(--navy); font-weight:600; margin-bottom:2px}
+.tile small{font-size:12px; color:var(--ink-soft)}
+.tile .tag{display:inline-block; margin-top:6px; font-size:9px; letter-spacing:.05em; text-transform:uppercase; font-weight:700; padding:2px 8px; border-radius:100px}
+.tile .tag.inc{color:var(--good); background:rgba(46,158,107,.12)} .tile .tag.lock{color:var(--gold); background:rgba(201,169,97,.14)}
+.tile.locked{background:rgba(10,31,68,.03); border-style:dashed} .tile.locked .em{opacity:.5} .tile.locked b{color:var(--ink-soft)}
+.tier-note{font-size:12px; color:var(--ink-soft); margin:0 2px 24px; line-height:1.45}
+.bottom-row{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.panel{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:20px}
+.panel .lab{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px}
+.apr-row{display:flex; align-items:center; gap:9px; margin-bottom:6px}
+.pc{font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:700; color:#fff; padding:2px 8px; border-radius:100px}
+.apr-t{flex:1; min-width:0; font-size:13px; color:var(--navy); font-weight:500}
+.apr-p{font-family:var(--f-disp); font-size:15px; font-weight:700; color:var(--navy)}
+.bar{height:7px; border-radius:7px; background:rgba(10,31,68,.08); overflow:hidden; margin-bottom:14px} .bar i{display:block; height:100%; border-radius:7px; background:var(--gold)}
+.bar.c-clarifier i{background:var(--p-clarifier)} .bar.c-structurer i{background:var(--p-structurer)}
+.apr-soon{display:flex; align-items:center; gap:9px; font-size:12px; color:var(--ink-soft); margin-bottom:8px}
+.ref .stats{display:flex; gap:20px; margin-bottom:12px} .ref .stats div{font-size:12px; color:var(--ink-soft)} .ref .stats b{display:block; font-family:var(--f-disp); font-size:22px; color:var(--navy)}
+.ref .row{display:flex; gap:10px; align-items:center; margin-bottom:12px}
+.ref input{flex:1; min-width:0; font-family:var(--f-body); font-size:12.5px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--cream); color:var(--ink)}
+.ref .cp{background:var(--gold); color:var(--navy); border:none; border-radius:10px; font-weight:700; font-size:12.5px; padding:10px 15px; cursor:pointer; white-space:nowrap; font-family:var(--f-body)}
+.ref p{font-size:12px; color:var(--ink-soft); margin:0; line-height:1.5}
+.rg{display:grid; grid-template-columns:1fr 1fr; gap:18px} .rg .full{grid-column:1 / -1}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:20px}
+.card .lab{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px}
+.kv{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:12px}
+.kv .big{font-family:var(--f-disp); font-size:20px; color:var(--navy); font-weight:700} .kv .sub{font-size:12.5px; color:var(--ink-soft)}
+.lnk{background:none; border:none; color:var(--navy); font-weight:600; font-size:13px; cursor:pointer; font-family:var(--f-body)}
+.row-act{display:flex; gap:10px; flex-wrap:wrap}
+.btn-o{background:none; border:1px solid var(--line); border-radius:100px; padding:11px 18px; font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--navy); cursor:pointer} .btn-o:hover{border-color:var(--ink-soft)}
+.btn-g{background:var(--gold); border:none; border-radius:100px; padding:11px 20px; font-family:var(--f-body); font-size:13px; font-weight:700; color:var(--navy); cursor:pointer}
+.btn-danger{color:var(--crit); border-color:rgba(192,73,63,.3)}
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(10px); z-index:50; background:var(--navy); color:#fff; font-size:13px; font-weight:500; padding:11px 18px; border-radius:100px; box-shadow:0 12px 32px rgba(10,31,68,.4); opacity:0; pointer-events:none; transition:opacity .22s,transform .22s}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.legend{max-width:1180px; width:100%; background:var(--panel); border:1px solid var(--line-pg); border-radius:16px; padding:18px 22px}
+.legend h3{margin:0 0 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--page-soft); font-weight:700}
+.legend ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.legend li{display:flex; gap:10px; font-size:13px; line-height:1.45} .legend li b{color:var(--page-fg)}
+.legend .n{flex:0 0 20px; height:20px; border-radius:50%; background:var(--navy); color:var(--gold); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center}
+.legend p{margin:0; color:var(--page-soft)}
+.narrow-note{display:none}
+@media (max-width:860px){ .app{grid-template-columns:1fr} .side{display:none} .hero-row,.bottom-row,.tgrid,.rg,.legend ul{grid-template-columns:1fr} .narrow-note{display:block; font-size:12px; color:var(--ink-soft); background:var(--cream); border:1px dashed var(--line); border-radius:10px; padding:10px 14px; margin-bottom:16px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+</style>
+
+<div class="intro">
+  <h1>Dashboard web FINEA</h1>
+  <p>Maquette cliquable desktop. Replie la navigation avec le chevron en haut de la barre latérale ; un bouton discret la rappelle. L'affichage reflète ton offre : les modules d'un palier supérieur restent visibles, verrouillés.</p>
+</div>
+
+<div class="win" role="application" aria-label="Maquette web FINEA">
+  <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="addr">🔒 hellofinea.com<b>/espace</b></div></div>
+  <div class="app" id="app">
+    <aside class="side">
+      <div class="side-head"><div class="brand">FINEA<span>.</span></div><button class="side-toggle" onclick="toggleNav()" aria-label="Replier la navigation" title="Replier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 6l-6 6 6 6"/><path d="M19 6l-6 6 6 6"/></svg></button></div>
+      <div class="nav-grp">Espace</div>
+      <button class="nav active" onclick="nav('accueil',this)"><span class="nd"></span>Mon espace</button>
+      <button class="nav" onclick="toast('Foyer Étendu')"><span class="nd"></span>Foyer Étendu</button>
+      <button class="nav" onclick="toast('Mon parrainage')"><span class="nd"></span>Mon parrainage</button>
+      <div class="nav-grp">Score & Diagnostic</div>
+      <button class="nav" onclick="toast('Diagnostic FINEA')"><span class="nd"></span>Diagnostic</button>
+      <button class="nav" onclick="toast('Score précision 50%')"><span class="nd"></span>Score 50%</button>
+      <button class="nav" onclick="toast('Score précision 100%')"><span class="nd"></span>Score 100%</button>
+      <button class="nav lock" id="navS360" onclick="toast('Score 360° — débloqué avec Architecte')"><span class="nd"></span>Score 360°<span class="lk">🔒</span></button>
+      <div class="nav-grp">Modules</div>
+      <button class="nav" onclick="toast('Budget mensuel')"><span class="nd"></span>Budget mensuel</button>
+      <button class="nav" onclick="toast('Studio · 6 outils')"><span class="nd"></span>Studio</button>
+      <button class="nav" onclick="toast('Académie')"><span class="nd"></span>Académie</button>
+      <button class="nav" onclick="toast('Bilan Patrimonial')"><span class="nd"></span>Bilan Patrimonial</button>
+      <div class="nav-grp">Simulateurs</div>
+      <button class="nav" onclick="toast('PER & plafonds')"><span class="nd"></span>PER & plafonds</button>
+      <button class="nav" onclick="toast('Comparateur d’enveloppes')"><span class="nd"></span>Enveloppes</button>
+      <button class="nav" onclick="toast('Achat vs Location')"><span class="nd"></span>Achat vs Location</button>
+      <button class="nav" onclick="toast('Stress Test')"><span class="nd"></span>Stress Test</button>
+      <button class="nav lock" id="navHolding" onclick="toast('Holding — débloqué avec Architecte')"><span class="nd"></span>Holding<span class="lk">🔒</span></button>
+      <div class="nav-grp">Pilotage</div>
+      <button class="nav" onclick="toast('Dashboard complet')"><span class="nd"></span>Dashboard complet</button>
+      <button class="nav" onclick="toast('Le Rituel')"><span class="nd"></span>Le Rituel</button>
+      <button class="nav lock" id="navCockpit" onclick="toast('Cockpit Décision — débloqué avec Architecte')"><span class="nd"></span>Cockpit Décision<span class="lk">🔒</span></button>
+      <div class="side-foot"><button class="me" onclick="nav('reglages',null)"><span class="av">A</span><span class="mt"><b>Alex Martin</b><small id="meOffer">Maîtrise · Réglages</small></span></button></div>
+    </aside>
+
+    <main class="main">
+      <button class="side-open" onclick="toggleNav()" aria-label="Afficher la navigation" title="Afficher la navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+      <section class="screen" id="w-accueil">
+        <div class="narrow-note">Barre latérale masquée en aperçu étroit. Élargis la fenêtre, ou le bouton ☰ la rappelle.</div>
+        <div class="topbar">
+          <div><div class="eye">Mon espace</div><div class="greet-row"><h1>Bonjour, Alex</h1><span class="badge">✦ Fondateur</span></div></div>
+          <div class="right"><button class="pill-up" id="pillUp" onclick="toast('Aperçu de l’offre Architecte')">✦ Passer Architecte</button><button class="av-top" onclick="nav('reglages',null)" aria-label="Compte">A</button></div>
+        </div>
+        <div class="hero-row">
+          <div class="score-card">
+            <div class="ring" aria-label="Score 62 sur 100"><svg width="116" height="116" viewBox="0 0 116 116"><circle cx="58" cy="58" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="58" cy="58" r="50" fill="none" stroke="#C9A961" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="119"/></svg><div class="val"><b>62</b><small>/ 100</small></div></div>
+            <div class="score-id"><div class="k">Ton pilote</div><h2>Le Bâtisseur</h2><div class="axes"><div class="axis"><span>Liquidité</span><span class="ab"><i style="width:72%"></i></span></div><div class="axis"><span>Structure</span><span class="ab"><i style="width:48%"></i></span></div><div class="axis"><span>Dette</span><span class="ab"><i style="width:66%"></i></span></div><div class="axis"><span>Croissance</span><span class="ab"><i style="width:60%"></i></span></div><div class="axis"><span>Protection</span><span class="ab"><i style="width:55%"></i></span></div></div></div>
+          </div>
+          <div class="next-card"><div class="lab">● Ton prochain pas</div><h3>Reprends ta leçon : « Le PER en 5 minutes »</h3><p>Axe Projection à affermir. 5 minutes aujourd'hui, et tu passes 2 leçons sur 6.</p><button class="cta" onclick="toast('Ouverture de la leçon…')">Reprendre ma leçon →</button></div>
+        </div>
+        <div class="upsell" id="upsell"><div class="ic">✦</div><div class="tx"><b>Architecte</b> débloque la transmission, le Score 360° et le Cockpit décision — 9 modules.</div><button onclick="toast('Aperçu de l’offre Architecte')">Voir l'offre</button></div>
+        <div class="sec-head"><h4>Tes outils</h4><span class="ofr" id="ofrLabel">Offre Maîtrise</span></div>
+        <div class="tgrid">
+          <button class="tile" onclick="toast('Diagnostic')"><span class="em">🎯</span><span><b>Diagnostic</b><small>Recalcule ton Score.</small><span class="tag inc">Inclus</span></span></button>
+          <button class="tile" onclick="toast('Budget mensuel')"><span class="em">🧾</span><span><b>Budget mensuel</b><small>Rempli à 80% ce mois.</small></span></button>
+          <button class="tile" onclick="toast('Studio')"><span class="em">🧰</span><span><b>Studio</b><small>6 outils de décision.</small></span></button>
+          <button class="tile" onclick="toast('Académie')"><span class="em">📚</span><span><b>Académie</b><small>En cours · 3/16 leçons.</small></span></button>
+          <button class="tile" onclick="toast('Le Rituel')"><span class="em">📅</span><span><b>Le Rituel</b><small>Bilan mensuel guidé.</small></span></button>
+          <button class="tile locked" id="tileS360" onclick="toast('Score 360° — débloqué avec Architecte')"><span class="em">🔮</span><span><b>Score 360°</b><small>Vue holistique.</small><span class="tag lock" id="s360tag">🔒 Architecte</span></span></button>
+        </div>
+        <p class="tier-note" id="tierNote">Modules affichés selon ton offre Maîtrise. Les éléments verrouillés indiquent le palier qui les débloque.</p>
+        <div class="bottom-row">
+          <div class="panel">
+            <div class="lab">Ta progression · Académie</div>
+            <div class="apr-row"><span class="pc" style="background:var(--p-clarifier)">Clarifier</span><span class="apr-t">Clarifier ses flux</span><span class="apr-p">25%</span></div><div class="bar c-clarifier"><i style="width:25%"></i></div>
+            <div class="apr-row"><span class="pc" style="background:var(--p-structurer)">Structurer</span><span class="apr-t">Structurer ton système</span><span class="apr-p">0%</span></div><div class="bar c-structurer"><i style="width:0%"></i></div>
+            <div class="apr-soon"><span class="pc" style="background:var(--p-optimiser)">Optimiser</span>· <span class="pc" style="background:var(--p-batir)">Bâtir</span>· bientôt</div>
+            <button class="cta" style="margin-top:8px" onclick="toast('Reprise · Clarifier ses flux')">Continuer →</button>
+          </div>
+          <div class="panel ref">
+            <div class="lab">Mon parrainage</div><div class="stats"><div><b>3</b>invités</div><div><b>2</b>en attente</div><div><b>1</b>abonné</div></div>
+            <div class="row"><input id="webref" type="text" readonly value="https://hellofinea.com/?ref=FIN-ALEX7" onclick="this.select()"><button class="cp" onclick="copyRef()">Copier</button></div>
+            <p>Un proche abonné = 1 mois offert pour chacun. Jamais d'argent, 12 mois max par an.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="w-reglages" hidden>
+        <div class="narrow-note">Barre latérale masquée en aperçu étroit.</div>
+        <div class="topbar"><div><div class="eye">Compte</div><div class="greet-row"><h1>Réglages</h1></div></div><div class="right"><button class="btn-o" onclick="nav('accueil',null)">← Retour à l'espace</button></div></div>
+        <div class="rg">
+          <div class="card"><div class="lab">Profil</div><div class="kv"><div><div class="big">Alex Martin</div><div class="sub">alex@exemple.fr</div></div><button class="lnk" onclick="toast('Modifier le profil')">Modifier</button></div></div>
+          <div class="card"><div class="lab">Mon offre</div><div class="kv"><div><div class="big" id="rgOffer">Maîtrise</div><div class="sub">Solo · sans engagement</div></div></div><div class="row-act"><button class="btn-g" onclick="toast('Changer mon offre')">⚡ Changer mon offre</button><button class="btn-o" onclick="toast('Inviter un membre')">Inviter un membre</button></div></div>
+          <div class="card full"><div class="lab">Abonnement</div><div class="row-act"><button class="btn-o" onclick="toast('Portail Stripe : carte & factures')">Gérer mon abonnement (carte, factures)</button><button class="btn-o btn-danger" onclick="toast('Flux de résiliation')">Résilier mon abonnement</button></div></div>
+          <div class="card full"><div class="lab">Aide</div><div class="row-act"><button class="btn-o" onclick="toast('Aide & communauté')">Aide & communauté</button><button class="btn-o" onclick="toast('Déconnexion')">Se déconnecter</button></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="legend">
+  <h3>Ce qui change sur le web</h3>
+  <ul>
+    <li><span class="n">1</span><p><b>Bonjour prénom + badge Fondateur</b> conservés en tête, navigation complète à gauche, masquable via ☰.</p></li>
+    <li><span class="n">2</span><p><b>Accueil deux colonnes.</b> Score et axes à gauche, l'unique action du jour à droite, au-dessus de la ligne de flottaison.</p></li>
+    <li><span class="n">3</span><p><b>Affichage selon l'offre.</b> Le Score 360°, la Holding et le Cockpit restent visibles, verrouillés, avec le palier Architecte qui les ouvre.</p></li>
+    <li><span class="n">4</span><p><b>Progression Académie en pilier coloré + %,</b> cohérente avec le mobile. Facturation et compte dans Réglages.</p></li>
+  </ul>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function toggleNav(){ document.getElementById('app').classList.toggle('nav-hidden'); }
+function nav(id,el){
+  document.getElementById('w-accueil').hidden=(id!=='accueil'); document.getElementById('w-reglages').hidden=(id!=='reglages');
+  document.querySelectorAll('.side .nav').forEach(function(n){ n.classList.remove('active'); });
+  if(el) el.classList.add('active'); else if(id==='accueil'){ var a=document.querySelector('.side .nav'); if(a) a.classList.add('active'); }
+  var m=document.querySelector('.main'); if(m) m.scrollTop=0;
+}
+var _tt;
+function toast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(function(){ t.classList.remove('show'); },1800); }
+function copyRef(){ var el=document.getElementById('webref'); var url=el?el.value:''; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){toast('Lien de parrainage copié ✓');},function(){ if(el)el.select(); toast('Sélectionne et copie le lien.'); }); } else { if(el)el.select(); toast('Sélectionne et copie le lien.'); } }catch(e){ toast('Copie indisponible.'); } }
+</script>
