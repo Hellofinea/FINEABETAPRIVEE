@@ -16840,6 +16840,10 @@ button.rgx-li:hover, button.rgx-li:focus-visible{ background:rgba(10,31,68,.035)
 .lf .lf-lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-ink);text-decoration:none;font-size:var(--f-body)}
 .lf .lf-lnk:hover{text-decoration:underline}
 .lf .lf-stage3d{perspective:1400px;margin-top:var(--s7);width:100%;display:flex;justify-content:center}
+@property --rx{syntax:'<angle>';inherits:false;initial-value:24deg}
+@property --s{syntax:'<number>';inherits:false;initial-value:1}
+@property --mx{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --my{syntax:'<angle>';inherits:false;initial-value:0deg}
 .lf .lf-obj{--rx:24deg;--s:.86;--ty:0px;--mx:0deg;--my:0deg;width:min(440px,72vw);aspect-ratio:1;border-radius:22%;position:relative;transform:translateY(var(--ty)) rotateX(calc(var(--rx) + var(--my))) rotateY(var(--mx)) scale(var(--s));transform-style:preserve-3d;will-change:transform; background:radial-gradient(120% 90% at 30% 10%,#1b335f 0%,#0a1f44 45%,#050d1f 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(201,169,97,.28),inset 0 -30px 60px rgba(0,0,0,.35),0 60px 120px -30px rgba(5,13,31,.55),0 30px 50px -30px rgba(5,13,31,.5)}
 .lf .lf-obj::before{content:"";position:absolute;inset:3%;border-radius:20%;border:1px solid rgba(201,169,97,.18)}
 .lf .lf-obj .lf-sheen{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 50% at var(--hx,30%) var(--hy,0%),rgba(255,255,255,.18),transparent 60%);mix-blend-mode:screen;pointer-events:none}
@@ -17031,7 +17035,7 @@ html:not(.lf-run) .lf .lf-more-btn{display:none}
 .lf .lf-arc{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s7);max-width:800px}
 .lf .lf-arc::before,.lf .lf-arc .lf-fill{content:"";position:absolute;left:12%;top:50%;height:2px;border-radius:2px;transform:translateY(-50%)}
 .lf .lf-arc::before{right:12%;background:rgba(10,31,68,.1)}
-.lf .lf-arc .lf-fill{width:calc(var(--p,0) * 76%);background:var(--gold);transition:width .3s ease-out!important}
+.lf .lf-arc .lf-fill{width:76%;transform:translateY(-50%) scaleX(var(--p,0));transform-origin:0 50%;background:var(--gold);transition:transform .3s ease-out!important}
 .lf .lf-arc span{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--s2);height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:#fff;color:var(--navy);font-size:var(--f-cap);font-weight:600;line-height:1;transition:box-shadow .5s,background .5s!important}
 .lf .lf-arc span em{font-style:normal;display:block;line-height:1}
 .lf .lf-arc span b{font-weight:400;color:var(--gold);width:16px;height:16px;display:grid;place-items:center;font-size:var(--f-cap);line-height:1;flex:none;font-family:'DM Sans',sans-serif}
@@ -53140,12 +53144,14 @@ let _updateStickyBar = function() {};
 (function() {
   let stickyBar = null;
   let pricingSection = null;
+  let attente = 0, affiche = '';
+  const auDefilement = () => { if (!attente) attente = requestAnimationFrame(() => { attente = 0; onScroll(); }); };
   function init() {
     stickyBar = document.getElementById('pricingStickyBar');
     pricingSection = document.getElementById('pricing');
     if (!stickyBar || !pricingSection) return;
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('scroll', auDefilement, { passive: true });
+    window.addEventListener('resize', auDefilement, { passive: true });
     onScroll();
   }
   function onScroll() {
@@ -53170,6 +53176,9 @@ let _updateStickyBar = function() {};
     if (!prices[offerKey] || prices[offerKey] === '—') {
       offerKey = ['declic', 'fondation', 'maitrise', 'architecte'].find(k => prices[k] && prices[k] !== '—') || 'maitrise';
     }
+    const cle = [offerKey, scope, period, prices[offerKey]].join('|');
+    if (cle === affiche) return;   // même offre affichée : on ne réécrit pas le texte à chaque image du défilement
+    affiche = cle;
     const symbols = { declic:'◐', fondation:'▲', maitrise:'◆', architecte:'✦' };
     const labels  = { declic:'Déclic', fondation:'Fondation', maitrise:'Maîtrise', architecte:'Architecte' };
     document.getElementById('pricingStickyEmoji').textContent = symbols[offerKey] || '▲';
@@ -54052,14 +54061,14 @@ else _v3LandingInit();
     lastTop.set(el, t);
     if (el !== lastEl) { acc = 0; lastEl = el; }
     const d = t - prev;
-    if (MQ.matches) {
+    if (MQ.matches && !BAR.hidden) {   // barre cachée (page d'accueil) : y toucher recalculait les styles à chaque image
       if (t < 12) { acc = 0; BAR.classList.remove('is-compact'); }
       else if (d > 0) { acc = Math.max(0, acc) + d; if (acc > 24) BAR.classList.add('is-compact'); }
       else if (d < 0) { acc = Math.min(0, acc) + d; if (acc < -8) BAR.classList.remove('is-compact'); }
     }
     const dash = document.getElementById('dashboardOverlay');
     if (dash && el === dash) dash.classList.toggle('is-scrolled', t > 4);
-    if (!raf) raf = requestAnimationFrame(toneCheck);
+    if (!raf && !BAR.hidden) raf = requestAnimationFrame(toneCheck);
   }, { capture: true, passive: true });
   /* La barre déplie à chaque changement d'écran (on ne garde pas l'état compact d'un autre écran). */
   new MutationObserver(() => { BAR.classList.remove('is-compact'); acc = 0; if (!raf) raf = requestAnimationFrame(toneCheck); })
@@ -56656,6 +56665,11 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
     _tick(dt) {
       var still = this._paused || reduced.matches;
       if (still && !this._dirty) return false;
+      if (this._ambient && !still && !this._dirty) {   // fond d'ambiance, très lent : 30 images/s suffisent
+        this._acc = (this._acc || 0) + dt;
+        if (this._acc < 0.03) return true;
+        dt = this._acc; this._acc = 0;
+      }
       if (!still) {
         this._t += dt * this._speed;
         this._grainT += dt;
@@ -56789,39 +56803,47 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
 
   /* ── Barre sombre au-dessus des sections de nuit, arc du voyage ── */
   const nav = $('#lfNav'), darks = $$('.lf-dark-s');
-  const navFrame = () => nav.classList.toggle('lf-dark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 56 && r.bottom > 56 && r.left < innerWidth / 2 && r.right > innerWidth / 2; }));
+  const surSombre = () => darks.some(d => { const r = d.getBoundingClientRect(); return r.top < 56 && r.bottom > 56 && r.left < innerWidth / 2 && r.right > innerWidth / 2; });
+  const navFrame = () => nav.classList.toggle('lf-dark', surSombre());
   const chapsEl = $('#lfChaps'), chaps = $$('.lf-chap'), arc = $('#lfArc'), pas = $$('#lfArc span');
   pas.forEach((s, i) => {
     s.setAttribute('role', 'button'); s.tabIndex = 0;
     const go = () => { if (rail(chapsEl)) chapsEl.scrollTo({ left: chaps[i].offsetLeft - chapsEl.offsetLeft - parseFloat(getComputedStyle(chapsEl).paddingLeft), accueil: true, behavior: doux }); else chaps[i].scrollIntoView({ accueil: true, behavior: doux, block: 'center' }); };
     s.addEventListener('click', go); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  function arcFrame() {
+  let arcP = '';
+  function arcLit() {   // lecture seule : une écriture ici ferait recalculer la page deux fois par image
     let act = -1;
     if (rail(chapsEl)) {
       const mid = chapsEl.scrollLeft + chapsEl.clientWidth / 2; let bd = 1e9;
       chaps.forEach((c, i) => { const d = Math.abs(c.offsetLeft - chapsEl.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; act = i; } });
-      pas.forEach((s, i) => s.classList.toggle('on', i === act));
-    } else {
-      chaps.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .6) act = i; });
-      pas.forEach((s, i) => s.classList.toggle('on', i <= Math.max(act, 0)));
+      return { act, seul: true };
     }
-    arc.style.setProperty('--p', act <= 0 ? 0 : (act / 3).toFixed(3));
+    chaps.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .6) act = i; });
+    return { act, seul: false };
   }
+  function arcEcrit({ act, seul }) {
+    pas.forEach((s, i) => s.classList.toggle('on', seul ? i === act : i <= Math.max(act, 0)));
+    const p = act <= 0 ? '0' : (act / 3).toFixed(3);
+    if (p !== arcP) { arcP = p; arc.style.setProperty('--p', p); }
+  }
+  const arcFrame = () => arcEcrit(arcLit());
   chapsEl.addEventListener('scroll', () => requestAnimationFrame(() => { arcFrame(); navFrame(); }), { passive: true });
 
   /* ── Objet Score : il s'incline puis se redresse en entrant dans l'écran ── */
   const obj = $('#lfObj'), teaser = $('#lfTeaser'), ring = $('#lfRing'), num = $('#lfObjNum'), L = 2 * Math.PI * 84;
   const setRing = t => { ring.style.strokeDashoffset = (L * (1 - .58 * t)).toFixed(2); };
-  let ticking = false;
+  let ticking = false, objP = -1, rattrape = () => {};
   function frame() {
     ticking = false;
-    if (!reduce) {
-      const p = ease(clamp((innerHeight - teaser.getBoundingClientRect().top) / (innerHeight * .9)));
-      obj.style.setProperty('--rx', lerp(24, 0, p).toFixed(2) + 'deg'); obj.style.setProperty('--s', lerp(.9, 1, p).toFixed(4));
-    }
+    // D'abord tout lire…
+    const p = reduce ? 1 : ease(clamp((innerHeight - teaser.getBoundingClientRect().top) / (innerHeight * .9)));
+    const sombre = surSombre(), a = arcLit();
+    // … puis écrire, et seulement ce qui change.
+    rattrape();
+    if (!reduce && p !== objP) { objP = p; obj.style.setProperty('--rx', lerp(24, 0, p).toFixed(2) + 'deg'); obj.style.setProperty('--s', lerp(.9, 1, p).toFixed(4)); }
+    nav.classList.toggle('lf-dark', sombre); arcEcrit(a);
     if (menu.classList.contains('open') || tiroir.classList.contains('active')) placer();
-    navFrame(); arcFrame();
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   const layout = () => { placeInd(false); centrer(seg.querySelector('.on').dataset.seg, 'auto'); };
@@ -56851,12 +56873,14 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
 
   /* ── Entrée du héros : textes, anneau et 58 ── */
   $$('.lf-hero-in').forEach((e, i) => setTimeout(() => e.classList.add('lf-in'), 80 + i * 110));
+  // Changer la valeur du texte sans remplacer le nœud : un remplacement fait réévaluer toute la page (règles :has).
+  const ecrit = (el, v) => { v = String(v); const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== v) n.nodeValue = v; } else el.textContent = v; };
   setRing(0); num.textContent = '0';
   let t0 = null;
   requestAnimationFrame(function step(ts) {
     if (t0 === null) t0 = ts;
     const k = ts - t0 - 800, v = ease(clamp(k / 2040));
-    setRing(v); num.textContent = Math.round(58 * v);
+    setRing(v); ecrit(num, Math.round(58 * v));
     if (k < 2200) requestAnimationFrame(step);
   });
 
@@ -56866,7 +56890,7 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   function countUp(el) {
     if (el.dataset.done) return; el.dataset.done = 1;
     const to = +el.dataset.to, d = +el.dataset.d; let s0 = null;
-    const st = ts => { if (s0 === null) s0 = ts; const k = clamp((ts - s0) / 1400); el.textContent = fmt(to * ease(k), d); if (k < 1) requestAnimationFrame(st); };
+    const st = ts => { if (s0 === null) s0 = ts; const k = clamp((ts - s0) / 1400); ecrit(el, fmt(to * ease(k), d)); if (k < 1) requestAnimationFrame(st); };
     el.textContent = fmt(0, d); setTimeout(() => requestAnimationFrame(st), 250);
   }
   $$('.lf-cnt').forEach(el => { el.textContent = fmt(0, +el.dataset.d); });
@@ -56879,8 +56903,13 @@ body:has(.pricing-sticky-bar.visible) #finea-install-banner{display:none!importa
   }), { threshold: .15 });
   $$('.lf-rv,.lf-watch').forEach(e => io.observe(e));
   // Filet de sécurité : ce qu'on a dépassé très vite s'affiche quand même.
-  const safety = () => $$('.lf-rv:not(.lf-in),.lf-watch:not(.lf-in)').forEach(e => { if (e.getBoundingClientRect().bottom < 0) { e.classList.add('lf-in'); e.querySelectorAll('.lf-cnt').forEach(fin); } });
-  addEventListener('scroll', () => { onScroll(); safety(); }, { passive: true });
+  let restants = $$('.lf-rv,.lf-watch');
+  rattrape = () => {
+    if (!restants.length) return;
+    restants = restants.filter(e => !e.classList.contains('lf-in'));
+    restants.filter(e => e.getBoundingClientRect().bottom < 0).forEach(e => { e.classList.add('lf-in'); e.querySelectorAll('.lf-cnt').forEach(fin); });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
   frame();
 })();
 </script>
